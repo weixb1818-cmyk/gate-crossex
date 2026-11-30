@@ -786,3 +786,24 @@ npm run phase1:replay -w apps/backend -- \
 1. **共享已有文件即可。** 请把本窗的清单、报告、计分表、交易 CSV、资金费 CSV 打包，另附压缩原始 NDJSON 的只读位置与校验值。可沿用 9 小时 Release 的方式，复用原录盘。收到后按冻结参数对比全部 24 组合及主档逐笔结果。
 2. **取得两腿费率后，再回答个人账户收益问题。** 账户负责人提供脱敏的两合约 Taker 费率、来源和适用时间。用同一快照分别重跑 9 小时与 24 小时的开仓判断、费用及期末估值，另列固定成交集合的纯费用变化。复核发现，目前仅传入两所费率、缺少来源和日期时，解析器仍显示 `account_api (window_matched)`。请将资料不足的输入显式标为情景估算或要求补齐，历史适用性须有依据。[费率快照解析](../apps/backend/src/phase1/replay.ts#L101)
 3. **二期继续影子验证。** 本轮独立构建后端，18 个测试文件、262 项全部通过，其中二期 17 项。资金费策略另有一个影响持仓决定的边界：当前将 Binance 的 8 小时费率平均摊到下一小时。在 1 ETH、两腿参考价 100、做多 Binance 做空 HL、其他成本为零的构造例中，Binance 距结算 7 小时，费率 0.008，HL 下一小时结算费率 0.0002。代码算出 −0.08 USDT 并判退出；若持仓至下一次 HL 结算后即平，只跨过 HL 一次，预计现金流为 +0.02 USDT。请按两腿在持仓区间内实际预计发生的结算事件比较持有和退出。这项发现属于独立资金费策略，第 24 节价差策略的成绩单另行核验。影子风险参数继续供回归使用，实盘开仓额度维持零。[资金费路径计算](../apps/backend/src/phase2/shadow-runner.ts#L326)
+
+## 二十七、24 小时复核包与公开 VIP 0 费率情景（2026-11-30）
+
+第 24 节的采集清单、原生场所假设费率报告、计分表、交易及资金费 CSV 集中在 `eth-24h-replay-baseline.tar.gz`。原始录盘单独保存为 `events.ndjson.gz`。压缩文件的校验值在 `SHA256SUMS.txt`，解压后原件的校验值在 `events.ndjson.sha256`，与第 24.1 节一致。[24 小时复核 Release](https://github.com/weixb1818-cmyk/gate-crossex/releases/tag/phase1-24h-raw-20261128)
+
+重新核对 Gate 中文帮助中心第 49701 条，当前页面列出了 VIP 0 档。Binance 和 Hyperliquid 的 U 本位合约 Taker 公布费率均为 **0.0005（5 bps）**。Gate 的市场公告把 Hyperliquid USDC 永续费率指向同一张表。本轮按场所费率将这两个数值用于研究中的 ETH 合约。Gate 账户实际费率以费率接口为准，公开费率在两个历史窗口的实际适用性待核。[Gate CrossEx 费率表](https://www.gate.com/zh/help/crossex/functional/49701) · [Gate Hyperliquid USDC 永续公告](https://www.gate.com/zh/announcements/article/100451)
+
+两窗共用 Release 内的 `crossex-vip0-public-fees.json`，保留原生回退基线，另按公开表重新决定开仓并计提费用。固定成交情景对比单独保存，逐档仅纳入已经闭环的交易。主档固定成交中，9 小时样本手续费增加 4.350318 USDT，已实现净额为 3.460790 USDT。24 小时样本手续费增加 1.637661 USDT，已实现净额为 2.104599 USDT。
+
+| 主档（15 秒 / 2 bps / 100 ms） | 原生费率基线闭环 | 公开费率重跑闭环 | 已实现净额（USDT） | 期末持仓 | 期末平仓估值（USDT） | 合计（USDT） |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 9 小时 | 52 | 49 | +7.775183 | 1 | −0.872760 | +6.902423 |
+| 24 小时 | 20 | 18 | +3.716516 | 0 | 0 | +3.716516 |
+
+两个窗口各重跑 24 个组合。逐笔 CSV 的闭环数、期末仓位、费用和损益均与计分表一致。按公开费率重跑时开仓门槛和成交集合会改变，因此结果与固定成交费率对照有差异。两窗的完整结果保存在 `eth-public-vip0-replays.tar.gz`，固定成交对照为 `fixed-trade-fee-comparison.json`，校验表为 `VIP0-SHA256SUMS.txt`。[对照产物及费率快照](https://github.com/weixb1818-cmyk/gate-crossex/releases/tag/phase1-24h-raw-20261128) · [9 小时原始录盘](https://github.com/weixb1818-cmyk/gate-crossex/releases/tag/phase1-9h-raw-20261127)
+
+使用包含公开费率解析修正的源码，按第 24.1 节的冻结参数重跑两个窗口。每次替换 `--in`、`--out` 并追加 `--fee-snapshot /path/to/crossex-vip0-public-fees.json`。
+
+费率解析器现在保留公开表的来源，并将缺少来源、有效抓取日期或适用时间说明的费率快照标记为情景估算。独立资金费影子策略按决策时已收到的下一次结算预测核算，仅计入计划持仓期间的已知结算，借款成本按实际计划持仓时长折算。评审构造例现在得到 +0.02 USDT，并判继续持有。实盘开仓额度为零。
+
+采集器每分钟在标准错误流写一条 `recorder_health` 记录，包含 UTC 时间、事件循环最大延迟、写入流最大积压字节数和可用磁盘空间。合成行情验证了日志字段与停止后的定时器清理。

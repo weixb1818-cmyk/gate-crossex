@@ -1917,6 +1917,28 @@ describe('Phase 1 Section 21 upgrade compatibility, fee snapshot, counterfactual
     );
   });
 
+  it('labels public and incomplete snapshots as retrospective scenarios', () => {
+    const fees = [
+      { venue: 'BINANCE', futureTakerFee: '0.0005' },
+      { venue: 'HYPERLIQUID', futureTakerFee: '0.0005' },
+    ];
+    const unspecified = resolveFeeScheduleFromSnapshot({ fees });
+    expect(unspecified).toMatchObject({ source: 'unspecified_snapshot', isHistoricalRetrospective: true });
+    expect(unspecified.note).toContain('retrospective_scenario_recalculation');
+
+    const account = resolveFeeScheduleFromSnapshot({
+      fees, source: 'account_api', fetchedAt: '2026-11-30', effectiveWindowNote: '   ',
+    });
+    expect(account).toMatchObject({ source: 'account_api', isHistoricalRetrospective: true });
+
+    const publicFees = resolveFeeScheduleFromSnapshot({
+      fees, source: 'public_fee_schedule', fetchedAt: '2026-11-30', note: 'Published VIP 0 schedule',
+    });
+    expect(publicFees).toMatchObject({ source: 'public_fee_schedule', isHistoricalRetrospective: true });
+    expect(publicFees.note).toContain('retrospective_scenario_recalculation');
+    expect(publicFees.note).toContain('Published VIP 0 schedule');
+  });
+
   it('resolves CrossEx fee snapshots (specialFees priority + venue default fallback), counterfactual fixed-trade deltas, and hourly buckets', () => {
     const feeSchedule = resolveFeeScheduleFromSnapshot({
       source: 'account_api',

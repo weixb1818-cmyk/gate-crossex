@@ -1,5 +1,7 @@
 import { createWriteStream, existsSync, mkdirSync, writeFileSync, type WriteStream } from 'node:fs';
+import { statfs } from 'node:fs/promises';
 import { join } from 'node:path';
+import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { Decimal } from 'decimal.js';
 import WebSocket from 'ws';
 import {
@@ -229,6 +231,9 @@ export class Phase1MarketRecorder {
   private hlPingTimer: ReturnType<typeof setInterval> | null = null;
   private cxPingTimer: ReturnType<typeof setInterval> | null = null;
   private fundingPollTimer: ReturnType<typeof setInterval> | null = null;
+  private healthTimer: ReturnType<typeof setInterval> | null = null;
+  private readonly eventLoopDelay = monitorEventLoopDelay({ resolution: 10 });
+  private maxQueuedWriteBytes = 0;
 
   private seenSettlementKeys = new Set<string>();
   private binanceFundingIntervalHours: number | null = null;
@@ -255,13 +260,40 @@ export class Phase1MarketRecorder {
   private emit(event: RecordedMarketEvent): void {
     this.totalEvents += 1;
     this.countsByType[event.type] = (this.countsByType[event.type] ?? 0) + 1;
-    this.stream?.write(`${JSON.stringify(event)}\n`);
+    if (this.stream) {
+      this.stream.write(`${JSON.stringify(event)}\n`);
+      this.maxQueuedWriteBytes = Math.max(this.maxQueuedWriteBytes, this.stream.writableLength);
+    }
     this.options.onEvent?.(event);
   }
 
   private nextSeq(): { recvSeq: number; recvTs: number } {
     this.recvSeq += 1;
     return { recvSeq: this.recvSeq, recvTs: Date.now() };
+  }
+
+  private startHealthMonitoring(): void {
+    this.eventLoopDelay.reset();
+    this.eventLoopDelay.enable();
+    this.healthTimer = setInterval(() => { void this.logHealth(); }, 60_000);
+    this.healthTimer.unref();
+  }
+
+  private async logHealth(): Promise<void> {
+    const observedAt = new Date().toISOString();
+    const maxEventLoopDelayMs = this.eventLoopDelay.max / 1_000_000;
+    const maxQueuedWriteBytes = this.maxQueuedWriteBytes;
+    this.eventLoopDelay.reset();
+    this.maxQueuedWriteBytes = this.stream?.writableLength ?? 0;
+    const disk = await statfs(this.options.outputDir).catch(() => null);
+    if (this.stopped) return;
+    console.error(JSON.stringify({
+      type: 'recorder_health',
+      observedAt,
+      maxEventLoopDelayMs,
+      maxQueuedWriteBytes,
+      diskAvailableBytes: disk ? disk.bavail * disk.bsize : null,
+    }));
   }
 
   async run(): Promise<RecorderRunSummary> {
@@ -289,6 +321,7 @@ export class Phase1MarketRecorder {
       catalog: this.catalogMeta,
     });
 
+    this.startHealthMonitoring();
     this.connectBinance();
     this.connectHyperliquid();
     if (this.options.includeCrossexBypass !== false) {
@@ -369,6 +402,8 @@ export class Phase1MarketRecorder {
     if (this.hlPingTimer) clearInterval(this.hlPingTimer);
     if (this.cxPingTimer) clearInterval(this.cxPingTimer);
     if (this.fundingPollTimer) clearInterval(this.fundingPollTimer);
+    if (this.healthTimer) clearInterval(this.healthTimer);
+    this.eventLoopDelay.disable();
     for (const controller of this.bnAbortControllers.values()) controller.abort();
     this.bnAbortControllers.clear();
     this.bnInFlightConnGens.clear();

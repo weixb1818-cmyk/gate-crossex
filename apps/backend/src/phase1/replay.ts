@@ -20,8 +20,10 @@ import type {
 export type StrategyVersion = 'bbo_v1' | 'vwap_taker_v2';
 export type Direction = 'LONG_BN_SHORT_HL' | 'LONG_HL_SHORT_BN';
 
+type FeeSnapshotSource = 'account_api' | 'manual_snapshot' | 'public_fee_schedule' | 'vip0_fallback';
+
 export interface FeeScheduleAssumption {
-  source: 'account_api' | 'manual_snapshot' | 'vip0_fallback';
+  source: FeeSnapshotSource | 'unspecified_snapshot';
   binanceContract: string;
   binanceRole: 'TAKER';
   binanceTakerFeeRate: string;
@@ -37,7 +39,7 @@ export interface FeeScheduleAssumption {
 }
 
 export interface SanitizedFeeSnapshotInput {
-  source?: 'account_api' | 'manual_snapshot' | 'vip0_fallback';
+  source?: FeeSnapshotSource;
   fetchedAt?: string | null;
   effectiveWindowNote?: string | null;
   isHistoricalRetrospective?: boolean;
@@ -98,8 +100,13 @@ export function resolveFeeScheduleFromSnapshot(
 
   const bn = pickVenueRate('BINANCE', bnSymbol);
   const hl = pickVenueRate('HYPERLIQUID', hlSymbol);
-  const source = snapshot.source ?? 'account_api';
-  const retrospectiveLabel = snapshot.isHistoricalRetrospective ? 'retrospective_scenario_recalculation' : 'window_matched';
+  const source = snapshot.source ?? 'unspecified_snapshot';
+  const hasDocumentedWindow = (source === 'account_api' || source === 'manual_snapshot')
+    && Number.isFinite(Date.parse(snapshot.fetchedAt ?? ''))
+    && Boolean(snapshot.effectiveWindowNote?.trim());
+  const isHistoricalRetrospective = snapshot.isHistoricalRetrospective === true || !hasDocumentedWindow;
+  const windowLabel = isHistoricalRetrospective ? 'retrospective_scenario_recalculation' : 'effective_window_documented';
+  const provenance = `${source} (${windowLabel}): BN ${bn.matchedBy}=${bn.rate}, HL ${hl.matchedBy}=${hl.rate}, fetchedAt=${snapshot.fetchedAt ?? 'unspecified'}`;
   return {
     source,
     binanceContract: `${bnSymbol} (ETHUSDT)`,
@@ -112,9 +119,8 @@ export function resolveFeeScheduleFromSnapshot(
     hyperliquidMatchedBy: hl.matchedBy,
     fetchedAt: snapshot.fetchedAt ?? null,
     effectiveWindowNote: snapshot.effectiveWindowNote ?? null,
-    isHistoricalRetrospective: snapshot.isHistoricalRetrospective ?? false,
-    note: snapshot.note
-      ?? `${source} (${retrospectiveLabel}): BN ${bn.matchedBy}=${bn.rate}, HL ${hl.matchedBy}=${hl.rate}, fetchedAt=${snapshot.fetchedAt ?? 'unspecified'}`,
+    isHistoricalRetrospective,
+    note: snapshot.note ? `${provenance}. ${snapshot.note}` : provenance,
   };
 }
 
@@ -476,7 +482,7 @@ export interface TradeScorecardRow {
   denominator_rule: string;
   fx_usdc_usdt: string;
   fx_source: string;
-  fee_source: 'account_api' | 'manual_snapshot' | 'vip0_fallback';
+  fee_source: FeeScheduleAssumption['source'];
   fee_assumption_detail: string;
   exit_assumption: string;
   bbo_entry_spread_bps: string | null;

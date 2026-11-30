@@ -305,6 +305,8 @@ export function evaluateFundingStrategyPathComparison(params: {
   direction: 'LONG_BN_SHORT_HL' | 'LONG_HL_SHORT_BN';
   bnPred: FundingPredictionRecorded;
   hlPred: FundingPredictionRecorded;
+  decisionTs: number;
+  holdUntilTs: number;
   fxRate: string;
   currentCloseSpreadCostUsd: string;
   projectedNextCloseSpreadCostUsd: string;
@@ -317,27 +319,33 @@ export function evaluateFundingStrategyPathComparison(params: {
   decision: 'HOLD' | 'EXIT';
   realizedSettledFundingUsd: string;
 } {
+  if (!Number.isSafeInteger(params.decisionTs) || !Number.isSafeInteger(params.holdUntilTs)
+    || params.holdUntilTs < params.decisionTs) {
+    throw new RangeError('Funding hold window must use ordered millisecond timestamps');
+  }
   const qty = new Decimal(params.qtyEth);
   const bnIsLong = params.direction === 'LONG_BN_SHORT_HL';
   const bnSign = bnIsLong ? -1 : 1;
   const hlSign = bnIsLong ? 1 : -1;
 
-  // Hourly pro-rated comparison or next single settlement comparison:
-  const bnInterval = params.bnPred.intervalHours ?? 8;
-  const bnHourlyUsd = qty
-    .mul(params.bnPred.markPrice)
-    .mul(params.bnPred.fundingRate)
-    .div(bnInterval)
-    .mul(bnSign);
-  const hlHourlyUsd = qty
-    .mul(params.hlPred.indexOrOraclePrice)
-    .mul(params.hlPred.fundingRate)
-    .mul(params.fxRate)
-    .mul(hlSign);
+  // Each point-in-time prediction covers its next announced settlement.
+  const includesSettlement = (prediction: FundingPredictionRecorded): boolean =>
+    prediction.recvTs <= params.decisionTs
+    && prediction.nextFundingTime !== null
+    && prediction.nextFundingTime > params.decisionTs
+    && prediction.nextFundingTime <= params.holdUntilTs;
+  const bnFundingUsd = includesSettlement(params.bnPred)
+    ? qty.mul(params.bnPred.markPrice).mul(params.bnPred.fundingRate).mul(bnSign)
+    : new Decimal(0);
+  const hlFundingUsd = includesSettlement(params.hlPred)
+    ? qty.mul(params.hlPred.indexOrOraclePrice).mul(params.hlPred.fundingRate).mul(params.fxRate).mul(hlSign)
+    : new Decimal(0);
 
-  const predictedNetNextHour = bnHourlyUsd.plus(hlHourlyUsd).minus(params.borrowingCostPerHourUsd);
+  const borrowingCostUsd = new Decimal(params.borrowingCostPerHourUsd)
+    .mul(params.holdUntilTs - params.decisionTs).div(3_600_000);
+  const predictedNet = bnFundingUsd.plus(hlFundingUsd).minus(borrowingCostUsd);
   const closeNowEv = new Decimal(params.currentCloseSpreadCostUsd).negated();
-  const holdEv = predictedNetNextHour.minus(params.projectedNextCloseSpreadCostUsd);
+  const holdEv = predictedNet.minus(params.projectedNextCloseSpreadCostUsd);
 
   let settledSum = new Decimal(0);
   for (const s of params.settledDuringHold ?? []) {
@@ -358,7 +366,7 @@ export function evaluateFundingStrategyPathComparison(params: {
   }
 
   return {
-    predictedNetNextPeriodUsd: predictedNetNextHour.toDecimalPlaces(8).toString(),
+    predictedNetNextPeriodUsd: predictedNet.toDecimalPlaces(8).toString(),
     holdEvUsd: holdEv.toDecimalPlaces(8).toString(),
     closeNowEvUsd: closeNowEv.toDecimalPlaces(8).toString(),
     decision: holdEv.gt(closeNowEv) ? 'HOLD' : 'EXIT',

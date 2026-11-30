@@ -8,7 +8,7 @@ import { loadConfig } from '../config.js';
 import { DEFAULT_CREDENTIAL_PROFILE, MemoryCredentialVault } from '../credential-vault.js';
 import type { GateCrossExAccount } from '../crossex-client.js';
 import { openDatabase } from '../database.js';
-import type { CaptureCatalogMeta, RecordedMarketEvent } from '../phase1/types.js';
+import type { CaptureCatalogMeta, FundingPredictionRecorded, RecordedMarketEvent } from '../phase1/types.js';
 import { TradingRuntime } from '../trading-runtime.js';
 import { TradingSession } from '../trading-session.js';
 import {
@@ -694,6 +694,8 @@ describe('Phase 2 Funding Strategy Path Simulator', () => {
     const holdEval = evaluateFundingStrategyPathComparison({
       qtyEth: '0.500',
       direction: 'LONG_BN_SHORT_HL',
+      decisionTs: 1_000,
+      holdUntilTs: 3_601_000,
       bnPred: {
         type: 'funding_pred',
         venue: 'BINANCE',
@@ -768,16 +770,17 @@ describe('Phase 2 Funding Strategy Path Simulator', () => {
       ],
     });
 
-    // BN hourly = -(0.5*3000*0.0001)/8 = -0.01875; HL hourly = +(0.5*3000*0.001) = +1.50; borrow -0.05 -> 1.43125
-    // holdEv = 1.43125 - 0.20 = 1.23125 > closeNowEv = -0.90 -> HOLD
+    // The next hour contains only the HL settlement (+1.50) and one hour of borrowing (-0.05).
     expect(holdEval.decision).toBe('HOLD');
-    expect(holdEval.predictedNetNextPeriodUsd).toBe('1.43125');
+    expect(holdEval.predictedNetNextPeriodUsd).toBe('1.45');
     // Only non-backfill settlement (1.50 USD) is counted
     expect(holdEval.realizedSettledFundingUsd).toBe('1.5');
 
     const exitEval = evaluateFundingStrategyPathComparison({
       qtyEth: '0.500',
       direction: 'LONG_BN_SHORT_HL',
+      decisionTs: 1_000,
+      holdUntilTs: 3_601_000,
       bnPred: {
         type: 'funding_pred',
         venue: 'BINANCE',
@@ -814,5 +817,58 @@ describe('Phase 2 Funding Strategy Path Simulator', () => {
       borrowingCostPerHourUsd: '0.05',
     });
     expect(exitEval.decision).toBe('EXIT');
+  });
+
+  it.each([
+    { hours: 0.5, hlRecvTs: 1_000, expectedFunding: '0', expectedDecision: 'EXIT' },
+    { hours: 1, hlRecvTs: 1_000, expectedFunding: '0.02', expectedDecision: 'HOLD' },
+    { hours: 1, hlRecvTs: 1_001, expectedFunding: '0', expectedDecision: 'EXIT' },
+    { hours: 7, hlRecvTs: 1_000, expectedFunding: '-0.78', expectedDecision: 'EXIT' },
+  ])('evaluates known settlements within a $hours-hour hold window (HL received at $hlRecvTs)', ({
+    hours, hlRecvTs, expectedFunding, expectedDecision,
+  }) => {
+    const decisionTs = 1_000;
+    const hourMs = 3_600_000;
+    const bnPred: FundingPredictionRecorded = {
+      type: 'funding_pred',
+      venue: 'BINANCE',
+      recvSeq: 1,
+      recvTs: decisionTs,
+      source: 'bn_premium_index',
+      symbol: 'BINANCE_FUTURE_ETH_USDT',
+      fundingRate: '0.008',
+      nextFundingTime: decisionTs + 7 * hourMs,
+      nextFundingTimeSource: 'api_premium_index',
+      intervalHours: 8,
+      intervalSource: 'api_funding_info',
+      markPrice: '100',
+      indexOrOraclePrice: '100',
+    };
+    const hlPred: FundingPredictionRecorded = {
+      ...bnPred,
+      venue: 'HYPERLIQUID',
+      recvSeq: 2,
+      recvTs: hlRecvTs,
+      source: 'hl_meta_ctx',
+      symbol: 'HYPERLIQUID_FUTURE_ETH_USDC',
+      fundingRate: '0.0002',
+      nextFundingTime: decisionTs + hourMs,
+      nextFundingTimeSource: 'derived_utc_hour',
+      intervalHours: 1,
+      intervalSource: 'protocol_hourly_spec',
+    };
+
+    expect(evaluateFundingStrategyPathComparison({
+      qtyEth: '1',
+      direction: 'LONG_BN_SHORT_HL',
+      decisionTs,
+      holdUntilTs: decisionTs + hours * hourMs,
+      bnPred,
+      hlPred,
+      fxRate: '1',
+      currentCloseSpreadCostUsd: '0',
+      projectedNextCloseSpreadCostUsd: '0',
+      borrowingCostPerHourUsd: '0',
+    })).toMatchObject({ predictedNetNextPeriodUsd: expectedFunding, decision: expectedDecision });
   });
 });
