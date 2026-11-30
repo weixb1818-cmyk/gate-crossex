@@ -340,7 +340,7 @@ export function FundingDetailView({ asset, onBack, fundingOverview, onFundingOve
     </section>
   </div>;
 }
-export function FundingRatesView({ marketSnapshot, onMarketFallback, onOpenAsset, onOpenStrategy, metric, onMetricChange, fundingOverview, onFundingOverview, fundingHistoryCache, onFundingHistoryEntries }: {
+export function FundingRatesView({ marketSnapshot, onMarketFallback, onOpenAsset, onOpenStrategy, metric, onMetricChange, fundingOverview, fundingOverviewReceivedAtMs, onFundingOverview, fundingHistoryCache, onFundingHistoryEntries }: {
   marketSnapshot: MarketSnapshot | null;
   onMarketFallback: () => Promise<void>;
   onOpenAsset: (asset: string) => void;
@@ -348,6 +348,7 @@ export function FundingRatesView({ marketSnapshot, onMarketFallback, onOpenAsset
   metric: FundingMetric;
   onMetricChange: (metric: FundingMetric) => void;
   fundingOverview: FundingOverviewResponse | null;
+  fundingOverviewReceivedAtMs: number | null;
   onFundingOverview: (overview: FundingOverviewResponse) => void;
   fundingHistoryCache: FundingHistoryCache;
   onFundingHistoryEntries: (duration: FundingHistoryDuration, entries: FundingHistoryEntry[]) => void;
@@ -362,7 +363,7 @@ export function FundingRatesView({ marketSnapshot, onMarketFallback, onOpenAsset
   const [historyRefreshTick, setHistoryRefreshTick] = useState(0);
   const historySymbolsRef = useRef<string[]>([]);
   const marketFallbackRequestedRef = useRef(false);
-  const initialOverviewRef = useRef(fundingOverview);
+  const initialOverviewReceivedAtMs = useRef(fundingOverviewReceivedAtMs);
   const sortRequestRef = useRef(0);
   const [preparingSort, setPreparingSort] = useState<FundingSortKey | null>(null);
   const [minOiMillionsText, setMinOiMillionsText] = useState(DEFAULT_MIN_AVG_OI_MILLIONS);
@@ -389,10 +390,10 @@ export function FundingRatesView({ marketSnapshot, onMarketFallback, onOpenAsset
           if (!cancelled) timer = window.setTimeout(load, FUNDING_OVERVIEW_POLL_MS);
         });
     };
-    const cachedAt = Date.parse(initialOverviewRef.current?.fetchedAt ?? '');
-    const initialDelay = Number.isFinite(cachedAt)
-      ? Math.min(FUNDING_OVERVIEW_POLL_MS, Math.max(0, FUNDING_OVERVIEW_POLL_MS - (Date.now() - cachedAt)))
-      : 0;
+    const receivedAtMs = initialOverviewReceivedAtMs.current;
+    const initialDelay = receivedAtMs === null
+      ? 0
+      : Math.max(0, FUNDING_OVERVIEW_POLL_MS - (performance.now() - receivedAtMs));
     timer = window.setTimeout(load, initialDelay);
     return () => {
       cancelled = true;

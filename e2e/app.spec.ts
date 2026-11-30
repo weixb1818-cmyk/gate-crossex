@@ -621,6 +621,14 @@ test.describe.serial('local trading terminal', () => {
   test('preserves the selected funding period after viewing pair details', async ({ page }) => {
     const requestedPaths: string[] = [];
     page.on('request', (request) => requestedPaths.push(`${request.method()} ${new URL(request.url()).pathname}`));
+    await page.route('**/api/markets/funding-overview', async (route) => {
+      const response = await route.fetch();
+      const overview = await response.json();
+      await route.fulfill({
+        response,
+        json: { ...overview, fetchedAt: new Date(Date.now() - 60_000).toISOString() },
+      });
+    });
     await page.goto('/funding-rates');
     const riskDialog = page.getByRole('dialog', { name: 'Risk disclaimer' });
     await riskDialog.waitFor({ state: 'visible', timeout: 1_000 }).catch(() => undefined);

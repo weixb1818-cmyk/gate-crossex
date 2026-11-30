@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type Database from 'better-sqlite3';
 import { loadConfig } from '../config.js';
 import { DEFAULT_CREDENTIAL_PROFILE, MemoryCredentialVault } from '../credential-vault.js';
@@ -17,6 +18,7 @@ import {
 import {
   buildCrossExShadowOrderIntent,
   SimulatedCrossExGateway,
+  type FaultScriptAction,
 } from './shadow-gateway.js';
 import {
   evaluateFundingStrategyPathComparison,
@@ -268,6 +270,26 @@ describe('Phase 2 CrossEx Order Semantics & Payload Validation', () => {
     expect(marketReduceOnly.request.reduce_only).toBe('true');
     expect(marketReduceOnly.unboundedPriceRisk).toBe(true);
   });
+
+  it.each([
+    ['BUY', '3003.5'],
+    ['SELL', '2997.5'],
+  ] as const)('keeps a %s price within its protective cap after tick rounding', (side, price) => {
+    const intent = buildCrossExShadowOrderIntent({
+      intentId: 'off-tick-cap',
+      symbol: 'BINANCE_FUTURE_ETH_USDT',
+      side,
+      semantics: 'PROTECTIVE_LIMIT_IOC',
+      qtyEth: '0.2',
+      referencePrice: '3000.50',
+      protectiveSlippageBps: '10',
+      reduceOnly: false,
+      catalog: createEthCatalog(),
+      decisionTs: 1_783_600_000_000,
+    });
+
+    expect(intent.request.price).toBe(price);
+  });
 });
 
 describe('Phase 2 SharedMarginCoordinator & Risk Guardrails', () => {
@@ -518,6 +540,65 @@ describe('Phase 2 SimulatedCrossExGateway Fault Scenarios & TradingRuntime Recov
     expect(timestamps[0]?.terminalFillTs).not.toBeNull();
   });
 
+  const incompleteRepairs: Array<{ repair: FaultScriptAction; residual: string }> = [
+    { repair: { kind: 'ZERO_FILL_IOC' }, residual: '0.12' },
+    { repair: { kind: 'PARTIAL_FILL_IOC', fillQty: '0.03', fillPrice: '3000' }, residual: '0.09' },
+    { repair: { kind: 'REJECT_4XX', label: 'REDUCE_ONLY_REJECTED' }, residual: '0.12' },
+  ];
+
+  it.each(incompleteRepairs)('retains margin and blocks new clips after incomplete repair: $repair.kind', async ({ repair, residual }) => {
+    const atMs = 1_783_600_000_000;
+    const margin = new SharedMarginCoordinator();
+    const gateway = new SimulatedCrossExGateway({ nowMs: () => atMs });
+    const coordinator = new Phase2ShadowCoordinator({ adapter: createHealthyAdapter(atMs), margin, gateway });
+    gateway.enqueueFaultScript(
+      { kind: 'FILL', fillPrice: '3000.50' },
+      { kind: 'PARTIAL_FILL_IOC', fillQty: '0.08', fillPrice: '3001.20' },
+      repair,
+    );
+    const clip = {
+      clipId: 'incomplete-repair',
+      strategyId: 'eth-arb',
+      direction: 'LONG_BN_SHORT_HL',
+      qtyEth: '0.2',
+      atMs,
+      mode: 'TAKER_TAKER',
+      executeOnSimulator: true,
+    } as const;
+
+    const result = await coordinator.runShadowEntryClip(clip);
+
+    expect(result).toMatchObject({ admitted: true, blockReason: 'SHADOW_RESIDUAL_EXPOSURE', residualExposureEth: residual });
+    expect(Number(margin.getTotalReservedMarginUsd())).toBeGreaterThan(220);
+    expect(result.settledReservationMarginUsd).toBe(margin.getTotalReservedMarginUsd());
+    await expect(coordinator.runShadowEntryClip({ ...clip, clipId: 'next-clip' })).resolves.toMatchObject({
+      admitted: false,
+      blockReason: 'SHADOW_RESIDUAL_EXPOSURE',
+    });
+    expect(gateway.submittedRequests).toHaveLength(3);
+  });
+
+  it('reconciles a timed-out primary fill without submitting it again', async () => {
+    const atMs = 1_783_600_000_000;
+    const margin = new SharedMarginCoordinator();
+    const gateway = new SimulatedCrossExGateway({ nowMs: () => atMs });
+    const coordinator = new Phase2ShadowCoordinator({ adapter: createHealthyAdapter(atMs), margin, gateway });
+    gateway.enqueueFaultScript({ kind: 'AMBIGUOUS_SUBMIT_THEN_FILLED', fillQty: '0.1' });
+
+    const result = await coordinator.runShadowEntryClip({
+      clipId: 'ambiguous-primary',
+      strategyId: 'eth-arb',
+      direction: 'LONG_BN_SHORT_HL',
+      qtyEth: '0.2',
+      atMs,
+      mode: 'TAKER_TAKER',
+      executeOnSimulator: true,
+    });
+
+    expect(result).toMatchObject({ admitted: true, blockReason: null, residualExposureEth: '0' });
+    expect(gateway.submittedRequests.map((request) => request.qty)).toEqual(['0.2', '0.1']);
+  });
+
   it('hedges exact confirmed qty when resting MAKER_POC receives a late fill during cancellation', async () => {
     let clock = 1_783_600_000_000;
     const adapter = createHealthyAdapter(clock);
@@ -555,7 +636,7 @@ describe('Phase 2 SimulatedCrossExGateway Fault Scenarios & TradingRuntime Recov
     const directory = mkdtempSync(join(tmpdir(), 'gate-crossex-phase2-'));
     const config = loadConfig({
       GCT_DATA_DIR: directory,
-      GCT_MIGRATIONS_DIR: resolve(process.cwd(), '../../migrations'),
+      GCT_MIGRATIONS_DIR: fileURLToPath(new URL('../../../../migrations', import.meta.url)),
     });
     const session = new TradingSession();
     session.set('live');

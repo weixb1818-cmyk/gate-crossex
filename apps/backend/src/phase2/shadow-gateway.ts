@@ -99,7 +99,7 @@ export function buildCrossExShadowOrderIntent(params: {
     const rawLimit = params.side === 'BUY'
       ? refPrice.mul(new Decimal(1).plus(capBps.div(10_000)))
       : refPrice.mul(new Decimal(1).minus(capBps.div(10_000)));
-    price = roundDecimalToStep(rawLimit, rule.tickSize, params.side === 'BUY' ? 'up' : 'down').toString();
+    price = roundDecimalToStep(rawLimit, rule.tickSize, params.side === 'BUY' ? 'down' : 'up').toString();
   } else if (params.semantics === 'MAKER_POC') {
     type = 'LIMIT';
     timeInForce = 'POC';

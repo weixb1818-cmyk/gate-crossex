@@ -1,5 +1,6 @@
 import { Decimal } from 'decimal.js';
 import type { GateCredentials } from '../credential-vault.js';
+import { GateApiError, type CrossExOrderRequest, type GateCrossExOrder } from '../crossex-client.js';
 import type { FundingPredictionRecorded, FundingSettledRecorded, RecordedMarketEvent } from '../phase1/types.js';
 import {
   NativeDualMarketAdapter,
@@ -7,6 +8,7 @@ import {
 } from './native-market-adapter.js';
 import {
   buildCrossExShadowOrderIntent,
+  roundDecimalToStep,
   type ShadowOrderIntent,
   type SimulatedCrossExGateway,
 } from './shadow-gateway.js';
@@ -57,6 +59,7 @@ export class Phase2ShadowCoordinator {
   readonly adapter: NativeDualMarketAdapter;
   readonly margin: SharedMarginCoordinator;
   readonly gateway: SimulatedCrossExGateway;
+  private openingBlockReason: string | null = null;
 
   constructor(params: {
     adapter: NativeDualMarketAdapter;
@@ -93,6 +96,16 @@ export class Phase2ShadowCoordinator {
     settledReservationMarginUsd: string | null;
   }> {
     const health = this.adapter.evaluateHealth(params.atMs, params.qtyEth);
+    if (this.openingBlockReason) {
+      return {
+        admitted: false,
+        blockReason: this.openingBlockReason,
+        health,
+        intents: [],
+        residualExposureEth: '0',
+        settledReservationMarginUsd: null,
+      };
+    }
     if (!health.valid || !health.bnView || !health.hlView) {
       return {
         admitted: false,
@@ -122,33 +135,6 @@ export class Phase2ShadowCoordinator {
     const shortBook = shortVenue === 'BINANCE' ? health.bnView : health.hlView;
     const longPrice = longBook.bestAsk![0];
     const shortPrice = shortBook.bestBid![0];
-    const longNotionalUsdt = new Decimal(params.qtyEth)
-      .mul(longPrice)
-      .mul(longVenue === 'BINANCE' ? 1 : health.fxRate)
-      .toDecimalPlaces(6)
-      .toString();
-
-    const reservationRes = this.margin.tryReserve({
-      reservationId: params.clipId,
-      strategyId: params.strategyId,
-      mode: 'SHADOW',
-      leverage: '5',
-      perLegNotionalUsd: longNotionalUsdt,
-      atMs: params.atMs,
-      accountAvailableMarginUsd: params.accountAvailableMarginUsd,
-    });
-    if (!reservationRes.ok) {
-      return {
-        admitted: false,
-        blockReason: reservationRes.reason,
-        health,
-        intents: [],
-        residualExposureEth: '0',
-        settledReservationMarginUsd: null,
-      };
-    }
-
-    const intents: ShadowOrderIntent[] = [];
     const buildForLeg = (
       venue: 'BINANCE' | 'HYPERLIQUID',
       side: 'BUY' | 'SELL',
@@ -176,7 +162,32 @@ export class Phase2ShadowCoordinator {
     const hedgeIntent = primaryIsLong
       ? buildForLeg(shortVenue, 'SELL', shortPrice, false)
       : buildForLeg(longVenue, 'BUY', longPrice, false);
-    intents.push(firstIntent, hedgeIntent);
+    const intents = [firstIntent, hedgeIntent];
+    const perLegNotionalUsdt = Decimal.max(...intents.map((intent) =>
+      new Decimal(intent.request.qty!)
+        .mul(Decimal.max(intent.referenceBookPrice, intent.request.price ?? '0'))
+        .mul(intent.venue === 'BINANCE' ? 1 : health.fxRate),
+    ));
+
+    const reservationRes = this.margin.tryReserve({
+      reservationId: params.clipId,
+      strategyId: params.strategyId,
+      mode: 'SHADOW',
+      leverage: '5',
+      perLegNotionalUsd: perLegNotionalUsdt.toString(),
+      atMs: params.atMs,
+      accountAvailableMarginUsd: params.accountAvailableMarginUsd,
+    });
+    if (!reservationRes.ok) {
+      return {
+        admitted: false,
+        blockReason: reservationRes.reason,
+        health,
+        intents: [],
+        residualExposureEth: '0',
+        settledReservationMarginUsd: null,
+      };
+    }
 
     if (!params.executeOnSimulator) {
       const settled = this.margin.settleReservation(params.clipId, '1');
@@ -190,70 +201,96 @@ export class Phase2ShadowCoordinator {
       };
     }
 
-    // Execute primary + hedge + repair cleanly against SimulatedCrossExGateway.
-    const leg1Res = await this.gateway.createOrder(SHADOW_CREDENTIALS, firstIntent.request);
-    let leg1Order = await this.gateway.queryOrder(SHADOW_CREDENTIALS, leg1Res.order_id);
-    if (leg1Order.state === 'OPEN') {
-      // Simulate timeout -> cancel -> check for late fill during cancellation!
-      await this.gateway.cancelOrder(SHADOW_CREDENTIALS, leg1Res.order_id);
-      leg1Order = await this.gateway.queryOrder(SHADOW_CREDENTIALS, leg1Res.order_id);
-    }
+    try {
+      const leg1Order = await this.submitAndConfirm(firstIntent.request);
+      const leg1Filled = new Decimal(leg1Order?.executed_qty || '0');
+      if (leg1Filled.isZero()) {
+        this.margin.releaseReservation(params.clipId);
+        return {
+          admitted: true,
+          blockReason: leg1Order ? null : 'SHADOW_PRIMARY_ORDER_REJECTED',
+          health,
+          intents,
+          residualExposureEth: '0',
+          settledReservationMarginUsd: '0',
+        };
+      }
 
-    const leg1Filled = new Decimal(leg1Order.executed_qty || '0');
-    if (leg1Filled.lte(0)) {
-      this.margin.releaseReservation(params.clipId);
+      const hedgeQty = roundDecimalToStep(leg1Filled, hedgeIntent.lotSize, 'down');
+      const hedgeRule = catalog.crossexRules.find((rule) => rule.symbol === hedgeIntent.symbol)!;
+      const hedgeOrder = hedgeQty.gte(hedgeRule.minSize)
+        && (!hedgeRule.minNotional || hedgeQty.mul(hedgeIntent.referenceBookPrice).gte(hedgeRule.minNotional))
+        ? await this.submitAndConfirm({ ...hedgeIntent.request, qty: hedgeQty.toString() })
+        : null;
+      const leg2Filled = new Decimal(hedgeOrder?.executed_qty || '0');
+      let residual = leg1Filled.minus(leg2Filled);
+
+      if (residual.gt(0)) {
+        const flattenSide = firstIntent.request.side === 'BUY' ? 'SELL' : 'BUY';
+        const flattenBook = firstIntent.venue === 'BINANCE' ? health.bnView : health.hlView;
+        const flattenPrice = flattenSide === 'SELL' ? flattenBook.bestBid![0] : flattenBook.bestAsk![0];
+        const flattenRule = catalog.crossexRules.find((rule) => rule.symbol === firstIntent.symbol)!;
+        const flattenQty = roundDecimalToStep(residual, firstIntent.lotSize, 'down');
+        if (flattenQty.gte(flattenRule.minSize)
+          && (!flattenRule.minNotional || flattenQty.mul(flattenPrice).gte(flattenRule.minNotional))) {
+          const flattenIntent = buildCrossExShadowOrderIntent({
+            intentId: `${params.clipId}-flatten`,
+            symbol: firstIntent.request.symbol as 'BINANCE_FUTURE_ETH_USDT' | 'HYPERLIQUID_FUTURE_ETH_USDC',
+            side: flattenSide,
+            semantics: 'PROTECTIVE_LIMIT_IOC',
+            qtyEth: flattenQty.toString(),
+            referencePrice: flattenPrice,
+            protectiveSlippageBps: params.protectiveSlippageBps ?? '25',
+            reduceOnly: true,
+            catalog,
+            decisionTs: params.atMs,
+          });
+          intents.push(flattenIntent);
+          const flattenOrder = await this.submitAndConfirm(flattenIntent.request);
+          residual = residual.minus(flattenOrder?.executed_qty || '0');
+        }
+      }
+
+      const blockReason = residual.isZero() ? null : 'SHADOW_RESIDUAL_EXPOSURE';
+      if (blockReason) this.openingBlockReason = blockReason;
+      const plannedQty = Decimal.min(firstIntent.request.qty!, hedgeIntent.request.qty!);
+      const filledRatio = leg2Filled.div(plannedQty).toString();
+      const reservedMarginUsd = blockReason
+        ? reservationRes.reservation.reservedMarginUsd
+        : this.margin.settleReservation(params.clipId, filledRatio)?.reservedMarginUsd ?? '0';
       return {
         admitted: true,
-        blockReason: null,
+        blockReason,
         health,
         intents,
-        residualExposureEth: '0',
-        settledReservationMarginUsd: '0',
+        residualExposureEth: residual.abs().toString(),
+        settledReservationMarginUsd: reservedMarginUsd,
       };
+    } catch (error) {
+      this.openingBlockReason = 'SHADOW_ORDER_STATE_UNCONFIRMED';
+      throw error;
     }
+  }
 
-    // Hedge ONLY confirmed executed quantity of leg1 (with protective LIMIT+IOC)!
-    const hedgeReq = {
-      ...hedgeIntent.request,
-      qty: leg1Filled.toString(),
-    };
-    const hedgeRes = await this.gateway.createOrder(SHADOW_CREDENTIALS, hedgeReq);
-    const hedgeOrder = await this.gateway.queryOrder(SHADOW_CREDENTIALS, hedgeRes.order_id);
-    const leg2Filled = new Decimal(hedgeOrder.executed_qty || '0');
-    const netResidual = leg1Filled.minus(leg2Filled);
-
-    if (netResidual.gt(0)) {
-      // Protective IOC failed/partial: repair residual via risk-reducing IOC flatten on leg1 side!
-      const flattenSide = firstIntent.request.side === 'BUY' ? 'SELL' : 'BUY';
-      const flattenIntent = buildCrossExShadowOrderIntent({
-        intentId: `${params.clipId}-flatten`,
-        symbol: firstIntent.symbol as 'BINANCE_FUTURE_ETH_USDT' | 'HYPERLIQUID_FUTURE_ETH_USDC',
-        side: flattenSide,
-        semantics: 'PROTECTIVE_LIMIT_IOC',
-        qtyEth: netResidual.toString(),
-        referencePrice: flattenSide === 'SELL'
-          ? (firstIntent.venue === 'BINANCE' ? health.bnView.bestBid![0] : health.hlView.bestBid![0])
-          : (firstIntent.venue === 'BINANCE' ? health.bnView.bestAsk![0] : health.hlView.bestAsk![0]),
-        protectiveSlippageBps: params.protectiveSlippageBps ?? '25',
-        reduceOnly: true,
-        catalog,
-        decisionTs: params.atMs,
-      });
-      intents.push(flattenIntent);
-      await this.gateway.createOrder(SHADOW_CREDENTIALS, flattenIntent.request);
+  private async submitAndConfirm(request: CrossExOrderRequest): Promise<GateCrossExOrder | null> {
+    let orderId: string;
+    try {
+      ({ order_id: orderId } = await this.gateway.createOrder(SHADOW_CREDENTIALS, request));
+    } catch (error) {
+      if (!(error instanceof GateApiError)) throw error;
+      if (error.statusCode === 400) return null;
+      if (error.statusCode !== 504 || !request.text) throw error;
+      orderId = request.text;
     }
-
-    const filledRatio = leg2Filled.div(params.qtyEth).toDecimalPlaces(8).toString();
-    const settled = this.margin.settleReservation(params.clipId, filledRatio);
-
-    return {
-      admitted: true,
-      blockReason: null,
-      health,
-      intents,
-      residualExposureEth: '0',
-      settledReservationMarginUsd: settled?.reservedMarginUsd ?? '0',
-    };
+    let order = await this.gateway.queryOrder(SHADOW_CREDENTIALS, orderId);
+    if (['NEW', 'OPEN', 'PARTIALLY_FILLED'].includes(order.state)) {
+      await this.gateway.cancelOrder(SHADOW_CREDENTIALS, order.order_id);
+      order = await this.gateway.queryOrder(SHADOW_CREDENTIALS, order.order_id);
+    }
+    if (!['FILLED', 'CANCELLED'].includes(order.state)) {
+      throw new Error(`Shadow order ${order.order_id} has unconfirmed state ${order.state}`);
+    }
+    return order;
   }
 }
 

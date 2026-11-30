@@ -691,3 +691,56 @@ npm --workspace apps/backend exec -- tsc --noEmit \
 1. **阶段代码先审确认**：请审计确认提交 `34c9124` 的 Phase 2 直连适配器、CrossEx 订单语义校验、共享保证金并发/护栏及模拟网关故障用例是否通过本轮阶段复核，以便在 24 小时录盘收口前消除执行层结构性问题。
 2. **VIP 0 费率就绪时序确认**：截至当前，业务方 CrossEx 正式账号尚未开启交易且为普通 VIP 0（无只读 API 凭证）。若到 `2026-11-29T09:25:29Z`（24h 样本外录盘结束）时账号仍未激活：是否允许开发团队按第 21.2 节先交付**原生 VIP 0 回退假设下的 24h 全量与逐时基线报告**（账户费率栏明确标为 `pending`）并同步附带敏感度 / Maker+IOC 影子分析，待后续只读 Key 就位后再补充 `--compare-fee-snapshot` 双费率对照？
 3. **后续极小额真单风控默认值复核（当前仍锁定 `liveOpenNotionalCapUsd = '0'`）**：[shared-margin-coordinator.ts](../apps/backend/src/phase2/shared-margin-coordinator.ts#L37) 当前暂置的影子/试错默认值（`shadowAccountBudgetUsd = 2000`、`maxPairNotionalUsd = 2000`、`maxOrderNotionalUsd = 1000`、`maxLeverage = 5`、`minAvailableMarginBufferRatio = 0.15`、`maxNakedNotionalUsd = 1000`、`maxNakedDurationMs = 5000ms`、`maxTrialLossUsd = 25`）仅作代码回归使用；待 24h 样本外与实际 VIP 0 费率复核后如拟讨论试单，请业务与审计届时指定正式实拨限额与停机负责人。
+
+## 二十四、24 小时 ETH 样本外回放与影子执行复核（2026-11-30）
+
+### 24.1 录盘与复现
+
+录盘清单记录的 UTC 起止为 `2026-11-28T09:25:29.797Z` 至 `2026-11-29T09:25:30.810Z`。原始事件共 4,820,840 条，其中 CrossEx 旁路帧 3,953,365 条。按原始事件核对，覆盖 Binance 的 3 次结算（16:00、00:00、08:00 UTC）和 Hyperliquid 的 24 次整点结算，另有启动时补录的 39 次历史结算。两腿在启动后约 30 分钟各有一次主动注入的断流。
+
+本机输入目录为 `.local-data/phase1/oos-24h-20261128/`。
+
+| 输入 | 字节数 | SHA-256 |
+| --- | ---: | --- |
+| `events.ndjson` | 3,890,174,778 | `c79310a3129c3f0b925e9e1c7fc6c10343327592545959145f983dbe982eb6ab` |
+| `manifest.json` | 2,296 | `398b1012514895cf5d0483586d1a21d3b877e9a24c686a038142c8c8785b62cb` |
+
+```bash
+npm run build:packages
+npm run build -w apps/backend
+npm run phase1:replay -w apps/backend -- \
+  --in "$PWD/.local-data/phase1/oos-24h-20261128/events.ndjson" \
+  --out "$PWD/.local-data/phase1/oos-24h-20261128/replay-baseline" \
+  --qty 0.500 --budget-usdt 2000 --leverage 5 --entry-bps-list 2,1 --tp-bps 0 \
+  --delays-ms 0,100 --hl-max-age-ms-list 15000,10000,5000 --bn-max-age-ms 15000
+```
+
+场景采用 1 bps 的默认退出深度缓冲，双 Taker 费率沿用原生场所假设（Binance 5 bps、Hyperliquid 4.5 bps）。CrossEx 账户实际费率仍为 `pending`。
+
+### 24.2 样本外基线结果
+
+全量 24 个组合已完成。Binance 盘口桥接 2 次，序列缺口 0 次；Hyperliquid 建连后记录到 10 次首帧恢复，逆序淘汰 0 次。三档有效报价重合时长如下，回放以首末事件接收时间计量，跨度为 86,400,699 ms。
+
+| Hyperliquid 报价年龄上限 | 双腿有效重合（ms） | 占比 |
+| --- | ---: | ---: |
+| 15 秒 | 86,392,834 | 99.99% |
+| 10 秒 | 68,058,201 | 78.77% |
+| 5 秒 | 33,051,790 | 38.25% |
+
+| 15 秒 / 2 bps / 100 ms | 触发 | 已闭环 | 期末持仓 | 已实现净额（USDT） | 期末平仓估值（USDT） |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `vwap_taker_v2`，24 小时样本外 | 20 | 20 | 0 | +3.742260 | 0 |
+| `bbo_v1`，24 小时样本外 | 105 | 104 | 1 | −100.411214 | −2.313533 |
+| `vwap_taker_v2`，前 9 小时样本 | 53 | 52 | 1 | +7.811108 | −1.099563 |
+
+样本外主档总手续费为 31.099186 USDT，资金费净收入为 0.031610 USDT。20 笔闭环中 18 笔净盈利，成交分布在 12 个 UTC 小时段。收益最高的小时是 11 月 29 日 08:00 UTC，7 笔闭环贡献 0.966354 USDT。全部组合期末在途订单和未估值仓位均为零。[前 9 小时回放报告](./phase1-9h-deliverables/report.md)
+
+固定主档的 20 笔成交，四腿累计折算名义额为 65,473.69 USDT。两所每笔 Taker 费率均增加约 0.572 bps 时，本窗口净额降至零。该测算固定成交集合。账户实际费率取得后还需用其重跑开仓判断，观察触发笔数和损益是否变化。
+
+本机输出目录为 `.local-data/phase1/oos-24h-20261128/replay-baseline/`。其中 `report.md` 第 3.1 节包含主档逐时损益与仓位，`scorecard.json` 包含全量汇总，`trades.csv` 有 556,253 条成交及拒绝记录，`funding_legs.csv` 有 426 条逐腿资金费记录。已从两个 CSV 重新汇总各组合的闭环数、期末持仓数、已实现净额、期末估值、手续费及资金费，并与计分表核对一致。
+
+### 24.3 二期影子执行复核
+
+- 对冲及只减仓修复使用确认后的累计成交量。修复单零成交、部分成交或被拒时，报告实际剩余 ETH 敞口，保留该批预留额度并阻止当前影子协调器继续开仓。模拟网关返回 504 时先按客户端订单标识查询原单，未能确认状态时保留预留并阻止后续开仓。
+- 保护价限价单按交易所 tick 向保护区间内取整。保证金预留按两腿中较高的名义额计算，包含保护价和 USDC/USDT 折算。
+- 二期回归覆盖保护价舍入、零成交修复、部分修复、修复被拒、提交超时后的成交查询与撤单期间迟到成交。测试使用模拟网关，实盘开仓额度为零。[回归用例](../apps/backend/src/phase2/phase2.test.ts)
