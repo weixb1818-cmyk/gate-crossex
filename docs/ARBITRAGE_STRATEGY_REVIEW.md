@@ -997,3 +997,5 @@ node scripts/report-eth-crossex-shadow.mjs \
   .local-data/phase1/eth-crossex-shadow-24h-20261201 \
   2026-12-01T05:05:00Z 2026-12-02T05:05:00Z
 ```
+
+回放完成后，交付任务核对逐笔台账的闭环、期末仓位、在途、手续费及资金费与分档汇总是否一致，再生成正式报告 `docs/eth-crossex-shadow-24h-20261201.md` 并提交到 `main`。报告附原始行情、清单、健康日志、费率快照、回放结果和逐笔台账的 SHA-256，原始文件保留在录盘机。若录盘或回放校验失败，保留原始证据及错误日志供复审。
