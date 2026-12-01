@@ -2,6 +2,7 @@ import { Decimal } from 'decimal.js';
 import type { GateCredentials } from '../credential-vault.js';
 import { GateApiError, type CrossExOrderRequest, type GateCrossExOrder } from '../crossex-client.js';
 import type { FundingPredictionRecorded, FundingSettledRecorded, RecordedMarketEvent } from '../phase1/types.js';
+import type { CrossExDepthGate } from './crossex-depth-gate.js';
 import {
   NativeDualMarketAdapter,
   type NativeMarketHealthReport,
@@ -59,16 +60,20 @@ export class Phase2ShadowCoordinator {
   readonly adapter: NativeDualMarketAdapter;
   readonly margin: SharedMarginCoordinator;
   readonly gateway: SimulatedCrossExGateway;
+  private readonly depthGate?: CrossExDepthGate;
   private openingBlockReason: string | null = null;
+  private blockedResidualExposureEth = '0';
 
   constructor(params: {
     adapter: NativeDualMarketAdapter;
     margin: SharedMarginCoordinator;
     gateway: SimulatedCrossExGateway;
+    depthGate?: CrossExDepthGate;
   }) {
     this.adapter = params.adapter;
     this.margin = params.margin;
     this.gateway = params.gateway;
+    this.depthGate = params.depthGate;
   }
 
   /**
@@ -94,15 +99,25 @@ export class Phase2ShadowCoordinator {
     intents: ShadowOrderIntent[];
     residualExposureEth: string;
     settledReservationMarginUsd: string | null;
+    interruptionRecovery?: {
+      confirmedOpeningQtyEth: string;
+      repairedQtyEth: string;
+      needsManualIntervention: boolean;
+      reconciliation: ReturnType<SharedMarginCoordinator['reconcileAfterRestart']>;
+    };
   }> {
     const health = this.adapter.evaluateHealth(params.atMs, params.qtyEth);
-    if (this.openingBlockReason) {
+    const initialDepth = this.depthGate?.evaluate(params.atMs, params.qtyEth);
+    const depthBlockReason = initialDepth?.allowNewRisk === false
+      ? initialDepth.legs.flatMap(({ symbol, reason }) => reason ? [`${symbol}:${reason}`] : []).join('|')
+      : null;
+    if (this.openingBlockReason || depthBlockReason) {
       return {
         admitted: false,
-        blockReason: this.openingBlockReason,
+        blockReason: this.openingBlockReason ?? depthBlockReason,
         health,
         intents: [],
-        residualExposureEth: '0',
+        residualExposureEth: this.blockedResidualExposureEth,
         settledReservationMarginUsd: null,
       };
     }
@@ -202,6 +217,26 @@ export class Phase2ShadowCoordinator {
     }
 
     try {
+      const baselinePositions = this.depthGate
+        ? this.margin.reconcileAfterRestart({
+            openRemoteOrderIds: [],
+            exchangePositions: await this.gateway.queryPositions(),
+            expectedPositionsBySymbol: {},
+          }).netResidualBySymbol
+        : {};
+      const submissionDepth = this.depthGate?.evaluate(params.atMs, params.qtyEth);
+      if (this.openingBlockReason || (submissionDepth
+        && (!submissionDepth.allowNewRisk || submissionDepth.connGen !== initialDepth?.connGen))) {
+        this.margin.releaseReservation(params.clipId);
+        return {
+          admitted: false,
+          blockReason: this.openingBlockReason ?? 'SHADOW_DEPTH_CHANGED_BEFORE_SUBMIT',
+          health,
+          intents: [],
+          residualExposureEth: this.blockedResidualExposureEth,
+          settledReservationMarginUsd: null,
+        };
+      }
       const leg1Order = await this.submitAndConfirm(firstIntent.request);
       const leg1Filled = new Decimal(leg1Order?.executed_qty || '0');
       if (leg1Filled.isZero()) {
@@ -216,9 +251,16 @@ export class Phase2ShadowCoordinator {
         };
       }
 
+      const currentDepth = this.depthGate?.evaluate(
+        Math.max(params.atMs, Number(leg1Order?.update_time || '0')),
+        params.qtyEth,
+      );
+      const interrupted = currentDepth !== undefined
+        && (!currentDepth.allowNewRisk || currentDepth.connGen !== initialDepth?.connGen);
+      if (interrupted) this.openingBlockReason = 'SHADOW_INTERRUPTION_RECOVERY_PENDING';
       const hedgeQty = roundDecimalToStep(leg1Filled, hedgeIntent.lotSize, 'down');
       const hedgeRule = catalog.crossexRules.find((rule) => rule.symbol === hedgeIntent.symbol)!;
-      const hedgeOrder = hedgeQty.gte(hedgeRule.minSize)
+      const hedgeOrder = !interrupted && hedgeQty.gte(hedgeRule.minSize)
         && (!hedgeRule.minNotional || hedgeQty.mul(hedgeIntent.referenceBookPrice).gte(hedgeRule.minNotional))
         ? await this.submitAndConfirm({ ...hedgeIntent.request, qty: hedgeQty.toString() })
         : null;
@@ -251,8 +293,17 @@ export class Phase2ShadowCoordinator {
         }
       }
 
-      const blockReason = residual.isZero() ? null : 'SHADOW_RESIDUAL_EXPOSURE';
-      if (blockReason) this.openingBlockReason = blockReason;
+      const reconciliation = interrupted ? this.margin.reconcileAfterRestart({
+        openRemoteOrderIds: (await this.gateway.queryOpenOrders()).map((order) => order.order_id),
+        exchangePositions: await this.gateway.queryPositions(),
+        expectedPositionsBySymbol: baselinePositions,
+      }) : undefined;
+      const blockReason = !residual.isZero() ? 'SHADOW_RESIDUAL_EXPOSURE'
+        : reconciliation?.safeToResumeOpening === false ? 'SHADOW_POSITION_RECONCILIATION_FAILED' : null;
+      if (blockReason || interrupted) {
+        this.openingBlockReason = blockReason;
+        this.blockedResidualExposureEth = residual.abs().toString();
+      }
       const plannedQty = Decimal.min(firstIntent.request.qty!, hedgeIntent.request.qty!);
       const filledRatio = leg2Filled.div(plannedQty).toString();
       const reservedMarginUsd = blockReason
@@ -265,6 +316,12 @@ export class Phase2ShadowCoordinator {
         intents,
         residualExposureEth: residual.abs().toString(),
         settledReservationMarginUsd: reservedMarginUsd,
+        ...(reconciliation ? { interruptionRecovery: {
+          confirmedOpeningQtyEth: leg1Filled.toString(),
+          repairedQtyEth: leg1Filled.minus(residual).toString(),
+          needsManualIntervention: blockReason !== null,
+          reconciliation,
+        } } : {}),
       };
     } catch (error) {
       this.openingBlockReason = 'SHADOW_ORDER_STATE_UNCONFIRMED';

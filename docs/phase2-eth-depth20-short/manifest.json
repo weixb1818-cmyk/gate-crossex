@@ -1,0 +1,80 @@
+{
+  "startedAtIso": "2026-12-01T03:08:01.712Z",
+  "endedAtIso": "2026-12-01T03:09:17.233Z",
+  "durationMs": 75521,
+  "totalEvents": 8629,
+  "countsByType": {
+    "session_meta": 1,
+    "conn_event": 12,
+    "fx_rate": 9,
+    "funding_pred": 18,
+    "funding_settled": 39,
+    "cx_raw": 7802,
+    "hl_l2book": 7,
+    "hl_book_state": 7,
+    "cx_depth_subscription": 2,
+    "bn_depth_delta": 728,
+    "bn_depth_snapshot": 2,
+    "bn_book_state": 2
+  },
+  "catalog": {
+    "fetchedAt": "2026-12-01T03:08:02.112Z",
+    "asset": "ETH",
+    "commonLotStep": "0.001",
+    "commonMinNotionalUsd": "20",
+    "unitMultiplier": "1",
+    "crossexRules": [
+      {
+        "symbol": "GATE_FUTURE_ETH_USDT",
+        "exchangeType": "GATE",
+        "businessType": "FUTURE",
+        "state": "live",
+        "minSize": "0.001",
+        "minNotional": null,
+        "lotSize": "0.001",
+        "tickSize": "0.01",
+        "maxMarketSize": "100000",
+        "maxLimitSize": "100000",
+        "contractSize": null
+      },
+      {
+        "symbol": "HYPERLIQUID_FUTURE_ETH_USDC",
+        "exchangeType": "HYPERLIQUID",
+        "businessType": "FUTURE",
+        "state": "live",
+        "minSize": "0.0001",
+        "minNotional": "10",
+        "lotSize": "0.0001",
+        "tickSize": "0.01",
+        "maxMarketSize": null,
+        "maxLimitSize": null,
+        "contractSize": null
+      },
+      {
+        "symbol": "BINANCE_FUTURE_ETH_USDT",
+        "exchangeType": "BINANCE",
+        "businessType": "FUTURE",
+        "state": "live",
+        "minSize": "0.001",
+        "minNotional": "20",
+        "lotSize": "0.001",
+        "tickSize": "0.01",
+        "maxMarketSize": "2000",
+        "maxLimitSize": "10000",
+        "contractSize": null
+      }
+    ],
+    "binanceExchangeInfo": {
+      "symbol": "ETHUSDT",
+      "stepSize": "0.001",
+      "tickSize": "0.01",
+      "minQty": "0.001",
+      "minNotional": "20"
+    },
+    "hyperliquidMeta": {
+      "coin": "ETH",
+      "szDecimals": 4,
+      "maxLeverage": 25
+    }
+  }
+}

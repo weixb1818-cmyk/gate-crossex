@@ -147,8 +147,16 @@ export interface CrossExRawRecorded {
   connGen: number;
   recvSeq: number;
   recvTs: number;
-  channel: 'ticker' | 'funding_rate' | 'order_book_update';
+  channel: 'ticker' | 'funding_rate' | 'order_book_update' | 'order_book_20';
   symbol: string;
+  payload: Record<string, unknown>;
+}
+
+export interface CrossExDepthSubscriptionRecorded {
+  type: 'cx_depth_subscription';
+  connGen: number;
+  recvSeq: number;
+  recvTs: number;
   payload: Record<string, unknown>;
 }
 
@@ -205,6 +213,7 @@ export type RecordedMarketEvent =
   | HyperliquidL2BookRecorded
   | HyperliquidBookStateRecorded
   | CrossExRawRecorded
+  | CrossExDepthSubscriptionRecorded
   | FundingPredictionRecorded
   | FundingSettledRecorded
   | FxRateRecorded;

@@ -918,3 +918,42 @@ node scripts/audit-crossex-execution.mjs \
 3. **正式收益窗口。** 短录通过后，首轮使用一个连续 **24 小时**的新影子窗口，开窗前登记 UTC 起止、参数、费用、延迟和有效行情判定。按预定时间收窗，零机会或闭环少也如实交付，同时报告有效重合时长、独立信号、拒绝原因和期末估值。覆盖正常且闭环很少时，将重复性标为证据不足。若采集事故造成关键覆盖缺失，说明缺口并另行预登记补测窗口。账户费率暂缺时按已确认的公开 VIP 0 情景核算，账户净额待核。
 
 短录和合成故障用例可立即启动，并在同一回执交付。正式窗口在短录验收后预登记。影子执行的实盘开仓额度为零。
+
+### 30.3 ETH 短录与影子故障验证交付（2026-12-01）
+
+短录从 `03:08:01.712Z` 至 `03:09:17.233Z`，共 75,521 ms、8,629 条事件。CrossEx 两代 `order_book_20` 订阅均返回 `success`，回执接收序号分别为 67 和 4356。Binance 记录 722 条双边 20 档完整快照，Hyperliquid 记录 7 条。同步录得两所原生盘口和 9 条 Gate 现货 USDC/USDT 汇率，证据行所用汇率为 1.00086。[采集清单](./phase2-eth-depth20-short/manifest.json) · [原始事件](./phase2-eth-depth20-short/events.ndjson.gz) · [校验值](./phase2-eth-depth20-short/SHA256SUMS.txt)
+
+双腿都具备 0.500 ETH 双向深度且源时间、接收时间均符合 15 秒上限的时长为 **73,863 ms（97.80%）**。启动缺口 605 ms，其中连接建立 477 ms、等待两腿快照 78 ms、仅等待 Binance 快照 50 ms。注入断线后恢复耗时 **1,053 ms**，其中断开 1,040 ms，同代快照等待 13 ms。逐段 UTC 边界、回执、原生参照价、汇率和可见数量均见复算输出。[短录逐点证据](./phase2-eth-depth20-short/depth-audit.json)
+
+| 时点（UTC） | 当前接收序号 / 连接代次 | Binance 帧序号 / 源与接收年龄（ms） / 买卖 VWAP（USDT） | Hyperliquid 帧序号 / 源与接收年龄（ms） / 买卖 VWAP（USDC） | 深度门控允许新增风险 |
+| --- | --- | --- | --- | --- |
+| 03:08:37.117，断线前 | 4321 / 1 | 4321 / 5、0 / 1697.64、1697.63 | 2962 / 11,910、11,569 / 1698.1、1697.9 | 是 |
+| 03:08:37.194，中断 | 4334 / 1 | 连接断开 | 连接断开 | 否 |
+| 03:08:38.247，恢复后 | 4360 / 2 | 4358 / 12、0 / 1697.93、1697.92 | 4360 / 704、0 / 1697.2、1697.1 | 是 |
+
+合成故障使用同一 `runShadowEntryClip` 入口。第一腿提交超时并实际部分成交 0.120 ETH，随后注入 CrossEx 行情断线。按原客户端标识查询并确认累计成交，撤销未成交部分，跳过新增风险的第二腿，只发送 0.120 ETH 的 `reduce_only` IOC。此合成修复使用入场时已记录的原生盘口作为保护价参考，成交与否由各自故障脚本设定。最终查询挂单与实仓，按开仓前仓位对账。[合成故障回归](../apps/backend/src/phase2/phase2.test.ts)
+
+| 合成场景 | 确认初始成交（ETH） | 已修复（ETH） | 残余（ETH） | 需要人工介入 | 后续开仓 |
+| --- | ---: | ---: | ---: | --- | --- |
+| 减仓成交 | 0.120 | 0.120 | 0 | 否 | 中断期间拦截，双腿新快照恢复且对账通过后放行 |
+| 减仓零成交 | 0.120 | 0 | 0.120 | 是 | 保留额度，双腿报价恢复后继续拦截 |
+
+短录以 `64cf7b1` 为基线，使用本交付版本的 [录盘器](../apps/backend/src/phase1/recorder.ts) 和 [CLI](../apps/backend/src/phase1/record-cli.ts)。以下命令在仓库根目录执行，复算结果与已提交的 JSON 逐字节一致。旧样本的 18 行 CSV 已再次复算，SHA-256 仍为第 30.1 节所列值。
+
+```bash
+npm run build:packages
+npm run build -w apps/backend
+sha256sum -c docs/phase2-eth-depth20-short/SHA256SUMS.txt
+node scripts/audit-crossex-depth-short.mjs \
+  <(gzip -dc docs/phase2-eth-depth20-short/events.ndjson.gz) \
+  docs/phase2-eth-depth20-short/manifest.json
+npm test -w apps/backend -- src/phase2/phase2.test.ts
+```
+
+重新短录时使用新的空目录。正式连续 24 小时窗口待本轮短录通过评审后预登记，实盘开仓额度为零。
+
+```bash
+npm run phase1:record -w apps/backend -- \
+  --out "$PWD/.local-data/phase1/eth-depth20-short-new" \
+  --duration-sec 75 --inject-disconnect-sec 35 --funding-poll-sec 10 --crossex-depth-20
+```

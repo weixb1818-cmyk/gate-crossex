@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -11,6 +11,7 @@ import { openDatabase } from '../database.js';
 import type { CaptureCatalogMeta, FundingPredictionRecorded, RecordedMarketEvent } from '../phase1/types.js';
 import { TradingRuntime } from '../trading-runtime.js';
 import { TradingSession } from '../trading-session.js';
+import { CROSSEX_ETH_SYMBOLS, CrossExDepthGate } from './crossex-depth-gate.js';
 import {
   DEFAULT_NATIVE_ADAPTER_CONFIG,
   NativeDualMarketAdapter,
@@ -105,6 +106,99 @@ function createHealthyAdapter(baseTs = 1_783_600_000_000): NativeDualMarketAdapt
   adapter.onFxRate('1.0001', baseTs, 'gate_spot_ticker');
   return adapter;
 }
+
+function crossExConnection(recvTs: number, connGen: number, status: 'open' | 'injected_disconnect'): RecordedMarketEvent {
+  return { type: 'conn_event', venue: 'CROSSEX', recvTs, recvSeq: 1, connGen, status, url: 'wss://example.test' };
+}
+
+function crossExDepth(recvTs: number, connGen: number, leg: 0 | 1, sourceTs = recvTs): RecordedMarketEvent {
+  const symbol = CROSSEX_ETH_SYMBOLS[leg];
+  return {
+    type: 'cx_raw', channel: 'order_book_20', recvTs, recvSeq: leg + 2, connGen, symbol,
+    payload: { s: symbol, ts: sourceTs, a: [['3001', '0.25'], ['3002', '1']], b: [['3000', '0.25'], ['2999', '1']] },
+  };
+}
+
+describe('CrossEx full depth admission', () => {
+  it('requires both fresh books from the active connection generation', () => {
+    const gate = new CrossExDepthGate();
+    const atMs = 1_783_600_000_000;
+    gate.processEvent(crossExConnection(atMs, 1, 'open'));
+    gate.processEvent(crossExDepth(atMs, 1, 0));
+    expect(gate.evaluate(atMs).allowNewRisk).toBe(false);
+    gate.processEvent(crossExDepth(atMs, 1, 1, atMs - 15_001));
+    expect(gate.evaluate(atMs).legs[1]?.reason).toBe('STALE_BOOK_SOURCE_OR_RECV');
+    gate.processEvent(crossExDepth(atMs, 1, 1));
+    expect(gate.evaluate(atMs)).toMatchObject({
+      allowNewRisk: true,
+      legs: [
+        { buy: { vwapPrice: '3001.5' }, sell: { vwapPrice: '2999.5' } },
+        { buy: { vwapPrice: '3001.5' }, sell: { vwapPrice: '2999.5' } },
+      ],
+    });
+    gate.processEvent(crossExConnection(atMs + 1, 1, 'injected_disconnect'));
+    expect(gate.evaluate(atMs + 1).allowNewRisk).toBe(false);
+    gate.processEvent(crossExConnection(atMs + 2, 2, 'open'));
+    gate.processEvent(crossExDepth(atMs + 2, 2, 0));
+    gate.processEvent(crossExDepth(atMs + 2, 1, 1));
+    expect(gate.evaluate(atMs + 2).legs[1]?.reason).toBe('CROSSEX_WAITING_FOR_SNAPSHOT');
+    gate.processEvent(crossExDepth(atMs + 3, 2, 1));
+    expect(gate.evaluate(atMs + 3).allowNewRisk).toBe(true);
+  });
+
+  it.each([
+    { repair: { kind: 'FILL', fillPrice: '3000' } as const, repaired: '0.12', remaining: '0' },
+    { repair: { kind: 'ZERO_FILL_IOC' } as const, repaired: '0', remaining: '0.12' },
+  ])('queries a partial fill after a disconnect and reconciles a $repair.kind repair', async ({
+    repair, repaired, remaining,
+  }) => {
+    const atMs = 1_783_600_000_000;
+    const gate = new CrossExDepthGate();
+    gate.processEvent(crossExConnection(atMs, 1, 'open'));
+    gate.processEvent(crossExDepth(atMs, 1, 0));
+    gate.processEvent(crossExDepth(atMs, 1, 1));
+    const gateway = new SimulatedCrossExGateway({ nowMs: () => atMs + 1 });
+    gateway.enqueueFaultScript({ kind: 'AMBIGUOUS_SUBMIT_THEN_FILLED', fillQty: '0.12', fillPrice: '3000.50' }, repair);
+    const create = gateway.createOrder.bind(gateway);
+    vi.spyOn(gateway, 'createOrder').mockImplementationOnce(async (...args) => {
+      try {
+        return await create(...args);
+      } finally {
+        gate.processEvent(crossExConnection(atMs + 1, 1, 'injected_disconnect'));
+      }
+    });
+    const queryOrder = vi.spyOn(gateway, 'queryOrder');
+    const queryPositions = vi.spyOn(gateway, 'queryPositions');
+    const queryOpenOrders = vi.spyOn(gateway, 'queryOpenOrders');
+    const coordinator = new Phase2ShadowCoordinator({
+      adapter: createHealthyAdapter(atMs), gateway, depthGate: gate, margin: new SharedMarginCoordinator(),
+    });
+    const clip = {
+      clipId: 'interrupt', strategyId: 'eth', direction: 'LONG_BN_SHORT_HL',
+      qtyEth: '0.2', atMs, mode: 'TAKER_TAKER', executeOnSimulator: true,
+    } as const;
+    const result = await coordinator.runShadowEntryClip(clip);
+    expect(queryOrder.mock.calls[0]?.[1]).toBe('interrupt-binance');
+    expect(queryPositions).toHaveBeenCalledTimes(2);
+    expect(queryOpenOrders).toHaveBeenCalledOnce();
+    expect(gateway.submittedRequests).toHaveLength(2);
+    expect(gateway.submittedRequests[1]).toMatchObject({ reduce_only: 'true', side: 'SELL', qty: '0.12' });
+    expect(result).toMatchObject({
+      residualExposureEth: remaining,
+      interruptionRecovery: {
+        confirmedOpeningQtyEth: '0.12', repairedQtyEth: repaired, needsManualIntervention: remaining !== '0',
+        reconciliation: { safeToResumeOpening: remaining === '0' },
+      },
+    });
+    await expect(coordinator.runShadowEntryClip({ ...clip, clipId: 'blocked', atMs: atMs + 2 }))
+      .resolves.toMatchObject({ admitted: false, residualExposureEth: remaining });
+    gate.processEvent(crossExConnection(atMs + 3, 2, 'open'));
+    gate.processEvent(crossExDepth(atMs + 3, 2, 0));
+    gate.processEvent(crossExDepth(atMs + 3, 2, 1));
+    await expect(coordinator.runShadowEntryClip({ ...clip, clipId: 'resume', atMs: atMs + 3, executeOnSimulator: false }))
+      .resolves.toMatchObject({ admitted: remaining === '0', residualExposureEth: remaining });
+  });
+});
 
 const runtimeCleanups: Array<{ database: Database.Database; directory: string }> = [];
 

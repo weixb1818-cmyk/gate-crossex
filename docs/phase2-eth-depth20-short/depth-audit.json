@@ -1,0 +1,340 @@
+{
+  "captureStatus": "DEPTH_RECOVERED",
+  "sha256": "7706011f2420dd59d2e3b372de16491158253d74e0c9a7e0437fdeae7eb79795",
+  "eventCount": 8629,
+  "startedAt": "2026-12-01T03:08:01.712Z",
+  "endedAt": "2026-12-01T03:09:17.233Z",
+  "durationMs": 75521,
+  "overlapMs": 73863,
+  "overlapRatio": 0.9780458415540049,
+  "recoveryMs": 1053,
+  "receipts": [
+    {
+      "type": "cx_depth_subscription",
+      "connGen": 1,
+      "recvSeq": 67,
+      "recvTs": 1796094482266,
+      "payload": {
+        "time": 1796094482,
+        "channel": "order_book_20",
+        "event": "subscribe",
+        "result": {
+          "status": "success"
+        },
+        "payload": [
+          "BINANCE_FUTURE_ETH_USDT",
+          "HYPERLIQUID_FUTURE_ETH_USDC"
+        ],
+        "time_ms": 1796094482192
+      }
+    },
+    {
+      "type": "cx_depth_subscription",
+      "connGen": 2,
+      "recvSeq": 4356,
+      "recvTs": 1796094518247,
+      "payload": {
+        "time": 1796094518,
+        "channel": "order_book_20",
+        "event": "subscribe",
+        "result": {
+          "status": "success"
+        },
+        "payload": [
+          "BINANCE_FUTURE_ETH_USDT",
+          "HYPERLIQUID_FUTURE_ETH_USDC"
+        ],
+        "time_ms": 1796094518243
+      }
+    }
+  ],
+  "snapshots": {
+    "1:HYPERLIQUID_FUTURE_ETH_USDC": {
+      "frames": 3,
+      "full20BothSides": 3
+    },
+    "1:BINANCE_FUTURE_ETH_USDT": {
+      "frames": 341,
+      "full20BothSides": 341
+    },
+    "2:BINANCE_FUTURE_ETH_USDT": {
+      "frames": 381,
+      "full20BothSides": 381
+    },
+    "2:HYPERLIQUID_FUTURE_ETH_USDC": {
+      "frames": 4,
+      "full20BothSides": 4
+    }
+  },
+  "gaps": [
+    {
+      "fromUtc": "2026-12-01T03:08:01.712Z",
+      "toUtc": "2026-12-01T03:08:02.189Z",
+      "durationMs": 477,
+      "reasons": [
+        "BINANCE_FUTURE_ETH_USDT:CROSSEX_DISCONNECTED",
+        "HYPERLIQUID_FUTURE_ETH_USDC:CROSSEX_DISCONNECTED"
+      ]
+    },
+    {
+      "fromUtc": "2026-12-01T03:08:02.189Z",
+      "toUtc": "2026-12-01T03:08:02.267Z",
+      "durationMs": 78,
+      "reasons": [
+        "BINANCE_FUTURE_ETH_USDT:CROSSEX_WAITING_FOR_SNAPSHOT",
+        "HYPERLIQUID_FUTURE_ETH_USDC:CROSSEX_WAITING_FOR_SNAPSHOT"
+      ]
+    },
+    {
+      "fromUtc": "2026-12-01T03:08:02.267Z",
+      "toUtc": "2026-12-01T03:08:02.317Z",
+      "durationMs": 50,
+      "reasons": [
+        "BINANCE_FUTURE_ETH_USDT:CROSSEX_WAITING_FOR_SNAPSHOT"
+      ]
+    },
+    {
+      "fromUtc": "2026-12-01T03:08:37.194Z",
+      "toUtc": "2026-12-01T03:08:38.234Z",
+      "durationMs": 1040,
+      "reasons": [
+        "BINANCE_FUTURE_ETH_USDT:CROSSEX_DISCONNECTED",
+        "HYPERLIQUID_FUTURE_ETH_USDC:CROSSEX_DISCONNECTED"
+      ]
+    },
+    {
+      "fromUtc": "2026-12-01T03:08:38.234Z",
+      "toUtc": "2026-12-01T03:08:38.247Z",
+      "durationMs": 13,
+      "reasons": [
+        "BINANCE_FUTURE_ETH_USDT:CROSSEX_WAITING_FOR_SNAPSHOT",
+        "HYPERLIQUID_FUTURE_ETH_USDC:CROSSEX_WAITING_FOR_SNAPSHOT"
+      ]
+    }
+  ],
+  "evidence": {
+    "before": {
+      "utc": "2026-12-01T03:08:37.117Z",
+      "recvSeq": 4321,
+      "connGen": 1,
+      "allowNewRisk": true,
+      "legs": [
+        {
+          "symbol": "BINANCE_FUTURE_ETH_USDT",
+          "recvSeq": 4321,
+          "recvAgeMs": 0,
+          "sourceAgeMs": 5,
+          "buy": {
+            "fillable": true,
+            "qty": "0.5",
+            "vwapPrice": "1697.64",
+            "worstPrice": "1697.64",
+            "notionalQuote": "848.82",
+            "levelsUsed": 1
+          },
+          "sell": {
+            "fillable": true,
+            "qty": "0.5",
+            "vwapPrice": "1697.63",
+            "worstPrice": "1697.63",
+            "notionalQuote": "848.815",
+            "levelsUsed": 1
+          },
+          "visibleBuyQtyEth": "84.923",
+          "visibleSellQtyEth": "112.139",
+          "validUntil": 1796094532112,
+          "reason": null
+        },
+        {
+          "symbol": "HYPERLIQUID_FUTURE_ETH_USDC",
+          "recvSeq": 2962,
+          "recvAgeMs": 11569,
+          "sourceAgeMs": 11910,
+          "buy": {
+            "fillable": true,
+            "qty": "0.5",
+            "vwapPrice": "1698.1",
+            "worstPrice": "1698.1",
+            "notionalQuote": "849.05",
+            "levelsUsed": 1
+          },
+          "sell": {
+            "fillable": true,
+            "qty": "0.5",
+            "vwapPrice": "1697.9",
+            "worstPrice": "1697.9",
+            "notionalQuote": "848.95",
+            "levelsUsed": 1
+          },
+          "visibleBuyQtyEth": "6052.4312",
+          "visibleSellQtyEth": "4979.0732",
+          "validUntil": 1796094520207,
+          "reason": null
+        }
+      ],
+      "nativeReferences": {
+        "binance": {
+          "bestBid": [
+            "1697.63",
+            "72.563"
+          ],
+          "bestAsk": [
+            "1697.64",
+            "50.408"
+          ],
+          "recvAgeMs": 95,
+          "sourceAgeMs": 97
+        },
+        "hyperliquid": {
+          "bestBid": [
+            "1697.9",
+            "33.8688"
+          ],
+          "bestAsk": [
+            "1698.1",
+            "1344.3822"
+          ],
+          "recvAgeMs": 11607,
+          "sourceAgeMs": 11910
+        }
+      },
+      "fx": {
+        "rate": "1.00086",
+        "source": "gate_spot_ticker",
+        "ageMs": 4820
+      }
+    },
+    "interrupted": {
+      "utc": "2026-12-01T03:08:37.194Z",
+      "recvSeq": 4334,
+      "connGen": 1,
+      "allowNewRisk": false,
+      "legs": [
+        {
+          "symbol": "BINANCE_FUTURE_ETH_USDT",
+          "recvSeq": null,
+          "recvAgeMs": null,
+          "sourceAgeMs": null,
+          "buy": null,
+          "sell": null,
+          "visibleBuyQtyEth": null,
+          "visibleSellQtyEth": null,
+          "validUntil": null,
+          "reason": "CROSSEX_DISCONNECTED"
+        },
+        {
+          "symbol": "HYPERLIQUID_FUTURE_ETH_USDC",
+          "recvSeq": null,
+          "recvAgeMs": null,
+          "sourceAgeMs": null,
+          "buy": null,
+          "sell": null,
+          "visibleBuyQtyEth": null,
+          "visibleSellQtyEth": null,
+          "validUntil": null,
+          "reason": "CROSSEX_DISCONNECTED"
+        }
+      ],
+      "nativeReferences": {
+        "binance": null,
+        "hyperliquid": null
+      },
+      "fx": {
+        "rate": "1.00086",
+        "source": "gate_spot_ticker",
+        "ageMs": 4897
+      }
+    },
+    "recovered": {
+      "utc": "2026-12-01T03:08:38.247Z",
+      "recvSeq": 4360,
+      "connGen": 2,
+      "allowNewRisk": true,
+      "legs": [
+        {
+          "symbol": "BINANCE_FUTURE_ETH_USDT",
+          "recvSeq": 4358,
+          "recvAgeMs": 0,
+          "sourceAgeMs": 12,
+          "buy": {
+            "fillable": true,
+            "qty": "0.5",
+            "vwapPrice": "1697.93",
+            "worstPrice": "1697.93",
+            "notionalQuote": "848.965",
+            "levelsUsed": 1
+          },
+          "sell": {
+            "fillable": true,
+            "qty": "0.5",
+            "vwapPrice": "1697.92",
+            "worstPrice": "1697.92",
+            "notionalQuote": "848.96",
+            "levelsUsed": 1
+          },
+          "visibleBuyQtyEth": "64.445",
+          "visibleSellQtyEth": "328.939",
+          "validUntil": 1796094533235,
+          "reason": null
+        },
+        {
+          "symbol": "HYPERLIQUID_FUTURE_ETH_USDC",
+          "recvSeq": 4360,
+          "recvAgeMs": 0,
+          "sourceAgeMs": 704,
+          "buy": {
+            "fillable": true,
+            "qty": "0.5",
+            "vwapPrice": "1697.2",
+            "worstPrice": "1697.2",
+            "notionalQuote": "848.6",
+            "levelsUsed": 1
+          },
+          "sell": {
+            "fillable": true,
+            "qty": "0.5",
+            "vwapPrice": "1697.1",
+            "worstPrice": "1697.1",
+            "notionalQuote": "848.55",
+            "levelsUsed": 1
+          },
+          "visibleBuyQtyEth": "7542.1362",
+          "visibleSellQtyEth": "5200.7384",
+          "validUntil": 1796094532543,
+          "reason": null
+        }
+      ],
+      "nativeReferences": {
+        "binance": {
+          "bestBid": [
+            "1697.92",
+            "148.979"
+          ],
+          "bestAsk": [
+            "1697.93",
+            "9.722"
+          ],
+          "recvAgeMs": 97,
+          "sourceAgeMs": 99
+        },
+        "hyperliquid": {
+          "bestBid": [
+            "1697.1",
+            "18.8693"
+          ],
+          "bestAsk": [
+            "1697.2",
+            "1612.0142"
+          ],
+          "recvAgeMs": 203,
+          "sourceAgeMs": 704
+        }
+      },
+      "fx": {
+        "rate": "1.00086",
+        "source": "gate_spot_ticker",
+        "ageMs": 5950
+      }
+    }
+  }
+}

@@ -32,6 +32,7 @@ async function main(): Promise<void> {
     ...(injectDelayedConn1SnapshotMs !== undefined ? { injectDelayedConn1SnapshotMs } : {}),
     ...(fundingPollIntervalMs !== undefined ? { fundingPollIntervalMs } : {}),
     includeCrossexBypass: !noCrossex,
+    includeCrossexDepth20: args.includes('--crossex-depth-20'),
   });
 
   const summary = await recorder.run();

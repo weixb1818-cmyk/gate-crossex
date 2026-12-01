@@ -50,6 +50,7 @@ export interface RecorderOptions {
   fundingPollIntervalMs?: number;
   endpoints?: Partial<RecorderEndpointsConfig>;
   includeCrossexBypass?: boolean;
+  includeCrossexDepth20?: boolean;
   maxBinanceBufferLength?: number;
   binanceDepthSnapshotFetcher?: (
     url: string,
@@ -390,6 +391,18 @@ export class Phase1MarketRecorder {
         detail: 'Simulated disconnect for Phase 1 recovery verification',
       });
       this.hlSocket.terminate();
+    }
+    if (this.options.includeCrossexDepth20 && this.cxSocket?.readyState === WebSocket.OPEN) {
+      this.emit({
+        type: 'conn_event',
+        venue: 'CROSSEX',
+        connGen: this.cxConnGen,
+        ...this.nextSeq(),
+        status: 'injected_disconnect',
+        url: this.endpoints.crossexWsUrl,
+        detail: 'Injected CrossEx depth reconnect',
+      });
+      this.cxSocket.terminate();
     }
   }
 
@@ -861,6 +874,9 @@ export class Phase1MarketRecorder {
       for (const channel of ['ticker', 'funding_rate', 'order_book_update']) {
         socket.send(JSON.stringify({ time, event: 'subscribe', channel, payload: symbols }));
       }
+      if (this.options.includeCrossexDepth20) {
+        socket.send(JSON.stringify({ time, event: 'subscribe', channel: 'order_book_20', payload: symbols.slice(0, 2) }));
+      }
       if (this.cxPingTimer) clearInterval(this.cxPingTimer);
       this.cxPingTimer = setInterval(() => {
         if (socket.readyState === WebSocket.OPEN) socket.ping();
@@ -877,11 +893,16 @@ export class Phase1MarketRecorder {
           channel?: string;
           result?: Record<string, unknown>;
         };
+        if (msg.channel === 'order_book_20' && msg.event === 'subscribe' && this.options.includeCrossexDepth20) {
+          this.emit({ type: 'cx_depth_subscription', connGen, ...stamp, payload: msg });
+          return;
+        }
         if (msg.event !== 'update' || !msg.result) return;
         if (
           msg.channel !== 'ticker'
           && msg.channel !== 'funding_rate'
           && msg.channel !== 'order_book_update'
+          && !(msg.channel === 'order_book_20' && this.options.includeCrossexDepth20)
         ) {
           return;
         }
