@@ -5,10 +5,12 @@ import {
   type DepthWalkResult,
   type PriceLevel,
 } from '../phase1/orderbook-state.js';
-import { evaluateBookValidity } from '../phase1/replay.js';
+import { evaluateBookValidity, type ReplayBookSource } from '../phase1/replay.js';
 import type { RecordedMarketEvent } from '../phase1/types.js';
 
 export const CROSSEX_ETH_SYMBOLS = ['BINANCE_FUTURE_ETH_USDT', 'HYPERLIQUID_FUTURE_ETH_USDC'] as const;
+const venues = ['BINANCE', 'HYPERLIQUID'] as const;
+type Venue = typeof venues[number];
 const ageLimits = { maxRecvAgeMs: 15_000, maxSourceAgeMs: 15_000, futureSourceToleranceMs: 2_000 };
 const levelSchema = z.tuple([
   z.string().regex(/^\d+(\.\d+)?$/).refine((value) => new Decimal(value).gt(0)),
@@ -36,14 +38,14 @@ interface DepthLegEvidence {
 
 export class CrossExDepthGate {
   // Each order_book_20 frame replaces the entire visible book, just like native HL snapshots.
-  private readonly legs = CROSSEX_ETH_SYMBOLS.map((symbol) => ({
-    symbol, book: new HyperliquidOrderBookStateMachine(), recvSeq: null as number | null,
-    malformed: false,
+  private readonly legs = CROSSEX_ETH_SYMBOLS.map((symbol, index) => ({
+    symbol, venue: venues[index]!,
+    book: new HyperliquidOrderBookStateMachine(), recvSeq: null as number | null, malformed: false,
   }));
   private generation = 0;
   private connected = false;
 
-  processEvent(event: RecordedMarketEvent): void {
+  processEvent(event: RecordedMarketEvent): readonly Venue[] {
     if (event.type === 'conn_event' && event.venue === 'CROSSEX') {
       if (event.status === 'open' && event.connGen > this.generation) {
         this.generation = event.connGen;
@@ -53,21 +55,23 @@ export class CrossExDepthGate {
           leg.recvSeq = null;
           leg.malformed = false;
         }
+        return venues;
       } else if (event.status !== 'open' && event.connGen === this.generation) {
         this.connected = false;
         for (const leg of this.legs) leg.book.onConnectionDisconnect(event.connGen);
+        return venues;
       }
-      return;
+      return [];
     }
     if (event.type !== 'cx_raw' || event.channel !== 'order_book_20'
-      || !this.connected || event.connGen !== this.generation) return;
+      || !this.connected || event.connGen !== this.generation) return [];
     const leg = this.legs.find(({ symbol }) => symbol === event.symbol);
-    if (!leg) return;
+    if (!leg) return [];
 
     const snapshot = snapshotSchema.safeParse(event.payload);
     if (!snapshot.success || snapshot.data.s !== leg.symbol) {
       leg.malformed = true;
-      return;
+      return [leg.venue];
     }
     const { ts, b, a } = snapshot.data;
     const result = leg.book.onSnapshot({
@@ -76,7 +80,36 @@ export class CrossExDepthGate {
     if (result.kind === 'applied') {
       leg.recvSeq = event.recvSeq;
       leg.malformed = false;
+      return [leg.venue];
     }
+    return [];
+  }
+
+  replayBooks(qtyEth: string): ReplayBookSource {
+    let observedFx = false;
+    return {
+      processEvent: (event) => {
+        if (event.type === 'fx_rate') {
+          const usable = event.source !== 'parity_fallback' && new Decimal(event.rate).gt(0);
+          if (usable === observedFx) return [];
+          observedFx = usable;
+          return venues;
+        }
+        return this.processEvent(event);
+      },
+      book: (venue) => {
+        const leg = this.legs.find((item) => item.venue === venue)!;
+        const view = leg.book.view();
+        if (leg.malformed) return { view: null, status: 'CROSSEX_MALFORMED_SNAPSHOT' };
+        if (!this.connected) return { view: null, status: 'CROSSEX_DISCONNECTED' };
+        if (!view) return { view: null, status: 'CROSSEX_WAITING_FOR_SNAPSHOT' };
+        if (!observedFx) return { view: null, status: 'CROSSEX_FX_UNAVAILABLE' };
+        if (!view.walkAsks(qtyEth).fillable || !view.walkBids(qtyEth).fillable) {
+          return { view: null, status: 'CROSSEX_INSUFFICIENT_VISIBLE_DEPTH' };
+        }
+        return { view, status: 'SYNCED' };
+      },
+    };
   }
 
   evaluate(atMs: number, qtyEth = '0.500') {

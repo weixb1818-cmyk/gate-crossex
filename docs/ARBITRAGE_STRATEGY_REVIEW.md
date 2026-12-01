@@ -986,3 +986,14 @@ Bybit、Gate 保留为其他 CrossEx 路由备选，以目标合约的目录、�
 | 执行边界 | 仅用公开行情做影子核算，实盘开仓额度为零。断流或任一腿快照不满足条件时禁止新增风险，未平仓及无法估值分别列出。 |
 
 正式报告列 Hyperliquid 源时间年龄分布、三档有效重合时长、独立信号、拒绝原因、闭环数、已实现净额与期末估值。原生盘口同期保存供报价对照。若采集事故造成关键覆盖缺失，按第 30.2 节单独登记补测。[费率快照与来源](https://github.com/weixb1818-cmyk/gate-crossex/releases/download/phase1-24h-raw-20261128/crossex-vip0-public-fees.json)
+
+**开窗回执。** 采集版本为 `46fc501`。录盘机于 `2026-12-01T05:05:00.015Z` 写入会话起始时间，CrossEx 订阅回执序号 7、状态 `success`。Binance 和 Hyperliquid 首个双边 20 档快照的接收序号分别为 10、13，源时间年龄分别为 10 ms、2,046 ms。首笔 Gate 现货汇率为 1.00094。采集进程及每分钟健康日志均已确认。
+
+收窗后本机定时器在 `2026-12-02T05:06:00Z` 启动离线影子回放。程序校验录盘清单和事件数，生成 `shadow-report.json` 及 `shadow-trades.ndjson`。年龄分布按收到的 Hyperliquid 快照逐帧统计，三档覆盖按双腿深度和有效汇率可用时长计。期末有未估值仓位或全窗无有效覆盖时，完整窗口净额留空。复算命令在仓库根目录执行。
+
+```bash
+npm run build -w apps/backend
+node scripts/report-eth-crossex-shadow.mjs \
+  .local-data/phase1/eth-crossex-shadow-24h-20261201 \
+  2026-12-01T05:05:00Z 2026-12-02T05:05:00Z
+```

@@ -634,6 +634,13 @@ export interface VariantMetricsAccumulator {
   totalPlannedNotionalUsdt: string;
 }
 
+type ReplayVenue = 'BINANCE' | 'HYPERLIQUID';
+
+export interface ReplayBookSource {
+  processEvent(event: RecordedMarketEvent): readonly ReplayVenue[];
+  book(venue: ReplayVenue): { view: OrderBookView | null; status: string };
+}
+
 export interface StreamingReplayOptions {
   retainRowsInMemory?: boolean;
   maxRetainedRows?: number;
@@ -644,6 +651,10 @@ export interface StreamingReplayOptions {
    * without affecting causal live trading decisions.
    */
   preloadedFundingSettlements?: readonly FundingSettledRecorded[];
+  bookSource?: ReplayBookSource;
+  strategyVersions?: readonly StrategyVersion[];
+  window?: { startMs: number; endMs: number };
+  onEntrySignalGroup?: (ageTier: string) => void;
 }
 
 export interface DeferredFundingRowEntry {
@@ -730,6 +741,9 @@ export function evaluateBookValidity(
   machineStatus: string,
 ): BookCheckResult {
   if (!view) {
+    if (machineStatus.startsWith('CROSSEX_')) {
+      return { valid: false, reason: machineStatus };
+    }
     return { valid: false, reason: machineStatus === 'INVALID_GAP' ? 'BOOK_INVALID_GAP' : 'BOOK_NOT_SYNCED' };
   }
   if (!view.bestBid || !view.bestAsk) {
@@ -1218,7 +1232,10 @@ function computeFundingBreakdown(params: {
   };
 }
 
-function buildVariantSpecs(config: ReplayConfig): VariantSpec[] {
+function buildVariantSpecs(
+  config: ReplayConfig,
+  versions: readonly StrategyVersion[] = ['bbo_v1', 'vwap_taker_v2'],
+): VariantSpec[] {
   const specs: VariantSpec[] = [];
   for (const hlMaxAgeMs of config.hlMaxAgeMsList) {
     const label = `hl_${hlMaxAgeMs}ms_bn_${config.bnMaxRecvAgeMs}ms`;
@@ -1233,7 +1250,7 @@ function buildVariantSpecs(config: ReplayConfig): VariantSpec[] {
       futureSourceToleranceMs: config.futureSourceToleranceMs,
     };
     for (const entryBps of config.entryBpsList) {
-      for (const version of ['bbo_v1', 'vwap_taker_v2'] as const) {
+      for (const version of versions) {
         for (const delayMs of config.delaysMs) {
           specs.push({ ageTierLabel: label, bnAge, hlAge, entryBps, version, delayMs });
         }
@@ -1353,6 +1370,9 @@ export class StreamingReplayRunner {
     options: StreamingReplayOptions = {},
   ) {
     this.options = options;
+    if (checkpoint && (options.bookSource || options.window)) {
+      throw new Error('Custom quote source and fixed-window replays start from the original event log');
+    }
     if (checkpoint) {
       this.config = checkpoint.config;
       this.runId = checkpoint.runId;
@@ -1439,7 +1459,9 @@ export class StreamingReplayRunner {
       hlValidMs: 0,
       validOverlapMs: 0,
     }));
-    this.variants = buildVariantSpecs(this.config).map((spec) => ({
+    this.startedAtMs = options.window?.startMs ?? null;
+    this.endedAtMs = options.window?.startMs ?? 0;
+    this.variants = buildVariantSpecs(this.config, options.strategyVersions).map((spec) => ({
       spec,
       seq: 0,
       groupSeq: 0,
@@ -1480,6 +1502,9 @@ export class StreamingReplayRunner {
   }
 
   exportCheckpoint(): ReplayCheckpoint {
+    if (this.options.bookSource || this.options.window) {
+      throw new Error('Custom quote source and fixed-window replays do not export checkpoints');
+    }
     return {
       runId: this.runId,
       config: this.config,
@@ -1518,6 +1543,8 @@ export class StreamingReplayRunner {
   }
 
   processEvent(ev: RecordedMarketEvent): void {
+    const window = this.options.window;
+    if (window && (ev.recvTs < window.startMs || ev.recvTs >= window.endMs)) return;
     this.eventsProcessed += 1;
     if (this.startedAtMs === null) this.startedAtMs = ev.recvTs;
     if (ev.recvTs > this.endedAtMs) this.endedAtMs = ev.recvTs;
@@ -1531,7 +1558,8 @@ export class StreamingReplayRunner {
     }
 
     // Step 3: Apply event to live order book / FX / funding state.
-    let updatedVenue: 'BINANCE' | 'HYPERLIQUID' | null = null;
+    let updatedVenue: ReplayVenue | null = null;
+    const bookSource = this.options.bookSource;
 
     if (ev.type === 'session_meta') {
       this.sessionMeta = ev;
@@ -1550,6 +1578,8 @@ export class StreamingReplayRunner {
           this.liveSettledFunding.sort((a, b) => a.settlementTime - b.settlementTime || a.venue.localeCompare(b.venue));
         }
       }
+    } else if (bookSource) {
+      // The custom source consumes its own connection and snapshot events below.
     } else if (ev.type === 'conn_event') {
       if (ev.venue === 'BINANCE') {
         if (ev.status === 'open') {
@@ -1644,19 +1674,14 @@ export class StreamingReplayRunner {
       }
     }
 
-    if (updatedVenue === 'BINANCE' || updatedVenue === 'HYPERLIQUID') {
-      const bnView = this.bnMachine.view();
-      const hlView = this.hlMachine.view();
-      const bnStatus = this.effectiveBnStatus();
-      const hlStatus = this.hlMachine.getState();
+    const updatedVenues = bookSource ? bookSource.processEvent(ev) : updatedVenue ? [updatedVenue] : [];
+    if (updatedVenues.length > 0) {
+      const { bnView, hlView, bnStatus, hlStatus } = this.currentBooks();
       for (const tracker of this.coverageTrackers) {
-        updateCoverageLeg(
-          tracker,
-          updatedVenue,
-          updatedVenue === 'BINANCE' ? bnView : hlView,
-          updatedVenue === 'BINANCE' ? bnStatus : hlStatus,
-          ev.recvTs,
-        );
+        for (const venue of updatedVenues) {
+          updateCoverageLeg(tracker, venue, venue === 'BINANCE' ? bnView : hlView,
+            venue === 'BINANCE' ? bnStatus : hlStatus, ev.recvTs);
+        }
       }
 
       // Mature any pending order whose arrivalTs === ev.recvTs now that ev at exact arrivalTs is applied.
@@ -1687,11 +1712,16 @@ export class StreamingReplayRunner {
     return this.bnInGapRecovery && raw !== 'SYNCED' ? 'INVALID_GAP' : raw;
   }
 
+  private currentBooks() {
+    const source = this.options.bookSource;
+    const bn = source?.book('BINANCE') ?? { view: this.bnMachine.view(), status: this.effectiveBnStatus() };
+    const hl = source?.book('HYPERLIQUID') ?? { view: this.hlMachine.view(), status: this.hlMachine.getState() };
+    return { bnView: bn.view, hlView: hl.view, bnStatus: bn.status, hlStatus: hl.status };
+  }
+
   private maturePendingOrdersStrictlyBefore(nextTs: number): void {
-    const bnView = this.bnMachine.view();
-    const hlView = this.hlMachine.view();
-    const bnStatus = this.effectiveBnStatus();
-    const hlStatus = this.hlMachine.getState();
+    if (!this.variants.some((variant) => variant.pendingOrder && variant.pendingOrder.arrivalTs < nextTs)) return;
+    const { bnView, hlView, bnStatus, hlStatus } = this.currentBooks();
     for (const variant of this.variants) {
       if (variant.pendingOrder && variant.pendingOrder.arrivalTs < nextTs) {
         this.executePendingOrder(variant, bnView, hlView, bnStatus, hlStatus);
@@ -1700,10 +1730,8 @@ export class StreamingReplayRunner {
   }
 
   private maturePendingOrdersAtExactTs(exactTs: number): void {
-    const bnView = this.bnMachine.view();
-    const hlView = this.hlMachine.view();
-    const bnStatus = this.effectiveBnStatus();
-    const hlStatus = this.hlMachine.getState();
+    if (!this.variants.some((variant) => variant.pendingOrder && variant.pendingOrder.arrivalTs <= exactTs)) return;
+    const { bnView, hlView, bnStatus, hlStatus } = this.currentBooks();
     for (const variant of this.variants) {
       if (variant.pendingOrder && variant.pendingOrder.arrivalTs <= exactTs) {
         this.executePendingOrder(variant, bnView, hlView, bnStatus, hlStatus);
@@ -2135,6 +2163,10 @@ export class StreamingReplayRunner {
     }
 
     if (!bnCheck.valid || !hlCheck.valid) {
+      if (this.options.bookSource && !variant.openPosition) {
+        variant.activeGroupId = null;
+        variant.lastGroupDirection = null;
+      }
       const reason = formatInvalidBookPairReason(bnCheck, hlCheck, '');
       variant.rawRejectCount += 1;
       variant.rawRejectReasons[reason] = (variant.rawRejectReasons[reason] ?? 0) + 1;
@@ -2274,6 +2306,10 @@ export class StreamingReplayRunner {
     const estExitBps = variant.spec.version === 'vwap_taker_v2' ? cachedVwap.estExitBps : null;
 
     if (decisionReject !== null) {
+      if (this.options.bookSource) {
+        variant.activeGroupId = null;
+        variant.lastGroupDirection = null;
+      }
       this.recordRejection(
         variant,
         decisionReject,
@@ -2295,6 +2331,7 @@ export class StreamingReplayRunner {
       variant.groupSeq += 1;
       variant.activeGroupId = `grp-${variant.spec.version}-${variant.spec.delayMs}ms-${String(variant.groupSeq).padStart(4, '0')}`;
       variant.lastGroupDirection = direction;
+      this.options.onEntrySignalGroup?.(variant.spec.ageTierLabel);
     }
     const nextOppSeq = variant.seq + 1;
     const opportunityId = `${variant.spec.version}-${variant.spec.delayMs}ms-${String(nextOppSeq).padStart(4, '0')}`;
@@ -2328,15 +2365,16 @@ export class StreamingReplayRunner {
 
   finalize(): ReplaySuiteResult {
     this.inFinalizePass = true;
-    const finalTs = this.endedAtMs;
+    const windowEnd = this.options.window?.endMs;
+    if (windowEnd !== undefined) {
+      this.maturePendingOrdersStrictlyBefore(windowEnd);
+    }
+    const finalTs = windowEnd === undefined ? this.endedAtMs : windowEnd - 1;
     for (const tracker of this.coverageTrackers) {
-      advanceCoverageTo(tracker, finalTs);
+      advanceCoverageTo(tracker, windowEnd ?? finalTs);
     }
 
-    const bnView = this.bnMachine.view();
-    const hlView = this.hlMachine.view();
-    const bnStatus = this.effectiveBnStatus();
-    const hlStatus = this.hlMachine.getState();
+    const { bnView, hlView, bnStatus, hlStatus } = this.currentBooks();
 
     // Mature any pending order whose arrivalTs <= finalTs (only orders strictly <= end of capture).
     this.maturePendingOrdersAtExactTs(finalTs);
@@ -2496,7 +2534,7 @@ export class StreamingReplayRunner {
       });
     }
 
-    const totalWindowMs = Math.max(0, finalTs - (this.startedAtMs ?? finalTs));
+    const totalWindowMs = Math.max(0, (windowEnd ?? finalTs) - (this.startedAtMs ?? finalTs));
     const coverageByAgeTier: AgeTierCoverageReport[] = this.coverageTrackers.map((t) => ({
       age_tier: t.config.label,
       bn_max_recv_age_ms: t.config.bn.maxRecvAgeMs,

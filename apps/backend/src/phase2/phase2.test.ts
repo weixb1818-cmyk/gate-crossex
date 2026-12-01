@@ -9,6 +9,7 @@ import { DEFAULT_CREDENTIAL_PROFILE, MemoryCredentialVault } from '../credential
 import type { GateCrossExAccount } from '../crossex-client.js';
 import { openDatabase } from '../database.js';
 import type { CaptureCatalogMeta, FundingPredictionRecorded, RecordedMarketEvent } from '../phase1/types.js';
+import { StreamingReplayRunner } from '../phase1/replay.js';
 import { TradingRuntime } from '../trading-runtime.js';
 import { TradingSession } from '../trading-session.js';
 import { CROSSEX_ETH_SYMBOLS, CrossExDepthGate } from './crossex-depth-gate.js';
@@ -144,6 +145,38 @@ describe('CrossEx full depth admission', () => {
     expect(gate.evaluate(atMs + 2).legs[1]?.reason).toBe('CROSSEX_WAITING_FOR_SNAPSHOT');
     gate.processEvent(crossExDepth(atMs + 3, 2, 1));
     expect(gate.evaluate(atMs + 3).allowNewRisk).toBe(true);
+  });
+
+  it('counts the full registered window but keeps arrivals at its exclusive end in flight', () => {
+    const startMs = 1_783_600_000_000;
+    const endMs = startMs + 10_000;
+    const signalAt = endMs - 100;
+    const runner = new StreamingReplayRunner({
+      entryBpsList: ['2'], delaysMs: [100], hlMaxAgeMsList: [15_000],
+    }, undefined, {
+      strategyVersions: ['vwap_taker_v2'],
+      bookSource: new CrossExDepthGate().replayBooks('0.500'),
+      window: { startMs, endMs },
+    });
+    runner.processEvent(crossExConnection(startMs, 1, 'open'));
+    runner.processEvent({
+      type: 'fx_rate', recvTs: startMs, recvSeq: 1, pair: 'USDC_USDT', rate: '1', source: 'gate_spot_ticker',
+    });
+    runner.processEvent(crossExDepth(signalAt - 1, 1, 0));
+    const symbol = CROSSEX_ETH_SYMBOLS[1];
+    runner.processEvent({
+      type: 'cx_raw', channel: 'order_book_20', recvTs: signalAt, recvSeq: 3, connGen: 1, symbol,
+      payload: { s: symbol, ts: signalAt, b: [['3015', '2']], a: [['3016', '2']] },
+    });
+    runner.processEvent(crossExDepth(endMs, 1, 1));
+
+    const result = runner.finalize();
+    expect(result.timelineDiagnostics.eventsProcessed).toBe(4);
+    expect(result.timelineDiagnostics.coverageByAgeTier[0]).toMatchObject({
+      total_window_ms: 10_000, valid_overlap_ms: 100,
+    });
+    expect(result.summaries[0]).toMatchObject({ completed_roundtrips: 0, in_flight_at_end_count: 1 });
+    expect(result.inFlightOrdersAtEnd[0]).toMatchObject({ expected_arrival_ts: endMs, kind: 'ENTRY' });
   });
 
   it.each([
