@@ -45,6 +45,7 @@ export interface RecorderOptions {
   outputDir: string;
   overwrite?: boolean;
   durationMs?: number;
+  windowEndMs?: number;
   injectDisconnectAtMs?: number;
   injectDelayedConn1SnapshotMs?: number;
   fundingPollIntervalMs?: number;
@@ -259,6 +260,7 @@ export class Phase1MarketRecorder {
   }
 
   private emit(event: RecordedMarketEvent): void {
+    if (this.options.windowEndMs !== undefined && event.recvTs >= this.options.windowEndMs) return;
     this.totalEvents += 1;
     this.countsByType[event.type] = (this.countsByType[event.type] ?? 0) + 1;
     if (this.stream) {
@@ -342,7 +344,12 @@ export class Phase1MarketRecorder {
         }, this.options.injectDisconnectAtMs)
       : null;
 
-    if (this.options.durationMs !== undefined && this.options.durationMs > 0) {
+    if (this.options.windowEndMs !== undefined) {
+      const deadline = this.options.windowEndMs;
+      while (Date.now() < deadline) {
+        await new Promise<void>((resolve) => setTimeout(resolve, Math.max(0, deadline - Date.now())));
+      }
+    } else if (this.options.durationMs !== undefined && this.options.durationMs > 0) {
       await new Promise<void>((resolve) => {
         setTimeout(() => resolve(), this.options.durationMs);
       });
@@ -359,7 +366,7 @@ export class Phase1MarketRecorder {
     }
 
     if (injectTimer) clearTimeout(injectTimer);
-    await this.pollFundingAndFx().catch(() => undefined);
+    if (this.options.windowEndMs === undefined) await this.pollFundingAndFx().catch(() => undefined);
     const summary = await this.stop();
     writeFileSync(manifestPath, JSON.stringify(summary, null, 2));
     return summary;

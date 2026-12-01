@@ -972,3 +972,17 @@ npm run phase1:record -w apps/backend -- \
 | `LIGHTER_FUTURE_ETH_USDC` | 36 / 7 ms | 注册为备选对冲腿。原生 Standard 普通单的双边零佣金属于原生账户。CrossEx 公布的 VIP 0 合约费率为 Maker 2 bps / Taker 5 bps，账户条件按 `/api/v4/crossex/fee` 核实。 |
 
 Bybit、Gate 保留为其他 CrossEx 路由备选，以目标合约的目录、公开深度和账户费率逐腿核验。Variational Omni 当前仅有公开统计 API，官方交易 API 尚未开放，观察阶段可汇总统计。新备选优先做只读比较，ETH 正式窗按已登记合约和参数计算。未到账积分及空投按零计入策略基线。[CrossEx 深度规范](https://www.gate.com/docs/developers/crossex/ws/en/) · [CrossEx 费率](https://www.gate.com/zh/help/crossex/functional/49701) · [Lighter 原生费率](https://docs.lighter.xyz/trading/trading-fees) · [Omni API 状态](https://help.variational.io/en/articles/14766804-variational-api-access)
+
+### 30.5 正式 ETH 影子窗口预登记（2026-12-01）
+
+正式观察窗口为 **`2026-12-01T05:05:00Z` 至 `2026-12-02T05:05:00Z` UTC**，左闭右开，持续 24 小时。到时收窗，零机会和低频结果原样交付。采集机目录为 `.local-data/phase1/eth-crossex-shadow-24h-20261201/`，保留原始录盘、清单与每分钟健康日志。启动和重连期间等待有效快照的时长计入覆盖缺口。
+
+| 项目 | 冻结口径 |
+| --- | --- |
+| 合约与方向 | `BINANCE_FUTURE_ETH_USDT` 与 `HYPERLIQUID_FUTURE_ETH_USDC`，沿用主档的双向比较，0.500 ETH 等量双腿。 |
+| 策略与延迟 | `vwap_taker_v2`，入场毛价差门槛 2 bps，估算净收益大于零，退出价差阈值 0 bps，入场估算含 1 bps 退出缓冲，开平仓单程延迟各 100 ms。 |
+| 深度与年龄 | 使用 CrossEx `order_book_20` 的有效完整快照核算。两腿须来自同一连接代次，双向都可走满 0.500 ETH。Binance 的源时间及接收时间上限均为 15 秒。Hyperliquid 主档为 15 秒，并独立计算 10、5 秒档。源时间领先接收时间的容差沿用 2 秒。 |
+| 费用、容量和折算 | 公开费率采用第 27 节 Gate CrossEx VIP 0 快照，两腿每次成交 Taker 各 5 bps，账户费率与净额待核。名义预算 2,000 USDT、估算杠杆 5 倍、每档同一时间至多持有一组。借款成本暂估零，USDC/USDT 使用当时已记录的公开现货汇率。 |
+| 执行边界 | 仅用公开行情做影子核算，实盘开仓额度为零。断流或任一腿快照不满足条件时禁止新增风险，未平仓及无法估值分别列出。 |
+
+正式报告列 Hyperliquid 源时间年龄分布、三档有效重合时长、独立信号、拒绝原因、闭环数、已实现净额与期末估值。原生盘口同期保存供报价对照。若采集事故造成关键覆盖缺失，按第 30.2 节单独登记补测。[费率快照与来源](https://github.com/weixb1818-cmyk/gate-crossex/releases/download/phase1-24h-raw-20261128/crossex-vip0-public-fees.json)

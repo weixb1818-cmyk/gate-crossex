@@ -11,6 +11,21 @@ async function main(): Promise<void> {
   const outputDir = readArg(args, '--out') ?? '.local-data/phase1/latest';
   const durationSecRaw = readArg(args, '--duration-sec');
   const durationMs = durationSecRaw !== undefined ? Number(durationSecRaw) * 1_000 : undefined;
+  const startRaw = readArg(args, '--start-at-utc');
+  const endRaw = readArg(args, '--end-at-utc');
+  let windowEndMs: number | undefined;
+  if (args.includes('--start-at-utc') || args.includes('--end-at-utc')) {
+    const startAt = Date.parse(startRaw ?? '');
+    const endAt = Date.parse(endRaw ?? '');
+    if (!startRaw?.endsWith('Z') || !endRaw?.endsWith('Z') || !Number.isFinite(startAt)
+      || !Number.isFinite(endAt) || endAt <= startAt || endAt <= Date.now() || durationSecRaw !== undefined) {
+      throw new Error('Pass ordered UTC --start-at-utc and --end-at-utc values without --duration-sec');
+    }
+    windowEndMs = endAt;
+    while (Date.now() < startAt) {
+      await new Promise<void>((resolve) => setTimeout(resolve, Math.min(60_000, Math.max(0, startAt - Date.now()))));
+    }
+  }
   const injectDisconnectSecRaw = readArg(args, '--inject-disconnect-sec');
   const injectDisconnectAtMs = injectDisconnectSecRaw !== undefined
     ? Number(injectDisconnectSecRaw) * 1_000
@@ -28,6 +43,7 @@ async function main(): Promise<void> {
     outputDir,
     overwrite,
     ...(durationMs !== undefined ? { durationMs } : {}),
+    ...(windowEndMs !== undefined ? { windowEndMs } : {}),
     ...(injectDisconnectAtMs !== undefined ? { injectDisconnectAtMs } : {}),
     ...(injectDelayedConn1SnapshotMs !== undefined ? { injectDelayedConn1SnapshotMs } : {}),
     ...(fundingPollIntervalMs !== undefined ? { fundingPollIntervalMs } : {}),
