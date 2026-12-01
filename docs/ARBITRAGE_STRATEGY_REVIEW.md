@@ -957,3 +957,18 @@ npm run phase1:record -w apps/backend -- \
   --out "$PWD/.local-data/phase1/eth-depth20-short-new" \
   --duration-sec 75 --inject-disconnect-sec 35 --funding-poll-sec 10 --crossex-depth-20
 ```
+
+### 30.4 短录验收与备选场所接入证据（2026-12-01）
+
+**第 30.3 节短录和合成故障回归通过本阶段验收。** 评审方独立构建后端，核对三份交付文件的 SHA-256，从压缩原始事件复算 JSON 并逐字节对比一致，二期 24 项测试通过。75.5 秒内双腿有效重合 73.863 秒（97.80%），注入断线后约 1.053 秒恢复。两次首帧均可独立复算，故障回归覆盖成功减仓及零成交后保留 0.120 ETH 敞口两种路径。团队可按第 30.2 节预登记并启动连续 24 小时 ETH 影子窗口。正式报告请列出 Hyperliquid 源时间年龄分布及 5、10、15 秒三档的覆盖和结果。实盘开仓额度为零。
+
+**公开接口补测。** 约 03:13 UTC，评审机使用 `wss://api.gateio.ws/ws/crossex/public`，设置当前 Unix 秒、`channel=order_book_20`、`event=subscribe`，分别在 `payload` 数组中填入下表合约。每个合约新建两次连接，均收到成功回执及双边各 20 档首帧。按返回数量以 ETH 计算，四个合约的两次首帧均可双向走满 0.500 ETH，合约单位仍按各自目录核对。短探测用于确认通道可订阅和返回结构，连续覆盖与开仓门控采用独立的团队录盘验收。
+
+| CrossEx 合约 | 两次首帧源时间年龄 | 接入安排 |
+| --- | ---: | --- |
+| `BINANCE_FUTURE_ETH_USDT` | 4 / 63 ms | 与短录交付一致，可用完整快照进入本轮 ETH 影子核算。 |
+| `HYPERLIQUID_FUTURE_ETH_USDC` | 6,629 / 6,738 ms | 两次都有足量深度。正式窗口关注源时间过期导致的拒绝。 |
+| `ASTER_FUTURE_ETH_USDT` | 92 / 49 ms | 注册为备选。需要比较时，读取路由合约规则、实际费率和连续深度，再验证相同数量的开平仓。 |
+| `LIGHTER_FUTURE_ETH_USDC` | 36 / 7 ms | 注册为备选对冲腿。原生 Standard 普通单的双边零佣金属于原生账户。CrossEx 公布的 VIP 0 合约费率为 Maker 2 bps / Taker 5 bps，账户条件按 `/api/v4/crossex/fee` 核实。 |
+
+Bybit、Gate 保留为其他 CrossEx 路由备选，以目标合约的目录、公开深度和账户费率逐腿核验。Variational Omni 当前仅有公开统计 API，官方交易 API 尚未开放，观察阶段可汇总统计。新备选优先做只读比较，ETH 正式窗按已登记合约和参数计算。未到账积分及空投按零计入策略基线。[CrossEx 深度规范](https://www.gate.com/docs/developers/crossex/ws/en/) · [CrossEx 费率](https://www.gate.com/zh/help/crossex/functional/49701) · [Lighter 原生费率](https://docs.lighter.xyz/trading/trading-fees) · [Omni API 状态](https://help.variational.io/en/articles/14766804-variational-api-access)
