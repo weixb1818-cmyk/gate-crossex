@@ -12,6 +12,7 @@ import {
 import { stripProcessProxyEnv } from './proxy-free.js';
 import type {
   CaptureCatalogMeta,
+  CrossExRawRecorded,
   CrossExSymbolRuleMeta,
   FxRateRecorded,
   RecordedMarketEvent,
@@ -52,6 +53,7 @@ export interface RecorderOptions {
   endpoints?: Partial<RecorderEndpointsConfig>;
   includeCrossexBypass?: boolean;
   includeCrossexDepth20?: boolean;
+  crossexEthDepthOnly?: boolean;
   maxBinanceBufferLength?: number;
   binanceDepthSnapshotFetcher?: (
     url: string,
@@ -399,7 +401,8 @@ export class Phase1MarketRecorder {
       });
       this.hlSocket.terminate();
     }
-    if (this.options.includeCrossexDepth20 && this.cxSocket?.readyState === WebSocket.OPEN) {
+    if ((this.options.includeCrossexDepth20 || this.options.crossexEthDepthOnly)
+      && this.cxSocket?.readyState === WebSocket.OPEN) {
       this.emit({
         type: 'conn_event',
         venue: 'CROSSEX',
@@ -861,11 +864,13 @@ export class Phase1MarketRecorder {
     const connGen = ++this.cxConnGen;
     const socket = new WebSocket(this.endpoints.crossexWsUrl);
     this.cxSocket = socket;
-    const symbols = [
-      'BINANCE_FUTURE_ETH_USDT',
-      'HYPERLIQUID_FUTURE_ETH_USDC',
-      'GATE_FUTURE_ETH_USDT',
-    ];
+    const ethSymbols = ['BINANCE_FUTURE_ETH_USDT', 'HYPERLIQUID_FUTURE_ETH_USDC'];
+    const compact = this.options.crossexEthDepthOnly === true;
+    const captureDepth20 = compact || this.options.includeCrossexDepth20 === true;
+    const symbols = compact ? ethSymbols : [...ethSymbols, 'GATE_FUTURE_ETH_USDT'];
+    const channels = new Set<CrossExRawRecorded['channel']>(['ticker', 'funding_rate']);
+    if (!compact) channels.add('order_book_update');
+    if (captureDepth20) channels.add('order_book_20');
 
     socket.on('open', () => {
       if (this.stopped || connGen !== this.cxConnGen) return;
@@ -878,11 +883,10 @@ export class Phase1MarketRecorder {
         url: this.endpoints.crossexWsUrl,
       });
       const time = Math.floor(Date.now() / 1_000);
-      for (const channel of ['ticker', 'funding_rate', 'order_book_update']) {
-        socket.send(JSON.stringify({ time, event: 'subscribe', channel, payload: symbols }));
-      }
-      if (this.options.includeCrossexDepth20) {
-        socket.send(JSON.stringify({ time, event: 'subscribe', channel: 'order_book_20', payload: symbols.slice(0, 2) }));
+      for (const channel of channels) {
+        socket.send(JSON.stringify({
+          time, event: 'subscribe', channel, payload: channel === 'order_book_20' ? ethSymbols : symbols,
+        }));
       }
       if (this.cxPingTimer) clearInterval(this.cxPingTimer);
       this.cxPingTimer = setInterval(() => {
@@ -897,23 +901,16 @@ export class Phase1MarketRecorder {
       try {
         const msg = JSON.parse(raw.toString()) as {
           event?: string;
-          channel?: string;
+          channel?: CrossExRawRecorded['channel'];
           result?: Record<string, unknown>;
         };
-        if (msg.channel === 'order_book_20' && msg.event === 'subscribe' && this.options.includeCrossexDepth20) {
+        if (msg.channel === 'order_book_20' && msg.event === 'subscribe' && captureDepth20) {
           this.emit({ type: 'cx_depth_subscription', connGen, ...stamp, payload: msg });
           return;
         }
-        if (msg.event !== 'update' || !msg.result) return;
-        if (
-          msg.channel !== 'ticker'
-          && msg.channel !== 'funding_rate'
-          && msg.channel !== 'order_book_update'
-          && !(msg.channel === 'order_book_20' && this.options.includeCrossexDepth20)
-        ) {
-          return;
-        }
+        if (msg.event !== 'update' || !msg.result || !msg.channel || !channels.has(msg.channel)) return;
         const symbol = String(msg.result.s ?? '');
+        if (compact && !ethSymbols.includes(symbol)) return;
         this.emit({
           type: 'cx_raw',
           connGen,

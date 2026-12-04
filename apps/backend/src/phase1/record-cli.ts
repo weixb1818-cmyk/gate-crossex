@@ -49,6 +49,7 @@ async function main(): Promise<void> {
     ...(fundingPollIntervalMs !== undefined ? { fundingPollIntervalMs } : {}),
     includeCrossexBypass: !noCrossex,
     includeCrossexDepth20: args.includes('--crossex-depth-20'),
+    crossexEthDepthOnly: args.includes('--crossex-eth-depth-only'),
   });
 
   const summary = await recorder.run();
