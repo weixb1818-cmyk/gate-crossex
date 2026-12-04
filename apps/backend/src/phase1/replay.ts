@@ -654,7 +654,8 @@ export interface StreamingReplayOptions {
   bookSource?: ReplayBookSource;
   strategyVersions?: readonly StrategyVersion[];
   window?: { startMs: number; endMs: number };
-  onEntrySignalGroup?: (ageTier: string) => void;
+  onEntrySignalGroup?: (ageTier: string, delayMs: number) => void;
+  onValidOverlap?: (ageTier: string, startMs: number, endMs: number) => void;
 }
 
 export interface DeferredFundingRowEntry {
@@ -792,7 +793,11 @@ function overlapSegment(a0: number, a1: number, b0: number, b1: number): number 
   return end > start ? end - start : 0;
 }
 
-function advanceCoverageTo(tracker: AgeTierCoverageCheckpoint, nextTs: number): void {
+function advanceCoverageTo(
+  tracker: AgeTierCoverageCheckpoint,
+  nextTs: number,
+  onValidOverlap?: StreamingReplayOptions['onValidOverlap'],
+): void {
   if (tracker.prevT === null) {
     tracker.prevT = nextTs;
     return;
@@ -802,9 +807,12 @@ function advanceCoverageTo(tracker: AgeTierCoverageCheckpoint, nextTs: number): 
   const segEnd = nextTs;
   tracker.bnValidMs += overlapSegment(segStart, segEnd, tracker.bnValidFrom, tracker.bnValidUntil);
   tracker.hlValidMs += overlapSegment(segStart, segEnd, tracker.hlValidFrom, tracker.hlValidUntil);
-  const dualStart = Math.max(tracker.bnValidFrom, tracker.hlValidFrom);
-  const dualEnd = Math.min(tracker.bnValidUntil, tracker.hlValidUntil);
-  tracker.validOverlapMs += overlapSegment(segStart, segEnd, dualStart, dualEnd);
+  const dualStart = Math.max(segStart, tracker.bnValidFrom, tracker.hlValidFrom);
+  const dualEnd = Math.min(segEnd, tracker.bnValidUntil, tracker.hlValidUntil);
+  if (dualEnd > dualStart) {
+    tracker.validOverlapMs += dualEnd - dualStart;
+    onValidOverlap?.(tracker.config.label, dualStart, dualEnd);
+  }
   tracker.prevT = nextTs;
 }
 
@@ -1554,7 +1562,7 @@ export class StreamingReplayRunner {
 
     // Step 2: Advance coverage clock to ev.recvTs BEFORE applying the event mutation.
     for (const tracker of this.coverageTrackers) {
-      advanceCoverageTo(tracker, ev.recvTs);
+      advanceCoverageTo(tracker, ev.recvTs, this.options.onValidOverlap);
     }
 
     // Step 3: Apply event to live order book / FX / funding state.
@@ -2331,7 +2339,7 @@ export class StreamingReplayRunner {
       variant.groupSeq += 1;
       variant.activeGroupId = `grp-${variant.spec.version}-${variant.spec.delayMs}ms-${String(variant.groupSeq).padStart(4, '0')}`;
       variant.lastGroupDirection = direction;
-      this.options.onEntrySignalGroup?.(variant.spec.ageTierLabel);
+      this.options.onEntrySignalGroup?.(variant.spec.ageTierLabel, variant.spec.delayMs);
     }
     const nextOppSeq = variant.seq + 1;
     const opportunityId = `${variant.spec.version}-${variant.spec.delayMs}ms-${String(nextOppSeq).padStart(4, '0')}`;
@@ -2371,7 +2379,7 @@ export class StreamingReplayRunner {
     }
     const finalTs = windowEnd === undefined ? this.endedAtMs : windowEnd - 1;
     for (const tracker of this.coverageTrackers) {
-      advanceCoverageTo(tracker, windowEnd ?? finalTs);
+      advanceCoverageTo(tracker, windowEnd ?? finalTs, this.options.onValidOverlap);
     }
 
     const { bnView, hlView, bnStatus, hlStatus } = this.currentBooks();
