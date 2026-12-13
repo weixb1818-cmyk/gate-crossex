@@ -1,0 +1,48 @@
+{
+  "extraBps": 1,
+  "ageMs": 10000,
+  "delayMs": 500,
+  "availableMargin": "2000",
+  "symbols": [
+    {
+      "symbol": "HYPERLIQUID_FUTURE_ETH_USDC",
+      "exchange_type": "HYPERLIQUID",
+      "business_type": "FUTURE",
+      "state": "live",
+      "min_size": "0.0001",
+      "min_notional": "10",
+      "lot_size": "0.0001",
+      "tick_size": "0.01",
+      "max_num_orders": "100",
+      "max_market_size": null,
+      "max_limit_size": null,
+      "contract_size": null,
+      "liquidation_fee": "0.005",
+      "default_leverage": "5",
+      "delist_time": "0",
+      "support_rpi": "false",
+      "support_cross": "true",
+      "tag": ""
+    },
+    {
+      "symbol": "BINANCE_FUTURE_ETH_USDT",
+      "exchange_type": "BINANCE",
+      "business_type": "FUTURE",
+      "state": "live",
+      "min_size": "0.001",
+      "min_notional": "20",
+      "lot_size": "0.001",
+      "tick_size": "0.01",
+      "max_num_orders": "100",
+      "max_market_size": "2000",
+      "max_limit_size": "10000",
+      "contract_size": null,
+      "liquidation_fee": "0.012500",
+      "default_leverage": "5",
+      "delist_time": "0",
+      "support_rpi": "false",
+      "support_cross": "true",
+      "tag": ""
+    }
+  ]
+}
