@@ -1,0 +1,156 @@
+{
+  "catalog": [
+    {
+      "symbol": "BINANCE_FUTURE_ETH_USDT",
+      "exchange_type": "BINANCE",
+      "business_type": "FUTURE",
+      "state": "live",
+      "min_size": "0.001",
+      "min_notional": "20",
+      "lot_size": "0.001",
+      "tick_size": "0.01",
+      "max_num_orders": "100",
+      "max_market_size": "2000",
+      "max_limit_size": "10000",
+      "contract_size": null,
+      "liquidation_fee": "0.012500",
+      "default_leverage": "5",
+      "delist_time": "0",
+      "support_rpi": "false",
+      "support_cross": "true",
+      "tag": ""
+    },
+    {
+      "symbol": "ASTER_FUTURE_ETH_USDT",
+      "exchange_type": "ASTER",
+      "business_type": "FUTURE",
+      "state": "live",
+      "min_size": "0.001",
+      "min_notional": "5",
+      "lot_size": "0.001",
+      "tick_size": "0.01",
+      "max_num_orders": "100",
+      "max_market_size": "2000",
+      "max_limit_size": "10000",
+      "contract_size": null,
+      "liquidation_fee": "0.025000",
+      "default_leverage": "5",
+      "delist_time": "0",
+      "support_rpi": "false",
+      "support_cross": "true",
+      "tag": ""
+    }
+  ],
+  "start": 1797179810132,
+  "duration": 300000,
+  "utc": "2026-12-13T16:36:50.132Z",
+  "endUtc": "2026-12-13T16:41:50.132Z",
+  "qty": "0.500",
+  "takerBps": 5,
+  "frames": {
+    "open": 1,
+    "BINANCE_FUTURE_ETH_USDT/order_book_20": 2927,
+    "ASTER_FUTURE_ETH_USDT/order_book_20": 2472,
+    "BINANCE_FUTURE_ETH_USDT/ticker": 361,
+    "ASTER_FUTURE_ETH_USDT/ticker": 9924
+  },
+  "validMs": 297068,
+  "bothWaysMs": 205373,
+  "maxGrossBps": [
+    "2.185702771744327",
+    "3.070372947967413"
+  ],
+  "bestQuotes": [
+    {
+      "buy": {
+        "symbol": "BINANCE_FUTURE_ETH_USDT",
+        "side": "BUY",
+        "price": "1464.06",
+        "usdt": "1464.06",
+        "fx": "1",
+        "limit": "1464.06",
+        "top": "1463.60",
+        "vwap": "1464.06",
+        "depthTs": 1797180039539,
+        "depthSeq": 14318,
+        "tickerTs": 1797180039183,
+        "tickerSeq": 14307
+      },
+      "sell": {
+        "symbol": "ASTER_FUTURE_ETH_USDT",
+        "side": "SELL",
+        "price": "1464.38",
+        "usdt": "1464.38",
+        "fx": "1",
+        "limit": "1464.38",
+        "top": "1464.38",
+        "vwap": "1464.38",
+        "depthTs": 1797180039500,
+        "depthSeq": 14317,
+        "tickerTs": 1797180039522,
+        "tickerSeq": 14316
+      },
+      "buyIndex": 0,
+      "at": 1797180039543,
+      "generation": 1,
+      "qty": "0.500"
+    },
+    {
+      "buy": {
+        "symbol": "ASTER_FUTURE_ETH_USDT",
+        "side": "BUY",
+        "price": "1465.62",
+        "usdt": "1465.62",
+        "fx": "1",
+        "limit": "1465.62",
+        "top": "1465.62",
+        "vwap": "1465.62",
+        "depthTs": 1797179920450,
+        "depthSeq": 5696,
+        "tickerTs": 1797179920190,
+        "tickerSeq": 5706
+      },
+      "sell": {
+        "symbol": "BINANCE_FUTURE_ETH_USDT",
+        "side": "SELL",
+        "price": "1466.07",
+        "usdt": "1466.07",
+        "fx": "1",
+        "limit": "1466.07",
+        "top": "1467.59",
+        "vwap": "1466.07",
+        "depthTs": 1797179920569,
+        "depthSeq": 5707,
+        "tickerTs": 1797179920219,
+        "tickerSeq": 5661
+      },
+      "buyIndex": 1,
+      "at": 1797179920581,
+      "generation": 1,
+      "qty": "0.500"
+    }
+  ],
+  "minNotional": [
+    "731.09",
+    "731.07"
+  ],
+  "maxSourceAgeMs": {
+    "BINANCE_FUTURE_ETH_USDT/order_book_20": 242,
+    "ASTER_FUTURE_ETH_USDT/order_book_20": 211,
+    "BINANCE_FUTURE_ETH_USDT/ticker": 1152,
+    "ASTER_FUTURE_ETH_USDT/ticker": 520
+  },
+  "entryEvents": [
+    0,
+    0
+  ],
+  "rejects": {
+    "missing_quote": 4,
+    "gross_spread": 15412,
+    "ticker_size": 232,
+    "stale_ticker": 19,
+    "net_edge": 18
+  },
+  "sha256": "5207633f1f51f14305446263d7967bb7a9290d3c2dc69a2264ec652ac4a5d62b",
+  "result": "INCOMPLETE"
+}
