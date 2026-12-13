@@ -26,7 +26,7 @@ export class Shadow {
       this.gateway = new SimulatedCrossExGateway({ nowMs: () => this.s.at });
       this.write = this.db.prepare('INSERT OR REPLACE INTO journal VALUES(1,?)');
       if (row) {
-        if (this.s.pending) this.s.lock = 'restart_pending_reconcile';
+        if (this.s.pending && this.s.lock !== 'position_mismatch') this.s.lock = 'restart_pending_reconcile';
         else if (this.s.position) this.s.lock = 'restart_position_reconcile';
       } else this.save();
       this.inspect = !!options.inspect;
@@ -42,9 +42,10 @@ export class Shadow {
   report() {
     const s = this.s;
     const residual = this.quantity();
+    const unknown = s.orders.some(o => o.state === 'SUBMITTING') || s.lock === 'position_mismatch';
     return { mode: 'SHADOW', liveCapUsdt: 0, at: s.at, decisions: s.accepted, rejected: s.rejected,
       orderCount: s.orders.length, fillCount: s.fills.length, pending: s.pending?.id ?? null,
-      lock: s.lock, intervention: !!s.lock || !!s.pending || !residual.eq(0), residualEth: residual.toString(),
+      lock: s.lock, intervention: !!s.lock || !!s.pending || !residual.eq(0), residualEth: unknown ? null : residual.toString(),
       repairedEth: s.repairedEth, reservedUsdt: s.reservation?.reservedMarginUsd ?? '0',
       intervals: s.intervals, ...bills(s, s.at) };
   }
@@ -175,6 +176,7 @@ export class Shadow {
     const p = this.planner;
     if (s.lock) return;
     try {
+      p.checkReceipt(event);
       const order = s.pending;
       if (order && order.arrival <= event.recvTs) {
         s.at = order.arrival;

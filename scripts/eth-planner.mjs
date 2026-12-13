@@ -31,11 +31,15 @@ export class Planner {
     this.config = structuredClone(config);
   }
 
-  accept(e) {
+  checkReceipt(e) {
     if (!Number.isSafeInteger(e.recvTs) || !Number.isSafeInteger(e.recvSeq)
       || e.recvTs < this.ts || (e.recvTs === this.ts && e.recvSeq <= this.seq)) {
       throw new Error('receipt_order');
     }
+  }
+
+  accept(e) {
+    this.checkReceipt(e);
     this.ts = e.recvTs;
     this.seq = e.recvSeq;
     return this.market.apply(e);
