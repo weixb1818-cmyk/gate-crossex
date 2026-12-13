@@ -1163,7 +1163,7 @@ function computeNativeContractPnl(params: {
   };
 }
 
-function computeFundingBreakdown(params: {
+export function computeFundingBreakdown(params: {
   liveSettledFunding: readonly FundingSettledRecorded[];
   direction: Direction;
   qtyEth: string;
