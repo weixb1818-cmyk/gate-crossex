@@ -1,0 +1,11 @@
+{"type":"conn_event","venue":"CROSSEX","connGen":1,"status":"open","recvTs":1797235199000,"recvSeq":1}
+{"type":"fx_rate","source":"gate_spot_ticker","pair":"USDC_USDT","rate":"1","recvTs":1797235199000,"recvSeq":2}
+{"type":"cx_raw","symbol":"BINANCE_FUTURE_ETH_USDT","connGen":1,"channel":"ticker","payload":{"s":"BINANCE_FUTURE_ETH_USDT","ts":1797235199000,"bp":"1699.99","ap":"1700","bs":"2","as":"2"},"recvTs":1797235199000,"recvSeq":3}
+{"type":"cx_raw","symbol":"BINANCE_FUTURE_ETH_USDT","connGen":1,"channel":"order_book_20","payload":{"s":"BINANCE_FUTURE_ETH_USDT","ts":1797235199000,"b":[["1699.99","2"]],"a":[["1700","2"]]},"recvTs":1797235199000,"recvSeq":4}
+{"type":"cx_raw","symbol":"HYPERLIQUID_FUTURE_ETH_USDC","connGen":1,"channel":"ticker","payload":{"s":"HYPERLIQUID_FUTURE_ETH_USDC","ts":1797235199000,"bp":"1706","ap":"1706.1","bs":"2","as":"2"},"recvTs":1797235199000,"recvSeq":5}
+{"type":"cx_raw","symbol":"HYPERLIQUID_FUTURE_ETH_USDC","connGen":1,"channel":"order_book_20","payload":{"s":"HYPERLIQUID_FUTURE_ETH_USDC","ts":1797235199000,"b":[["1706","2"]],"a":[["1706.1","2"]]},"recvTs":1797235199000,"recvSeq":6}
+{"type":"funding_settled","settlementTime":1797235200000,"isHistoricalBackfill":false,"venue":"BINANCE","fundingRate":"0.0001","markPrice":"1700","recvTs":1797235200001,"recvSeq":7}
+{"type":"funding_settled","settlementTime":1797235200000,"isHistoricalBackfill":false,"venue":"HYPERLIQUID","fundingRate":"0.00002","nearestOraclePriceUsdc":"1705","nearestFxUsdcUsdt":"1","nearestFxSource":"gate_spot_ticker","recvTs":1797235200001,"recvSeq":8}
+{"type":"cx_raw","symbol":"HYPERLIQUID_FUTURE_ETH_USDC","connGen":1,"channel":"ticker","payload":{"s":"HYPERLIQUID_FUTURE_ETH_USDC","ts":1797235200001,"bp":"1699.7","ap":"1699.8","bs":"2","as":"2"},"recvTs":1797235200001,"recvSeq":9}
+{"type":"cx_raw","symbol":"HYPERLIQUID_FUTURE_ETH_USDC","connGen":1,"channel":"order_book_20","payload":{"s":"HYPERLIQUID_FUTURE_ETH_USDC","ts":1797235200001,"b":[["1699.7","2"]],"a":[["1699.8","2"]]},"recvTs":1797235200001,"recvSeq":10}
+{"type":"clock","recvTs":1797235200600,"recvSeq":11}

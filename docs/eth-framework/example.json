@@ -1,0 +1,86 @@
+{
+  "mode": "SHADOW",
+  "liveCapUsdt": 0,
+  "at": 1797235200600,
+  "decisions": 2,
+  "rejected": {
+    "invalid_fx": 1,
+    "missing_quote": 4,
+    "exit_spread": 1
+  },
+  "orderCount": 4,
+  "fillCount": 4,
+  "pending": null,
+  "lock": null,
+  "intervention": false,
+  "residualEth": "0",
+  "repairedEth": "0",
+  "reservedUsdt": "0",
+  "intervals": [
+    {
+      "from": 1797235199500,
+      "until": 1797235199500,
+      "durationMs": 0,
+      "signedEth": "0.5",
+      "notionalUsdt": "850"
+    },
+    {
+      "from": 1797235200501,
+      "until": 1797235200501,
+      "durationMs": 0,
+      "signedEth": "0.5",
+      "notionalUsdt": "849.9"
+    }
+  ],
+  "legs": [
+    {
+      "symbol": "BINANCE_FUTURE_ETH_USDT",
+      "signedQty": "0",
+      "gross": "-0.005",
+      "funding": "-0.085",
+      "fees": "0.8499975",
+      "friction": "0.1699995",
+      "settlements": [
+        {
+          "venue": "BINANCE",
+          "settlementTime": 1797235200000,
+          "fundingRate": "0.0001",
+          "qtyEth": "0.5",
+          "refPriceNative": "1700",
+          "priceCurrency": "USDT",
+          "priceSource": "settlement_mark_price",
+          "fxRate": "1",
+          "fxSource": "native_usdt",
+          "cashflowNative": "-0.085",
+          "cashflowUsdt": "-0.085"
+        }
+      ]
+    },
+    {
+      "symbol": "HYPERLIQUID_FUTURE_ETH_USDC",
+      "signedQty": "0",
+      "gross": "3.1",
+      "funding": "0.01705",
+      "fees": "0.85145",
+      "friction": "0.17029",
+      "settlements": [
+        {
+          "venue": "HYPERLIQUID",
+          "settlementTime": 1797235200000,
+          "fundingRate": "0.00002",
+          "qtyEth": "0.5",
+          "refPriceNative": "1705",
+          "priceCurrency": "USDC",
+          "priceSource": "settlement_nearest_oracle",
+          "fxRate": "1",
+          "fxSource": "gate_spot_ticker",
+          "cashflowNative": "0.01705",
+          "cashflowUsdt": "0.01705"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "accountNet": null,
+  "simulatedNet": "0.985313"
+}
