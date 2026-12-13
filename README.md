@@ -8,6 +8,12 @@ A local, open-source desktop interface for Gate CrossEx market data and live tra
 >
 > **Live trading only:** accepted orders and transfers are real. This is an independent project, not an official Gate product. Trading can result in substantial loss.
 
+## Gatex 套利研究
+
+[固定对影子框架](docs/eth-framework/README.md) · [候选结论](docs/eth-framework/candidates.md) · [工作清单](docs/GATEX_WORK_PLAN.md)
+
+研究入口 `node scripts/gatex-eth.mjs` 默认锁定，只支持模拟订单。上方实盘风险提示适用于桌面终端。
+
 ## 什么是 CrossEx？ | What is CrossEx?
 
 CrossEx 将 Gate.io、Binance、OKX、Bybit、Kraken、Hyperliquid、Deribit 和 Lighter 接入同一个跨所账户，在这些交易所之间共享保证金和可用资金，减少在每个平台分别预留资金的需要，从而提高资金效率。[注册 CrossEx](https://www.gate.com/zh/crossex?ref=QUANTGUY)。

@@ -1063,3 +1063,11 @@ python3 scripts/check-eth-shadow-entry-quotes.py \
 | 3. 前向只读验收，再做独立额度决策 | 在上述经济性和故障验收通过后，冻结策略和成本假设，在新行情中端到端运行，记录决策、保护价、订单意图及估算净额。 | 通过后才提交实盘试单方案。拟从满足两腿最小名义额与共同步长的最小切片开始。资金负责人另定单批名义额、总占用、单腿最长暴露和最大可承受损失，核对账户条件、订单回报及费用后逐级决定额度。0.500 ETH 和 2,000 USDT 是既有研究参数。 |
 
 **备选组合。** 若 Binance × Hyperliquid 的新鲜报价和成本验证无法通过，优先只读筛选 `BINANCE_FUTURE_ETH_USDT` × `ASTER_FUTURE_ETH_USDT`。两腿同为 USDT 结算，可沿用 Binance 一腿和执行框架。北京时间 12 月 14 日 00:03，公开合约目录列出上述三个合约均为 `live`，Binance、Hyperliquid、Aster 最小名义额分别为 20、10、5（各自计价币）。本机一次公开订阅取得三者双边各 20 档、均能走满 0.500 ETH 的首帧，其源时间年龄依次为 87、16,601、37 ms。Aster 到达快只支持入围采样；下一步须用连续双向深度、往返费用和退出能力检验其收益。项目以真实成交与账户流水核验后才报告账户净收益。[CrossEx 合约目录](https://api.gateio.ws/api/v4/crossex/rule/symbols) · [行情协议](https://www.gate.com/docs/developers/crossex/ws/en/) · [交易接口](https://www.gate.com/docs/developers/crossex/en/)
+
+### 31.3 首版框架与标的交付（2026-12-14）
+
+**暂无合格标的，生产额度 0 USDT。** 按 [工作清单](GATEX_WORK_PLAN.md) 冻结参数，两窗各从空状态重放 18 组情景。每腿 0.500 ETH、单程 500 ms、每次额外 1 bp 时，[首窗](eth-replay-20261201/README.md) 10 和 15 秒均无成交。[独立窗](eth-replay-20261204/README.md) 对应 9 和 11 个闭环，完整模拟净额为 38.650418 和 38.844074 USDT，均含期末未平双腿估值。首窗未过，停止该组合排期。
+
+[Binance × Aster](eth-framework/candidates.md) 300 秒双向足量覆盖 68.458%，低于登记的 80%。一档数量不足累计 93.376 秒。未启动备选双窗和前向验证。只有新的容量或经济性证据才支持重新登记。
+
+[影子执行手册](eth-framework/README.md) 提供示例、历史文件和公开行情三种运行方式。[故障验证](eth-framework/faults.md) 覆盖部分成交、重启和未决锁定。交付仅接入模拟网关，保留原有桌面终端的执行路径。账户净额待核。
