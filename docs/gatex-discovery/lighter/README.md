@@ -1,0 +1,42 @@
+# Lighter 原生对冲　结算与盘口筛选
+
+[窗口登记及进度](../README.md) · [七日费差明细](funding-7d.csv) · [七日结算原件摘要](funding.sha256) · [开窗后第一份滚动复核](rolling-05.csv)
+
+## 线索来源
+
+2026 年 12 月 7 日至 13 日，按 UTC 完整七天取已结算费率。先用 Lighter 原生、未冻结、乘数为一的永续合约与 GRVT 或 Extended 的加密订单簿合约按基础资产代码求交集，再为这些资产匹配 CrossEx 的 Aster USDT 永续。63 个同名标的，GRVT 60 条、Extended 33 条、Aster 62 条。尚未逐一核实 63 个项目的指数成分、账户可用性与合约等价性。仅作为搜索候选池。
+
+以相同名义额估算两腿结算现金流。代码 L、G、E、A、B 分别代表 Lighter、GRVT、Extended、Aster、Binance。每个场所先逐个结算时点查缺、去重检查、按 UTC 日加总。正费率表示多头支付，做多 L 的费差为另一腿费率减 L 费率。先在七天合计中选择收款方向，再统计该方向收款天数，结果带有事后选择偏差。七日初筛决定补录对象，未做同样本收益承诺。
+
+| 数据源 | 取数与限制 |
+| --- | --- |
+| [Lighter](https://docs.lighter.xyz/api/funding/fundings) | 逐小时读取，rate 按百分数乘 100 转 bp，[direction 表示支付方](https://levee.trade/docs/perps)。使用公开展示精度。[资金费规则](https://docs.lighter.xyz/trading/funding) |
+| [GRVT](https://api-docs.grvt.io/market_data_api/) | 取实际 funding_rate 百分数乘 100，纳秒转毫秒，按返回周期核对。 |
+| [Extended](https://api.docs.extended.exchange/) | 用 funding 历史小数费率乘 10,000，[每小时核对](https://docs.extended.exchange/trading/funding-payments)。过滤 RFQ。 |
+| [Aster](https://fapi.asterdex.com/fapi/v1/fundingInfo) | 使用原生历史 fundingRate 小数乘 10,000，按 fundingIntervalHours 检查。盘口与公开手续费采用 CrossEx，账户实际资金费传递和结算尚待核实。 |
+
+按同一方向至少五天正收款，最后一日超过往返双腿费用与四次各 1 bp 摩擦，得到 XMR × G/A、AVNT × G、XTEN × E、WLFI × G/A。均为多 Lighter。对照[第一份滚动复核](rolling-05.csv)，时间从 UTC 12 月 13 日 06:00 到 14 日 05:00，含首尾整点。XMR × 两场所均为 43.54 bp，其中 Lighter 多头贡献 40.54 bp。WLFI × Aster 仅 11.93 bp，已低于 14 bp 的往返费和摩擦假设。所有费差都未计基差、盘口、换汇和资金占用，账户净额待核。
+
+## 盘口口径
+
+每 100 ms 采样，仅使用该毫秒前的最新已接收行情。按两腿步长最小公倍数向下取整，双边前十档均须满足数量和最低名义额，分别计算四个方向的成交均价。覆盖分母为连续窗口全长。新鲜度按平台公开源时间判定，低频更新造成的过期也会扣减覆盖。延迟为公开费率档位和网络情景假设，未实测私有订单延迟。
+
+价差线索必须同时通过原币比较和 USDC/USDT 敏感性比较。后者将 Lighter 与 Extended 按 USDC 情景折算，买入取卖一、卖出取买一，GRVT 和 Aster 按 USDT。没有假设整个期货名义额发生真实换汇。达标事件按首个连续区间计数，在 400/800 ms 内按原数量检查每个网格点。失效后须观察到价差回落才重新计数，断流本身不触发第二次信号。持续达标次数不等于已成交或已平仓次数。
+
+资金费筛选用双边买卖均价之差估计同时开平的盘口成本。原币基差定义为另一腿中价除以锚腿中价再减一。先后两个时点间的最大上升幅度对多 L 空另一腿构成压力。作为事后压力情景，其起止时点并非预测的进出场点。同期真实出入金、地域、账户资格、私有成交和奖励均未核实，积分不入账，禁止据此发单。
+
+## 复核命令
+
+仓库根目录运行。完整行情保留在录盘机，每次复核使用新的输出目录。完整窗口要求接收序号连续、收窗回执正确、解压后原始记录 SHA-256 一致。前十分钟只读取两份录盘的相应前缀。
+
+```bash
+raw=.local-data/lighter-v1
+out=$(mktemp -d)
+python3 scripts/lighter-funding.py "$raw" "$out/funding-7d.csv"
+cmp "$out/funding-7d.csv" docs/gatex-discovery/lighter/funding-7d.csv
+node --test scripts/lighter-scan.test.mjs
+python3 scripts/lighter-funding.test.py
+bash scripts/lighter-window.sh prefix "$out/first-ten" "$raw"
+# 待两个窗口都收窗后运行
+bash scripts/lighter-window.sh closed "$out/six-hours" "$raw"
+```

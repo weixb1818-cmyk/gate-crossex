@@ -40,50 +40,56 @@ def download(path, url, payload=None):
             time.sleep(3*(retry+1))
 
 
-def history(root, v, a, market):
+def history(root, v, a, market, start=START, end=END):
     path = root / f'{v}-{a}.json'
     if v == 'L':
         url = ('https://mainnet.zklighter.elliot.ai/api/v1/fundings?resolution=1h'
-               f'&start_timestamp={START//1000-3600}&end_timestamp={END//1000-1}&count_back=170&market_id={market}')
+               f'&start_timestamp={start//1000-3600}&end_timestamp={end//1000-1}&count_back={(end-start)//HOUR+2}&market_id={market}')
         for r in download(path, url)['fundings']:
             sign = {'long': 1, 'short': -1}[r['direction']]
             yield int(r['timestamp'])*1000, sign * abs(D(r['rate'])) * 100, 1
     elif v == 'E':
-        url = f'https://api.starknet.extended.exchange/api/v1/info/{a}-USD/funding?startTime={START}&endTime={END-1}'
+        url = f'https://api.starknet.extended.exchange/api/v1/info/{a}-USD/funding?startTime={start}&endTime={end-1}'
         for r in download(path, url)['data']:
             yield int(r['T']), D(r['f'])*10000, 1
     elif v == 'G':
-        payload = {'instrument': a+'_USDT_Perp', 'limit': 200, 'start_time': str(START*10**6),
-                   'end_time': str(END*10**6-1)}
+        payload = {'instrument': a+'_USDT_Perp', 'limit': 200, 'start_time': str(start*10**6),
+                   'end_time': str(end*10**6-1)}
         for r in download(path, 'https://market-data.grvt.io/full/v1/funding', payload)['result']:
             yield int(r['funding_time'])//10**6, D(r['funding_rate'])*100, int(r['funding_interval_hours'])
     else:
-        url = f'https://fapi.asterdex.com/fapi/v1/fundingRate?symbol={a}USDT&startTime={START}&endTime={END-1}&limit=200'
+        url = f'https://fapi.asterdex.com/fapi/v1/fundingRate?symbol={a}USDT&startTime={start}&endTime={end-1}&limit=200'
         for r in download(path, url):
             yield int(r['fundingTime']), D(r['fundingRate'])*10000, market
 
 
-def daily(records):
+def daily(records, start=START, days=7):
     hits = set()
-    sums = [D(0)]*7
+    sums = [D(0)]*days
     interval = None
     for t, bps, step in records:
-        if not START <= t < END:
+        if not start <= t < start+days*24*HOUR:
             continue
         if step not in (1, 2, 4, 8) or interval not in (None, step):
             raise ValueError('interval_change')
         interval = step
-        h, residual = divmod(t-START, HOUR)
-        if residual > 60000 or h % step or h in hits or not bps.is_finite():
+        h, residual = divmod(t-start, HOUR)
+        if residual > 60000 or (t//HOUR) % step or h in hits or not bps.is_finite():
             raise ValueError('bad_slot')
         hits.add(h)
         sums[h//24] += bps
-    if not interval or hits != set(range(0, 168, interval)):
+    if not interval or hits != set(range((-start//HOUR)%interval, 24*days, interval)):
         raise ValueError(f'incomplete_{len(hits)}')
     return sums
 
 
 def main(base, dest):
+    download(base/'li.json', 'https://mainnet.zklighter.elliot.ai/api/v1/orderBooks')
+    download(base/'ex.json', 'https://api.starknet.extended.exchange/api/v1/info/markets')
+    download(base/'gr.json', 'https://market-data.grvt.io/full/v1/instruments',
+             {'kind':['PERPETUAL'], 'is_active':True,'limit':500})
+    download(base/'cx.json', 'https://api.gateio.ws/api/v4/crossex/rule/symbols')
+    download(base/'af.json', 'https://fapi.asterdex.com/fapi/v1/fundingInfo')
     folder = base / 'funding'
     folder.mkdir(exist_ok=True)
     lighter = {x['symbol']: x['market_id'] for x in read(base/'li.json')['order_books']

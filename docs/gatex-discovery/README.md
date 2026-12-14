@@ -76,3 +76,5 @@
 [采集版本 d7ccb18](https://github.com/weixb1818-cmyk/gate-crossex/blob/d7ccb18/scripts/lighter-capture.mjs)。UTC 2026-12-14 05:17:45 至 11:17:45 补录 XMR、AVNT、XTEN、WLFI。优先检查多 Lighter，另一腿分别空 GRVT 或 Aster（XMR、WLFI）、空 GRVT（AVNT）、空 Extended（XTEN）。只接公开订单簿，剔除询价市场，额外路径作对照。其余同 L1。16 路首帧预检通过。录盘机余量 19.6 GB。重点核对入场和同量退出价差、锚腿 800 ms 后深度及基差逆向变化。此窗只作初筛，不能代替独立 24 小时验证。
 
 **13:17 开窗**　[L2 接收记录](lighter/L2-open.json) 16 路首帧均在 436 ms 内收到。[合约及步长](lighter/L2-meta.json) 已留档。北京时间 19:17:45 计划收窗。L1 与 L2 的观测期重叠，不能当作两次独立验证。
+
+**13:24 扫描进展**　[复算方法和七日结果](lighter/README.md)。[资金费数据](lighter/rolling-05.csv) 更新至 UTC 05:00 整点。基于原先选定方向的最近 24 个小时，XMR 两条均为 43.54 bp，尚未扣任何成本。8 项新增盘口测试、4 项资金费测试及 21 项 ETH 回归通过。资格与真实闭环验证尚未完成。
