@@ -1,0 +1,6034 @@
+{
+  "start": 1797225255000,
+  "end": 1797225855000,
+  "full": false,
+  "events": 150383,
+  "sha256": "3f7b7b54887490bc06d3eb099e19f1d983ae1e83841538a91aebfa932c5eefbf",
+  "samples": 6000,
+  "anchors": {
+    "HYPE": {
+      "freshPct": 99.96667,
+      "referencePct": 99.95,
+      "vsBinanceBp": {
+        "p05": 3.5562,
+        "p50": 4.30571,
+        "p95": 5.04725
+      }
+    },
+    "SUI": {
+      "freshPct": 95.65,
+      "referencePct": 95.63333,
+      "vsBinanceBp": {
+        "p05": 3.72,
+        "p50": 4.49667,
+        "p95": 5.3588
+      }
+    },
+    "PUMP": {
+      "freshPct": 99.38333,
+      "referencePct": 99.36667,
+      "vsBinanceBp": {
+        "p05": 1.99486,
+        "p50": 1.99979,
+        "p95": 6.05
+      }
+    },
+    "ENA": {
+      "freshPct": 99.58333,
+      "referencePct": 99.56667,
+      "vsBinanceBp": {
+        "p05": 6.05,
+        "p50": 7.49131,
+        "p95": 8.93373
+      }
+    },
+    "WLD": {
+      "freshPct": 97.46667,
+      "referencePct": 97.45,
+      "vsBinanceBp": {
+        "p05": 1.48542,
+        "p50": 3.40861,
+        "p95": 4.84937
+      }
+    },
+    "ZEC": {
+      "freshPct": 99.96667,
+      "referencePct": 99.95,
+      "vsBinanceBp": {
+        "p05": 7.92373,
+        "p50": 8.91227,
+        "p95": 9.56234
+      }
+    },
+    "ETH": {
+      "freshPct": 99.96667,
+      "referencePct": 99.95,
+      "vsBinanceBp": {
+        "p05": 5.74466,
+        "p50": 6.28758,
+        "p95": 6.8303
+      }
+    },
+    "SOL": {
+      "freshPct": 99.96667,
+      "referencePct": 99.95,
+      "vsBinanceBp": {
+        "p05": 3.97818,
+        "p50": 4.9264,
+        "p95": 5.96367
+      }
+    }
+  },
+  "rows": [
+    {
+      "base": "HYPE",
+      "venue": "G",
+      "usd": 50,
+      "coveragePct": 99.78333,
+      "invalid": {
+        "anchor": 2,
+        "other": 10,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 99.83275,
+      "lagAskChangeBp": {
+        "p05": -1.71056,
+        "p50": 0,
+        "p95": 1.6548
+      },
+      "maxAdverseLongLBp": 7.0653,
+      "depthCostBp": {
+        "p05": 1.11506,
+        "p50": 1.98648,
+        "p95": 3.31606
+      },
+      "nativeBasisBp": {
+        "p05": 0.01643,
+        "p50": 1.27641,
+        "p95": 2.75504
+      },
+      "peakLongLBp": -2.34241,
+      "peakShortLBp": 2.59971,
+      "best": [
+        {
+          "at": 1797225551300,
+          "qty": 0.82,
+          "bookSeq": [
+            75423,
+            75365
+          ],
+          "fxSeq": 71428,
+          "left": [
+            60.83432926829268,
+            60.8366
+          ],
+          "right": [
+            60.85945121951219,
+            60.871
+          ]
+        },
+        {
+          "at": 1797225713500,
+          "qty": 0.82,
+          "bookSeq": [
+            116641,
+            116530
+          ],
+          "fxSeq": 111689,
+          "left": [
+            60.7918,
+            60.80089999999999
+          ],
+          "right": [
+            60.775,
+            60.776
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "HYPE",
+      "venue": "G",
+      "usd": 100,
+      "coveragePct": 99.78333,
+      "invalid": {
+        "anchor": 2,
+        "other": 10,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 99.83275,
+      "lagAskChangeBp": {
+        "p05": -1.72402,
+        "p50": 0,
+        "p95": 1.66141
+      },
+      "maxAdverseLongLBp": 7.37443,
+      "depthCostBp": {
+        "p05": 1.2156,
+        "p50": 2.00964,
+        "p95": 3.43689
+      },
+      "nativeBasisBp": {
+        "p05": 0.01643,
+        "p50": 1.29197,
+        "p95": 2.6421
+      },
+      "peakLongLBp": -2.59505,
+      "peakShortLBp": 2.59971,
+      "best": [
+        {
+          "at": 1797225734000,
+          "qty": 1.64,
+          "bookSeq": [
+            121867,
+            121731
+          ],
+          "fxSeq": 117107,
+          "left": [
+            60.79859999999999,
+            60.7987
+          ],
+          "right": [
+            60.82,
+            60.821
+          ]
+        },
+        {
+          "at": 1797225713500,
+          "qty": 1.64,
+          "bookSeq": [
+            116641,
+            116530
+          ],
+          "fxSeq": 111689,
+          "left": [
+            60.7918,
+            60.80089999999999
+          ],
+          "right": [
+            60.775,
+            60.776
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "HYPE",
+      "venue": "G",
+      "usd": 250,
+      "coveragePct": 99.78333,
+      "invalid": {
+        "anchor": 2,
+        "other": 10,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 99.83275,
+      "lagAskChangeBp": {
+        "p05": -1.72417,
+        "p50": 0,
+        "p95": 1.65953
+      },
+      "maxAdverseLongLBp": 7.62341,
+      "depthCostBp": {
+        "p05": 1.29837,
+        "p50": 2.05174,
+        "p95": 3.60008
+      },
+      "nativeBasisBp": {
+        "p05": 0.02464,
+        "p50": 1.29127,
+        "p95": 2.53672
+      },
+      "peakLongLBp": -2.59505,
+      "peakShortLBp": 2.59971,
+      "best": [
+        {
+          "at": 1797225734000,
+          "qty": 4.1,
+          "bookSeq": [
+            121867,
+            121731
+          ],
+          "fxSeq": 117107,
+          "left": [
+            60.7986,
+            60.7987
+          ],
+          "right": [
+            60.82,
+            60.821
+          ]
+        },
+        {
+          "at": 1797225713500,
+          "qty": 4.1,
+          "bookSeq": [
+            116641,
+            116530
+          ],
+          "fxSeq": 111689,
+          "left": [
+            60.7918,
+            60.8009
+          ],
+          "right": [
+            60.775,
+            60.776
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "HYPE",
+      "venue": "A",
+      "usd": 50,
+      "coveragePct": 99.95,
+      "invalid": {
+        "anchor": 2,
+        "other": 1,
+        "fx": 0,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 100,
+      "lagAskChangeBp": {
+        "p05": -1.72562,
+        "p50": 0,
+        "p95": 1.64583
+      },
+      "maxAdverseLongLBp": 5.6489,
+      "depthCostBp": {
+        "p05": 1.08426,
+        "p50": 1.80857,
+        "p95": 2.94126
+      },
+      "nativeBasisBp": {
+        "p05": 0.03285,
+        "p50": 1.06074,
+        "p95": 1.87909
+      },
+      "peakLongLBp": -3.18894,
+      "peakShortLBp": 1.11691,
+      "best": [
+        {
+          "at": 1797225796700,
+          "qty": 0.82,
+          "bookSeq": [
+            137175,
+            137154
+          ],
+          "fxSeq": 136789,
+          "left": [
+            60.842,
+            60.843300000000006
+          ],
+          "right": [
+            60.861000000000004,
+            60.86300000000001
+          ]
+        },
+        {
+          "at": 1797225406800,
+          "qty": 0.82,
+          "bookSeq": [
+            38892,
+            38858
+          ],
+          "fxSeq": 36253,
+          "left": [
+            60.8888,
+            60.8938
+          ],
+          "right": [
+            60.881,
+            60.882
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "HYPE",
+      "venue": "A",
+      "usd": 100,
+      "coveragePct": 99.95,
+      "invalid": {
+        "anchor": 2,
+        "other": 1,
+        "fx": 0,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 100,
+      "lagAskChangeBp": {
+        "p05": -1.72784,
+        "p50": 0,
+        "p95": 1.65953
+      },
+      "maxAdverseLongLBp": 5.69034,
+      "depthCostBp": {
+        "p05": 1.1833,
+        "p50": 1.82382,
+        "p95": 3.03995
+      },
+      "nativeBasisBp": {
+        "p05": 0.03289,
+        "p50": 1.06834,
+        "p95": 1.88118
+      },
+      "peakLongLBp": -3.18894,
+      "peakShortLBp": 1.11691,
+      "best": [
+        {
+          "at": 1797225796700,
+          "qty": 1.64,
+          "bookSeq": [
+            137175,
+            137154
+          ],
+          "fxSeq": 136789,
+          "left": [
+            60.842,
+            60.843300000000006
+          ],
+          "right": [
+            60.861000000000004,
+            60.86300000000001
+          ]
+        },
+        {
+          "at": 1797225406800,
+          "qty": 1.64,
+          "bookSeq": [
+            38892,
+            38858
+          ],
+          "fxSeq": 36253,
+          "left": [
+            60.8888,
+            60.8938
+          ],
+          "right": [
+            60.881,
+            60.882
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "HYPE",
+      "venue": "A",
+      "usd": 250,
+      "coveragePct": 99.95,
+      "invalid": {
+        "anchor": 2,
+        "other": 1,
+        "fx": 0,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 100,
+      "lagAskChangeBp": {
+        "p05": -1.72784,
+        "p50": 0,
+        "p95": 1.64583
+      },
+      "maxAdverseLongLBp": 5.80039,
+      "depthCostBp": {
+        "p05": 1.25041,
+        "p50": 1.87703,
+        "p95": 3.27192
+      },
+      "nativeBasisBp": {
+        "p05": 0.01643,
+        "p50": 1.03496,
+        "p95": 1.87822
+      },
+      "peakLongLBp": -3.18894,
+      "peakShortLBp": 1.11691,
+      "best": [
+        {
+          "at": 1797225796700,
+          "qty": 4.1,
+          "bookSeq": [
+            137175,
+            137154
+          ],
+          "fxSeq": 136789,
+          "left": [
+            60.842,
+            60.8433
+          ],
+          "right": [
+            60.861,
+            60.863
+          ]
+        },
+        {
+          "at": 1797225406800,
+          "qty": 4.1,
+          "bookSeq": [
+            38892,
+            38858
+          ],
+          "fxSeq": 36253,
+          "left": [
+            60.8888,
+            60.8938
+          ],
+          "right": [
+            60.881,
+            60.882
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "HYPE",
+      "venue": "E",
+      "usd": 50,
+      "coveragePct": 99.71667,
+      "invalid": {
+        "anchor": 2,
+        "other": 14,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 99.76569,
+      "lagAskChangeBp": {
+        "p05": -1.72562,
+        "p50": 0,
+        "p95": 1.64583
+      },
+      "maxAdverseLongLBp": 6.62806,
+      "depthCostBp": {
+        "p05": 1.06914,
+        "p50": 1.7739,
+        "p95": 3.27021
+      },
+      "nativeBasisBp": {
+        "p05": -6.62569,
+        "p50": -5.58857,
+        "p95": -4.44141
+      },
+      "peakLongLBp": -3.08728,
+      "peakShortLBp": 8.34337,
+      "best": [
+        {
+          "at": 1797225556000,
+          "qty": 0.82,
+          "bookSeq": [
+            76709,
+            76701
+          ],
+          "fxSeq": 76413,
+          "left": [
+            60.7963987804878,
+            60.8007
+          ],
+          "right": [
+            60.782536585365854,
+            60.784
+          ]
+        },
+        {
+          "at": 1797225350200,
+          "qty": 0.82,
+          "bookSeq": [
+            24423,
+            24436
+          ],
+          "fxSeq": 20656,
+          "left": [
+            60.9274,
+            60.9275
+          ],
+          "right": [
+            60.875,
+            60.876
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 1,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": {
+          "at": 1797225350200,
+          "qty": 0.82,
+          "bookSeq": [
+            24423,
+            24436
+          ],
+          "fxSeq": 20656,
+          "side": 1
+        }
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "HYPE",
+      "venue": "E",
+      "usd": 100,
+      "coveragePct": 99.71667,
+      "invalid": {
+        "anchor": 2,
+        "other": 14,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 99.76569,
+      "lagAskChangeBp": {
+        "p05": -1.72784,
+        "p50": 0,
+        "p95": 1.65953
+      },
+      "maxAdverseLongLBp": 5.93891,
+      "depthCostBp": {
+        "p05": 1.16856,
+        "p50": 1.7897,
+        "p95": 3.50655
+      },
+      "nativeBasisBp": {
+        "p05": -6.56744,
+        "p50": -5.57604,
+        "p95": -4.48414
+      },
+      "peakLongLBp": -3.55635,
+      "peakShortLBp": 8.04769,
+      "best": [
+        {
+          "at": 1797225704300,
+          "qty": 1.64,
+          "bookSeq": [
+            114153,
+            114150
+          ],
+          "fxSeq": 111689,
+          "left": [
+            60.7559,
+            60.756
+          ],
+          "right": [
+            60.735,
+            60.736
+          ]
+        },
+        {
+          "at": 1797225350200,
+          "qty": 1.64,
+          "bookSeq": [
+            24423,
+            24436
+          ],
+          "fxSeq": 20656,
+          "left": [
+            60.925599999999996,
+            60.9275
+          ],
+          "right": [
+            60.875,
+            60.876
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 1,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": {
+          "at": 1797225350200,
+          "qty": 1.64,
+          "bookSeq": [
+            24423,
+            24436
+          ],
+          "fxSeq": 20656,
+          "side": 1
+        }
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "HYPE",
+      "venue": "E",
+      "usd": 250,
+      "coveragePct": 99.3,
+      "invalid": {
+        "anchor": 2,
+        "other": 14,
+        "fx": 1,
+        "capacity": 25
+      },
+      "feeBp": 7,
+      "arrival800Pct": 99.51261,
+      "lagAskChangeBp": {
+        "p05": -1.70904,
+        "p50": 0,
+        "p95": 1.64499
+      },
+      "maxAdverseLongLBp": 5.47478,
+      "depthCostBp": {
+        "p05": 1.21495,
+        "p50": 1.80821,
+        "p95": 3.8306
+      },
+      "nativeBasisBp": {
+        "p05": -6.52186,
+        "p50": -5.57843,
+        "p95": -4.59753
+      },
+      "peakLongLBp": -3.55635,
+      "peakShortLBp": 7.38071,
+      "best": [
+        {
+          "at": 1797225704300,
+          "qty": 4.11,
+          "bookSeq": [
+            114153,
+            114150
+          ],
+          "fxSeq": 111689,
+          "left": [
+            60.7559,
+            60.756
+          ],
+          "right": [
+            60.735,
+            60.736
+          ]
+        },
+        {
+          "at": 1797225301900,
+          "qty": 4.1,
+          "bookSeq": [
+            11894,
+            11884
+          ],
+          "fxSeq": 10075,
+          "left": [
+            60.8685,
+            60.876
+          ],
+          "right": [
+            60.822,
+            60.823
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "SUI",
+      "venue": "G",
+      "usd": 50,
+      "coveragePct": 84.48333,
+      "invalid": {
+        "anchor": 261,
+        "other": 669,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 90.95041,
+      "lagAskChangeBp": {
+        "p05": -0.69004,
+        "p50": 0,
+        "p95": 0.69007
+      },
+      "maxAdverseLongLBp": 7.07934,
+      "depthCostBp": {
+        "p05": 5.35592,
+        "p50": 6.56751,
+        "p95": 8.11735
+      },
+      "nativeBasisBp": {
+        "p05": 0.69048,
+        "p50": 1.4689,
+        "p95": 2.33155
+      },
+      "peakLongLBp": -5.4064,
+      "peakShortLBp": -0.17277,
+      "best": [
+        {
+          "at": 1797225436000,
+          "qty": 86.2,
+          "bookSeq": [
+            46414,
+            46168
+          ],
+          "fxSeq": 46164,
+          "left": [
+            0.57912,
+            0.57946
+          ],
+          "right": [
+            0.5795,
+            0.5796
+          ]
+        },
+        {
+          "at": 1797225732400,
+          "qty": 86.3,
+          "bookSeq": [
+            121415,
+            121284
+          ],
+          "fxSeq": 117107,
+          "left": [
+            0.57879,
+            0.57908
+          ],
+          "right": [
+            0.5787,
+            0.5788
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "SUI",
+      "venue": "G",
+      "usd": 100,
+      "coveragePct": 84.48333,
+      "invalid": {
+        "anchor": 261,
+        "other": 669,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 90.95041,
+      "lagAskChangeBp": {
+        "p05": -0.69004,
+        "p50": 0,
+        "p95": 0.69007
+      },
+      "maxAdverseLongLBp": 7.07934,
+      "depthCostBp": {
+        "p05": 5.35592,
+        "p50": 6.56751,
+        "p95": 8.11735
+      },
+      "nativeBasisBp": {
+        "p05": 0.69048,
+        "p50": 1.4689,
+        "p95": 2.33155
+      },
+      "peakLongLBp": -5.4064,
+      "peakShortLBp": -0.17277,
+      "best": [
+        {
+          "at": 1797225436000,
+          "qty": 172.5,
+          "bookSeq": [
+            46414,
+            46168
+          ],
+          "fxSeq": 46164,
+          "left": [
+            0.57912,
+            0.57946
+          ],
+          "right": [
+            0.5795,
+            0.5796
+          ]
+        },
+        {
+          "at": 1797225732400,
+          "qty": 172.6,
+          "bookSeq": [
+            121415,
+            121284
+          ],
+          "fxSeq": 117107,
+          "left": [
+            0.57879,
+            0.57908
+          ],
+          "right": [
+            0.5787,
+            0.5788
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "SUI",
+      "venue": "G",
+      "usd": 250,
+      "coveragePct": 84.48333,
+      "invalid": {
+        "anchor": 261,
+        "other": 669,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 90.95041,
+      "lagAskChangeBp": {
+        "p05": -0.69005,
+        "p50": 0,
+        "p95": 0.69007
+      },
+      "maxAdverseLongLBp": 6.88972,
+      "depthCostBp": {
+        "p05": 5.35592,
+        "p50": 6.56856,
+        "p95": 8.11735
+      },
+      "nativeBasisBp": {
+        "p05": 0.69048,
+        "p50": 1.4689,
+        "p95": 2.33275
+      },
+      "peakLongLBp": -5.47528,
+      "peakShortLBp": -0.17277,
+      "best": [
+        {
+          "at": 1797225436000,
+          "qty": 431.2,
+          "bookSeq": [
+            46414,
+            46168
+          ],
+          "fxSeq": 46164,
+          "left": [
+            0.57912,
+            0.5794639935064935
+          ],
+          "right": [
+            0.5795,
+            0.5796
+          ]
+        },
+        {
+          "at": 1797225732400,
+          "qty": 431.5,
+          "bookSeq": [
+            121415,
+            121284
+          ],
+          "fxSeq": 117107,
+          "left": [
+            0.57879,
+            0.57908
+          ],
+          "right": [
+            0.5787,
+            0.5788
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "SUI",
+      "venue": "A",
+      "usd": 50,
+      "coveragePct": 95.63333,
+      "invalid": {
+        "anchor": 261,
+        "other": 0,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 96.73647,
+      "lagAskChangeBp": {
+        "p05": -0.51814,
+        "p50": 0,
+        "p95": 0.69007
+      },
+      "maxAdverseLongLBp": 5.61001,
+      "depthCostBp": {
+        "p05": 5.52396,
+        "p50": 7.25345,
+        "p95": 9.3218
+      },
+      "nativeBasisBp": {
+        "p05": -0.25881,
+        "p50": 0.94959,
+        "p95": 2.15806
+      },
+      "peakLongLBp": -5.57888,
+      "peakShortLBp": -1.89917,
+      "best": [
+        {
+          "at": 1797225781000,
+          "qty": 86.2,
+          "bookSeq": [
+            133283,
+            133265
+          ],
+          "fxSeq": 131748,
+          "left": [
+            0.57923,
+            0.57947
+          ],
+          "right": [
+            0.5795,
+            0.5796
+          ]
+        },
+        {
+          "at": 1797225481100,
+          "qty": 86.2,
+          "bookSeq": [
+            57376,
+            57272
+          ],
+          "fxSeq": 55965,
+          "left": [
+            0.57909,
+            0.57946
+          ],
+          "right": [
+            0.5791,
+            0.5792
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "SUI",
+      "venue": "A",
+      "usd": 100,
+      "coveragePct": 95.63333,
+      "invalid": {
+        "anchor": 261,
+        "other": 0,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 96.73647,
+      "lagAskChangeBp": {
+        "p05": -0.51814,
+        "p50": 0,
+        "p95": 0.69007
+      },
+      "maxAdverseLongLBp": 5.61001,
+      "depthCostBp": {
+        "p05": 5.52396,
+        "p50": 7.25345,
+        "p95": 9.3218
+      },
+      "nativeBasisBp": {
+        "p05": -0.25881,
+        "p50": 0.94935,
+        "p95": 2.15806
+      },
+      "peakLongLBp": -5.57888,
+      "peakShortLBp": -1.89917,
+      "best": [
+        {
+          "at": 1797225781000,
+          "qty": 172.5,
+          "bookSeq": [
+            133283,
+            133265
+          ],
+          "fxSeq": 131748,
+          "left": [
+            0.57923,
+            0.57947
+          ],
+          "right": [
+            0.5795,
+            0.5796
+          ]
+        },
+        {
+          "at": 1797225481100,
+          "qty": 172.5,
+          "bookSeq": [
+            57376,
+            57272
+          ],
+          "fxSeq": 55965,
+          "left": [
+            0.57909,
+            0.57946
+          ],
+          "right": [
+            0.5791,
+            0.5792
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "SUI",
+      "venue": "A",
+      "usd": 250,
+      "coveragePct": 95.63333,
+      "invalid": {
+        "anchor": 261,
+        "other": 0,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 96.73647,
+      "lagAskChangeBp": {
+        "p05": -0.58433,
+        "p50": 0,
+        "p95": 0.69007
+      },
+      "maxAdverseLongLBp": 5.42039,
+      "depthCostBp": {
+        "p05": 5.52511,
+        "p50": 7.41977,
+        "p95": 9.3222
+      },
+      "nativeBasisBp": {
+        "p05": -0.25881,
+        "p50": 0.94935,
+        "p95": 2.24285
+      },
+      "peakLongLBp": -5.9577,
+      "peakShortLBp": -1.89917,
+      "best": [
+        {
+          "at": 1797225781000,
+          "qty": 431.2,
+          "bookSeq": [
+            133283,
+            133265
+          ],
+          "fxSeq": 131748,
+          "left": [
+            0.57923,
+            0.5794919642857143
+          ],
+          "right": [
+            0.5795,
+            0.5796
+          ]
+        },
+        {
+          "at": 1797225481100,
+          "qty": 431.3,
+          "bookSeq": [
+            57376,
+            57272
+          ],
+          "fxSeq": 55965,
+          "left": [
+            0.57909,
+            0.57946
+          ],
+          "right": [
+            0.5791,
+            0.5792
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "SUI",
+      "venue": "E",
+      "usd": 50,
+      "coveragePct": 95.03333,
+      "invalid": {
+        "anchor": 261,
+        "other": 36,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 96.24166,
+      "lagAskChangeBp": {
+        "p05": -0.51824,
+        "p50": 0,
+        "p95": 0.69007
+      },
+      "maxAdverseLongLBp": 6.00262,
+      "depthCostBp": {
+        "p05": 4.14055,
+        "p50": 5.35231,
+        "p95": 7.42306
+      },
+      "nativeBasisBp": {
+        "p05": -2.1575,
+        "p50": -1.20977,
+        "p95": -0.25879
+      },
+      "peakLongLBp": -0.96264,
+      "peakShortLBp": 0.41839,
+      "best": [
+        {
+          "at": 1797225510600,
+          "qty": 86,
+          "bookSeq": [
+            65125,
+            65135
+          ],
+          "fxSeq": 61076,
+          "left": [
+            0.57929,
+            0.57957
+          ],
+          "right": [
+            0.57952,
+            0.57955
+          ]
+        },
+        {
+          "at": 1797225733500,
+          "qty": 86,
+          "bookSeq": [
+            121702,
+            121710
+          ],
+          "fxSeq": 117107,
+          "left": [
+            0.57881,
+            0.57907
+          ],
+          "right": [
+            0.5786446511627906,
+            0.57878
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "SUI",
+      "venue": "E",
+      "usd": 100,
+      "coveragePct": 95.03333,
+      "invalid": {
+        "anchor": 261,
+        "other": 36,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 96.24166,
+      "lagAskChangeBp": {
+        "p05": -0.51824,
+        "p50": 0,
+        "p95": 0.69007
+      },
+      "maxAdverseLongLBp": 6.0658,
+      "depthCostBp": {
+        "p05": 4.14055,
+        "p50": 5.35231,
+        "p95": 7.42306
+      },
+      "nativeBasisBp": {
+        "p05": -2.1575,
+        "p50": -1.20977,
+        "p95": -0.25879
+      },
+      "peakLongLBp": -0.96264,
+      "peakShortLBp": 0.41839,
+      "best": [
+        {
+          "at": 1797225510600,
+          "qty": 172,
+          "bookSeq": [
+            65125,
+            65135
+          ],
+          "fxSeq": 61076,
+          "left": [
+            0.57929,
+            0.57957
+          ],
+          "right": [
+            0.57952,
+            0.57955
+          ]
+        },
+        {
+          "at": 1797225733500,
+          "qty": 172,
+          "bookSeq": [
+            121702,
+            121710
+          ],
+          "fxSeq": 117107,
+          "left": [
+            0.57881,
+            0.57907
+          ],
+          "right": [
+            0.5786373255813954,
+            0.57878
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "SUI",
+      "venue": "E",
+      "usd": 250,
+      "coveragePct": 95.03333,
+      "invalid": {
+        "anchor": 261,
+        "other": 36,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 96.24166,
+      "lagAskChangeBp": {
+        "p05": -0.58997,
+        "p50": 0,
+        "p95": 0.69007
+      },
+      "maxAdverseLongLBp": 5.93332,
+      "depthCostBp": {
+        "p05": 4.24384,
+        "p50": 5.48855,
+        "p95": 7.42323
+      },
+      "nativeBasisBp": {
+        "p05": -2.15651,
+        "p50": -1.27714,
+        "p95": -0.29286
+      },
+      "peakLongLBp": -1.09995,
+      "peakShortLBp": 0.41839,
+      "best": [
+        {
+          "at": 1797225510600,
+          "qty": 431,
+          "bookSeq": [
+            65125,
+            65135
+          ],
+          "fxSeq": 61076,
+          "left": [
+            0.57929,
+            0.57957
+          ],
+          "right": [
+            0.579512041763341,
+            0.57955
+          ]
+        },
+        {
+          "at": 1797225733500,
+          "qty": 431,
+          "bookSeq": [
+            121702,
+            121710
+          ],
+          "fxSeq": 117107,
+          "left": [
+            0.57881,
+            0.57907
+          ],
+          "right": [
+            0.5786329234338746,
+            0.57878
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "PUMP",
+      "venue": "G",
+      "usd": 50,
+      "coveragePct": 83.63333,
+      "invalid": {
+        "anchor": 37,
+        "other": 944,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 90.63372,
+      "lagAskChangeBp": {
+        "p05": -4.04694,
+        "p50": 0,
+        "p95": 4.04858
+      },
+      "maxAdverseLongLBp": 12.16134,
+      "depthCostBp": {
+        "p05": 8.09389,
+        "p50": 8.10373,
+        "p95": 12.14985
+      },
+      "nativeBasisBp": {
+        "p05": 0,
+        "p50": 4.0494,
+        "p95": 4.05433
+      },
+      "peakLongLBp": -2.04525,
+      "peakShortLBp": 0,
+      "best": [
+        {
+          "at": 1797225590600,
+          "qty": 20259,
+          "bookSeq": [
+            84981,
+            84949
+          ],
+          "fxSeq": 81399,
+          "left": [
+            0.002466,
+            0.002467
+          ],
+          "right": [
+            0.002468,
+            0.002469
+          ]
+        },
+        {
+          "at": 1797225255800,
+          "qty": 20242,
+          "bookSeq": [
+            989,
+            628
+          ],
+          "fxSeq": 857,
+          "left": [
+            0.002468,
+            0.002469
+          ],
+          "right": [
+            0.002467,
+            0.002468
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "PUMP",
+      "venue": "G",
+      "usd": 100,
+      "coveragePct": 83.63333,
+      "invalid": {
+        "anchor": 37,
+        "other": 944,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 90.63372,
+      "lagAskChangeBp": {
+        "p05": -4.04694,
+        "p50": 0,
+        "p95": 4.04858
+      },
+      "maxAdverseLongLBp": 12.16134,
+      "depthCostBp": {
+        "p05": 8.09389,
+        "p50": 8.10373,
+        "p95": 12.14985
+      },
+      "nativeBasisBp": {
+        "p05": 0,
+        "p50": 4.0494,
+        "p95": 4.05433
+      },
+      "peakLongLBp": -2.04525,
+      "peakShortLBp": 0,
+      "best": [
+        {
+          "at": 1797225590600,
+          "qty": 40518,
+          "bookSeq": [
+            84981,
+            84949
+          ],
+          "fxSeq": 81399,
+          "left": [
+            0.002466,
+            0.002467
+          ],
+          "right": [
+            0.002468,
+            0.002469
+          ]
+        },
+        {
+          "at": 1797225255800,
+          "qty": 40485,
+          "bookSeq": [
+            989,
+            628
+          ],
+          "fxSeq": 857,
+          "left": [
+            0.002468,
+            0.002469
+          ],
+          "right": [
+            0.002467,
+            0.002468
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "PUMP",
+      "venue": "G",
+      "usd": 250,
+      "coveragePct": 83.63333,
+      "invalid": {
+        "anchor": 37,
+        "other": 944,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 90.63372,
+      "lagAskChangeBp": {
+        "p05": -4.04694,
+        "p50": 0,
+        "p95": 4.04858
+      },
+      "maxAdverseLongLBp": 12.16134,
+      "depthCostBp": {
+        "p05": 8.09389,
+        "p50": 8.10373,
+        "p95": 12.14985
+      },
+      "nativeBasisBp": {
+        "p05": 0,
+        "p50": 4.0494,
+        "p95": 4.05433
+      },
+      "peakLongLBp": -2.04525,
+      "peakShortLBp": 0,
+      "best": [
+        {
+          "at": 1797225590600,
+          "qty": 101296,
+          "bookSeq": [
+            84981,
+            84949
+          ],
+          "fxSeq": 81399,
+          "left": [
+            0.002466,
+            0.002467
+          ],
+          "right": [
+            0.002468,
+            0.002469
+          ]
+        },
+        {
+          "at": 1797225255800,
+          "qty": 101214,
+          "bookSeq": [
+            989,
+            628
+          ],
+          "fxSeq": 857,
+          "left": [
+            0.002468,
+            0.002469
+          ],
+          "right": [
+            0.002467,
+            0.002468
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "PUMP",
+      "venue": "A",
+      "usd": 50,
+      "coveragePct": 99.36667,
+      "invalid": {
+        "anchor": 37,
+        "other": 1,
+        "fx": 0,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 99.44612,
+      "lagAskChangeBp": {
+        "p05": -4.04694,
+        "p50": 0,
+        "p95": 4.04858
+      },
+      "maxAdverseLongLBp": 12.1597,
+      "depthCostBp": {
+        "p05": 12.14657,
+        "p50": 16.1845,
+        "p95": 16.21238
+      },
+      "nativeBasisBp": {
+        "p05": -2.0247,
+        "p50": 2.02388,
+        "p95": 4.05268
+      },
+      "peakLongLBp": -6.09628,
+      "peakShortLBp": -4.04531,
+      "best": [
+        {
+          "at": 1797225669600,
+          "qty": 20259,
+          "bookSeq": [
+            105018,
+            105011
+          ],
+          "fxSeq": 101355,
+          "left": [
+            0.002466,
+            0.002467
+          ],
+          "right": [
+            0.002467,
+            0.00247
+          ]
+        },
+        {
+          "at": 1797225335000,
+          "qty": 20218,
+          "bookSeq": [
+            20577,
+            20599
+          ],
+          "fxSeq": 15185,
+          "left": [
+            0.002471,
+            0.002472
+          ],
+          "right": [
+            0.00247,
+            0.002472
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "PUMP",
+      "venue": "A",
+      "usd": 100,
+      "coveragePct": 99.36667,
+      "invalid": {
+        "anchor": 37,
+        "other": 1,
+        "fx": 0,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 99.44612,
+      "lagAskChangeBp": {
+        "p05": -4.04694,
+        "p50": 0,
+        "p95": 4.04858
+      },
+      "maxAdverseLongLBp": 12.1597,
+      "depthCostBp": {
+        "p05": 12.14657,
+        "p50": 16.1845,
+        "p95": 16.21238
+      },
+      "nativeBasisBp": {
+        "p05": -2.0247,
+        "p50": 2.02388,
+        "p95": 4.05268
+      },
+      "peakLongLBp": -6.09628,
+      "peakShortLBp": -4.04531,
+      "best": [
+        {
+          "at": 1797225669600,
+          "qty": 40518,
+          "bookSeq": [
+            105018,
+            105011
+          ],
+          "fxSeq": 101355,
+          "left": [
+            0.002466,
+            0.002467
+          ],
+          "right": [
+            0.002467,
+            0.00247
+          ]
+        },
+        {
+          "at": 1797225335000,
+          "qty": 40436,
+          "bookSeq": [
+            20577,
+            20599
+          ],
+          "fxSeq": 15185,
+          "left": [
+            0.002471,
+            0.002472
+          ],
+          "right": [
+            0.00247,
+            0.002472
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "PUMP",
+      "venue": "A",
+      "usd": 250,
+      "coveragePct": 99.36667,
+      "invalid": {
+        "anchor": 37,
+        "other": 1,
+        "fx": 0,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 99.44612,
+      "lagAskChangeBp": {
+        "p05": -4.04694,
+        "p50": 0,
+        "p95": 4.04858
+      },
+      "maxAdverseLongLBp": 12.1597,
+      "depthCostBp": {
+        "p05": 12.15149,
+        "p50": 16.19105,
+        "p95": 17.82687
+      },
+      "nativeBasisBp": {
+        "p05": -1.21583,
+        "p50": 2.0247,
+        "p95": 4.05268
+      },
+      "peakLongLBp": -6.09628,
+      "peakShortLBp": -4.04694,
+      "best": [
+        {
+          "at": 1797225669600,
+          "qty": 101296,
+          "bookSeq": [
+            105018,
+            105011
+          ],
+          "fxSeq": 101355,
+          "left": [
+            0.002466,
+            0.002467
+          ],
+          "right": [
+            0.002467,
+            0.00247
+          ]
+        },
+        {
+          "at": 1797225764400,
+          "qty": 101132,
+          "bookSeq": [
+            129406,
+            129414
+          ],
+          "fxSeq": 127125,
+          "left": [
+            0.00247,
+            0.002471
+          ],
+          "right": [
+            0.002469,
+            0.002471
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "PUMP",
+      "venue": "E",
+      "usd": 50,
+      "coveragePct": 63.15,
+      "invalid": {
+        "anchor": 37,
+        "other": 2173,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 84.55242,
+      "lagAskChangeBp": {
+        "p05": -4.04858,
+        "p50": 0,
+        "p95": 4.05022
+      },
+      "maxAdverseLongLBp": 8.92085,
+      "depthCostBp": {
+        "p05": 8.09062,
+        "p50": 8.10045,
+        "p95": 12.14657
+      },
+      "nativeBasisBp": {
+        "p05": 8.09553,
+        "p50": 12.14329,
+        "p95": 12.16298
+      },
+      "peakLongLBp": 8.00699,
+      "peakShortLBp": -10.625,
+      "best": [
+        {
+          "at": 1797225487500,
+          "qty": 20200,
+          "bookSeq": [
+            59203,
+            59189
+          ],
+          "fxSeq": 55965,
+          "left": [
+            0.002466,
+            0.002467
+          ],
+          "right": [
+            0.002469,
+            0.00247
+          ]
+        },
+        {
+          "at": 1797225438200,
+          "qty": 20200,
+          "bookSeq": [
+            47018,
+            47006
+          ],
+          "fxSeq": 46164,
+          "left": [
+            0.0024664013366336632,
+            0.002468
+          ],
+          "right": [
+            0.002468,
+            0.002469
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 38,
+        "persisted": 27,
+        "missingAtArrival": 1,
+        "inFlight": 0,
+        "bestStart": {
+          "at": 1797225487500,
+          "qty": 20200,
+          "bookSeq": [
+            59203,
+            59189
+          ],
+          "fxSeq": 55965,
+          "side": 0
+        }
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "PUMP",
+      "venue": "E",
+      "usd": 100,
+      "coveragePct": 63.15,
+      "invalid": {
+        "anchor": 37,
+        "other": 2173,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 84.55242,
+      "lagAskChangeBp": {
+        "p05": -4.04858,
+        "p50": 0,
+        "p95": 4.05022
+      },
+      "maxAdverseLongLBp": 8.10783,
+      "depthCostBp": {
+        "p05": 8.09062,
+        "p50": 8.10045,
+        "p95": 12.14657
+      },
+      "nativeBasisBp": {
+        "p05": 8.09553,
+        "p50": 12.14329,
+        "p95": 12.16298
+      },
+      "peakLongLBp": 8.00699,
+      "peakShortLBp": -12.22593,
+      "best": [
+        {
+          "at": 1797225487500,
+          "qty": 40500,
+          "bookSeq": [
+            59203,
+            59189
+          ],
+          "fxSeq": 55965,
+          "left": [
+            0.002466,
+            0.002467
+          ],
+          "right": [
+            0.002469,
+            0.00247
+          ]
+        },
+        {
+          "at": 1797225334900,
+          "qty": 40400,
+          "bookSeq": [
+            20565,
+            20418
+          ],
+          "fxSeq": 15185,
+          "left": [
+            0.002471,
+            0.002472
+          ],
+          "right": [
+            0.002473,
+            0.002474
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 38,
+        "persisted": 27,
+        "missingAtArrival": 1,
+        "inFlight": 0,
+        "bestStart": {
+          "at": 1797225487500,
+          "qty": 40500,
+          "bookSeq": [
+            59203,
+            59189
+          ],
+          "fxSeq": 55965,
+          "side": 0
+        }
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "PUMP",
+      "venue": "E",
+      "usd": 250,
+      "coveragePct": 63.15,
+      "invalid": {
+        "anchor": 37,
+        "other": 2173,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 84.55242,
+      "lagAskChangeBp": {
+        "p05": -4.04858,
+        "p50": 0,
+        "p95": 4.05022
+      },
+      "maxAdverseLongLBp": 8.10783,
+      "depthCostBp": {
+        "p05": 8.09062,
+        "p50": 8.10045,
+        "p95": 12.14657
+      },
+      "nativeBasisBp": {
+        "p05": 8.09553,
+        "p50": 12.14329,
+        "p95": 12.16298
+      },
+      "peakLongLBp": 8.00699,
+      "peakShortLBp": -12.22593,
+      "best": [
+        {
+          "at": 1797225487500,
+          "qty": 101200,
+          "bookSeq": [
+            59203,
+            59189
+          ],
+          "fxSeq": 55965,
+          "left": [
+            0.002466,
+            0.002467
+          ],
+          "right": [
+            0.002469,
+            0.00247
+          ]
+        },
+        {
+          "at": 1797225334900,
+          "qty": 101000,
+          "bookSeq": [
+            20565,
+            20418
+          ],
+          "fxSeq": 15185,
+          "left": [
+            0.002471,
+            0.002472
+          ],
+          "right": [
+            0.002473,
+            0.002474
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 38,
+        "persisted": 27,
+        "missingAtArrival": 1,
+        "inFlight": 0,
+        "bestStart": {
+          "at": 1797225487500,
+          "qty": 101200,
+          "bookSeq": [
+            59203,
+            59189
+          ],
+          "fxSeq": 55965,
+          "side": 0
+        }
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ENA",
+      "venue": "G",
+      "usd": 50,
+      "coveragePct": 96.33333,
+      "invalid": {
+        "anchor": 25,
+        "other": 194,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 97.74775,
+      "lagAskChangeBp": {
+        "p05": -3.83178,
+        "p50": 0,
+        "p95": 3.84283
+      },
+      "maxAdverseLongLBp": 23.54157,
+      "depthCostBp": {
+        "p05": 2.88411,
+        "p50": 4.80367,
+        "p95": 6.73045
+      },
+      "nativeBasisBp": {
+        "p05": -3.36765,
+        "p50": -1.43982,
+        "p95": 0.48065
+      },
+      "peakLongLBp": 3.51694,
+      "peakShortLBp": 7.68344,
+      "best": [
+        {
+          "at": 1797225703300,
+          "qty": 480,
+          "bookSeq": [
+            113875,
+            113811
+          ],
+          "fxSeq": 111689,
+          "left": [
+            0.10392,
+            0.10396
+          ],
+          "right": [
+            0.10406,
+            0.10408
+          ]
+        },
+        {
+          "at": 1797225591400,
+          "qty": 479,
+          "bookSeq": [
+            85193,
+            85083
+          ],
+          "fxSeq": 81399,
+          "left": [
+            0.1042,
+            0.10424
+          ],
+          "right": [
+            0.10409,
+            0.10412
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ENA",
+      "venue": "G",
+      "usd": 100,
+      "coveragePct": 96.33333,
+      "invalid": {
+        "anchor": 25,
+        "other": 194,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 97.74775,
+      "lagAskChangeBp": {
+        "p05": -3.83325,
+        "p50": 0,
+        "p95": 3.84246
+      },
+      "maxAdverseLongLBp": 23.54157,
+      "depthCostBp": {
+        "p05": 3.33812,
+        "p50": 4.94153,
+        "p95": 6.73313
+      },
+      "nativeBasisBp": {
+        "p05": -3.36506,
+        "p50": -1.43913,
+        "p95": 0.48042
+      },
+      "peakLongLBp": 3.51694,
+      "peakShortLBp": 7.68344,
+      "best": [
+        {
+          "at": 1797225703300,
+          "qty": 961,
+          "bookSeq": [
+            113875,
+            113811
+          ],
+          "fxSeq": 111689,
+          "left": [
+            0.10392,
+            0.10396
+          ],
+          "right": [
+            0.10406,
+            0.10408
+          ]
+        },
+        {
+          "at": 1797225591400,
+          "qty": 958,
+          "bookSeq": [
+            85193,
+            85083
+          ],
+          "fxSeq": 81399,
+          "left": [
+            0.1042,
+            0.10424
+          ],
+          "right": [
+            0.10409,
+            0.10412
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ENA",
+      "venue": "G",
+      "usd": 250,
+      "coveragePct": 96.33333,
+      "invalid": {
+        "anchor": 25,
+        "other": 194,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 97.74775,
+      "lagAskChangeBp": {
+        "p05": -3.83509,
+        "p50": 0,
+        "p95": 3.84283
+      },
+      "maxAdverseLongLBp": 23.54157,
+      "depthCostBp": {
+        "p05": 3.83013,
+        "p50": 5.60265,
+        "p95": 7.47208
+      },
+      "nativeBasisBp": {
+        "p05": -3.36038,
+        "p50": -1.34358,
+        "p95": 0.73493
+      },
+      "peakLongLBp": 3.51694,
+      "peakShortLBp": 7.68344,
+      "best": [
+        {
+          "at": 1797225703300,
+          "qty": 2403,
+          "bookSeq": [
+            113875,
+            113811
+          ],
+          "fxSeq": 111689,
+          "left": [
+            0.10392,
+            0.10396
+          ],
+          "right": [
+            0.10406,
+            0.10408
+          ]
+        },
+        {
+          "at": 1797225591400,
+          "qty": 2397,
+          "bookSeq": [
+            85193,
+            85083
+          ],
+          "fxSeq": 81399,
+          "left": [
+            0.1042,
+            0.10424
+          ],
+          "right": [
+            0.10409,
+            0.10412
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ENA",
+      "venue": "A",
+      "usd": 50,
+      "coveragePct": 99.56667,
+      "invalid": {
+        "anchor": 25,
+        "other": 0,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 99.68153,
+      "lagAskChangeBp": {
+        "p05": -3.83178,
+        "p50": 0,
+        "p95": 3.84246
+      },
+      "maxAdverseLongLBp": 21.62222,
+      "depthCostBp": {
+        "p05": 7.68309,
+        "p50": 10.54168,
+        "p95": 12.55331
+      },
+      "nativeBasisBp": {
+        "p05": -4.81047,
+        "p50": -2.88249,
+        "p95": -0.96071
+      },
+      "peakLongLBp": -1.28967,
+      "peakShortLBp": 5.77256,
+      "best": [
+        {
+          "at": 1797225703300,
+          "qty": 480,
+          "bookSeq": [
+            113875,
+            113861
+          ],
+          "fxSeq": 111689,
+          "left": [
+            0.10392,
+            0.10396
+          ],
+          "right": [
+            0.10401,
+            0.1041
+          ]
+        },
+        {
+          "at": 1797225721900,
+          "qty": 480,
+          "bookSeq": [
+            118889,
+            118850
+          ],
+          "fxSeq": 117107,
+          "left": [
+            0.104,
+            0.10404
+          ],
+          "right": [
+            0.10387,
+            0.10394
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ENA",
+      "venue": "A",
+      "usd": 100,
+      "coveragePct": 99.56667,
+      "invalid": {
+        "anchor": 25,
+        "other": 0,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 99.68153,
+      "lagAskChangeBp": {
+        "p05": -3.83178,
+        "p50": 0,
+        "p95": 3.84172
+      },
+      "maxAdverseLongLBp": 21.69067,
+      "depthCostBp": {
+        "p05": 7.68418,
+        "p50": 10.54691,
+        "p95": 13.38789
+      },
+      "nativeBasisBp": {
+        "p05": -4.81925,
+        "p50": -2.88337,
+        "p95": -0.95951
+      },
+      "peakLongLBp": -1.28967,
+      "peakShortLBp": 5.77256,
+      "best": [
+        {
+          "at": 1797225703300,
+          "qty": 961,
+          "bookSeq": [
+            113875,
+            113861
+          ],
+          "fxSeq": 111689,
+          "left": [
+            0.10392,
+            0.10396
+          ],
+          "right": [
+            0.10401000000000002,
+            0.1041
+          ]
+        },
+        {
+          "at": 1797225721900,
+          "qty": 960,
+          "bookSeq": [
+            118889,
+            118850
+          ],
+          "fxSeq": 117107,
+          "left": [
+            0.104,
+            0.10404
+          ],
+          "right": [
+            0.10387,
+            0.10394
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ENA",
+      "venue": "A",
+      "usd": 250,
+      "coveragePct": 99.56667,
+      "invalid": {
+        "anchor": 25,
+        "other": 0,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 99.68153,
+      "lagAskChangeBp": {
+        "p05": -3.83399,
+        "p50": 0,
+        "p95": 3.84283
+      },
+      "maxAdverseLongLBp": 21.78086,
+      "depthCostBp": {
+        "p05": 9.40609,
+        "p50": 11.88457,
+        "p95": 14.4607
+      },
+      "nativeBasisBp": {
+        "p05": -4.74025,
+        "p50": -2.87894,
+        "p95": -1.00583
+      },
+      "peakLongLBp": -2.16498,
+      "peakShortLBp": 4.45927,
+      "best": [
+        {
+          "at": 1797225703300,
+          "qty": 2403,
+          "bookSeq": [
+            113875,
+            113861
+          ],
+          "fxSeq": 111689,
+          "left": [
+            0.10392,
+            0.10396
+          ],
+          "right": [
+            0.10400089471493966,
+            0.1041
+          ]
+        },
+        {
+          "at": 1797225721900,
+          "qty": 2401,
+          "bookSeq": [
+            118889,
+            118850
+          ],
+          "fxSeq": 117107,
+          "left": [
+            0.104,
+            0.10404
+          ],
+          "right": [
+            0.10386876301541025,
+            0.1039536443148688
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ENA",
+      "venue": "E",
+      "usd": 50,
+      "coveragePct": 97.83333,
+      "invalid": {
+        "anchor": 25,
+        "other": 104,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 98.75469,
+      "lagAskChangeBp": {
+        "p05": -3.83178,
+        "p50": 0,
+        "p95": 3.84172
+      },
+      "maxAdverseLongLBp": 14.98884,
+      "depthCostBp": {
+        "p05": 2.88554,
+        "p50": 4.81107,
+        "p95": 7.68972
+      },
+      "nativeBasisBp": {
+        "p05": -6.23989,
+        "p50": -4.798,
+        "p95": -3.36134
+      },
+      "peakLongLBp": 0.85965,
+      "peakShortLBp": 9.49874,
+      "best": [
+        {
+          "at": 1797225435800,
+          "qty": 470,
+          "bookSeq": [
+            46342,
+            46230
+          ],
+          "fxSeq": 46164,
+          "left": [
+            0.10418,
+            0.10421
+          ],
+          "right": [
+            0.10422,
+            0.10425
+          ]
+        },
+        {
+          "at": 1797225364800,
+          "qty": 470,
+          "bookSeq": [
+            28325,
+            28314
+          ],
+          "fxSeq": 25768,
+          "left": [
+            0.10428,
+            0.10429
+          ],
+          "right": [
+            0.10415744680851065,
+            0.10418
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 1,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": {
+          "at": 1797225364800,
+          "qty": 470,
+          "bookSeq": [
+            28325,
+            28314
+          ],
+          "fxSeq": 25768,
+          "side": 1
+        }
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ENA",
+      "venue": "E",
+      "usd": 100,
+      "coveragePct": 97.83333,
+      "invalid": {
+        "anchor": 25,
+        "other": 104,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 98.75469,
+      "lagAskChangeBp": {
+        "p05": -3.83178,
+        "p50": 0,
+        "p95": 3.84172
+      },
+      "maxAdverseLongLBp": 15.16924,
+      "depthCostBp": {
+        "p05": 3.79279,
+        "p50": 5.74621,
+        "p95": 7.69925
+      },
+      "nativeBasisBp": {
+        "p05": -6.23591,
+        "p50": -4.79384,
+        "p95": -3.35893
+      },
+      "peakLongLBp": 0.85965,
+      "peakShortLBp": 9.49874,
+      "best": [
+        {
+          "at": 1797225435800,
+          "qty": 950,
+          "bookSeq": [
+            46342,
+            46230
+          ],
+          "fxSeq": 46164,
+          "left": [
+            0.10418,
+            0.10421
+          ],
+          "right": [
+            0.10422000000000001,
+            0.10425
+          ]
+        },
+        {
+          "at": 1797225364800,
+          "qty": 950,
+          "bookSeq": [
+            28325,
+            28314
+          ],
+          "fxSeq": 25768,
+          "left": [
+            0.10428,
+            0.10429
+          ],
+          "right": [
+            0.10415368421052631,
+            0.10418
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 1,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": {
+          "at": 1797225364800,
+          "qty": 950,
+          "bookSeq": [
+            28325,
+            28314
+          ],
+          "fxSeq": 25768,
+          "side": 1
+        }
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ENA",
+      "venue": "E",
+      "usd": 250,
+      "coveragePct": 97.83333,
+      "invalid": {
+        "anchor": 25,
+        "other": 104,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 98.75469,
+      "lagAskChangeBp": {
+        "p05": -3.83399,
+        "p50": 0,
+        "p95": 3.84283
+      },
+      "maxAdverseLongLBp": 15.60694,
+      "depthCostBp": {
+        "p05": 3.83757,
+        "p50": 6.03703,
+        "p95": 8.90725
+      },
+      "nativeBasisBp": {
+        "p05": -6.22814,
+        "p50": -4.55507,
+        "p95": -2.92725
+      },
+      "peakLongLBp": 0.85965,
+      "peakShortLBp": 9.49874,
+      "best": [
+        {
+          "at": 1797225435800,
+          "qty": 2390,
+          "bookSeq": [
+            46342,
+            46230
+          ],
+          "fxSeq": 46164,
+          "left": [
+            0.10417309958158996,
+            0.10421
+          ],
+          "right": [
+            0.10422,
+            0.10425
+          ]
+        },
+        {
+          "at": 1797225364800,
+          "qty": 2390,
+          "bookSeq": [
+            28325,
+            28314
+          ],
+          "fxSeq": 25768,
+          "left": [
+            0.10428,
+            0.10429
+          ],
+          "right": [
+            0.10415146443514646,
+            0.10418
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 1,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": {
+          "at": 1797225364800,
+          "qty": 2390,
+          "bookSeq": [
+            28325,
+            28314
+          ],
+          "fxSeq": 25768,
+          "side": 1
+        }
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "WLD",
+      "venue": "G",
+      "usd": 50,
+      "coveragePct": 44.7,
+      "invalid": {
+        "anchor": 152,
+        "other": 3166,
+        "fx": 0,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 80.53691,
+      "lagAskChangeBp": {
+        "p05": -2.39509,
+        "p50": 0,
+        "p95": 2.8726
+      },
+      "maxAdverseLongLBp": 12.4719,
+      "depthCostBp": {
+        "p05": 15.82289,
+        "p50": 19.65102,
+        "p95": 21.59016
+      },
+      "nativeBasisBp": {
+        "p05": 1.20005,
+        "p50": 2.87508,
+        "p95": 5.04456
+      },
+      "peakLongLBp": -5.13708,
+      "peakShortLBp": -8.13397,
+      "best": [
+        {
+          "at": 1797225625100,
+          "qty": 239,
+          "bookSeq": [
+            93875,
+            93630
+          ],
+          "fxSeq": 91281,
+          "left": [
+            0.20835,
+            0.20838
+          ],
+          "right": [
+            0.2084,
+            0.2086
+          ]
+        },
+        {
+          "at": 1797225334900,
+          "qty": 239,
+          "bookSeq": [
+            20550,
+            20446
+          ],
+          "fxSeq": 15185,
+          "left": [
+            0.20883,
+            0.20895
+          ],
+          "right": [
+            0.2087,
+            0.209
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "WLD",
+      "venue": "G",
+      "usd": 100,
+      "coveragePct": 44.7,
+      "invalid": {
+        "anchor": 152,
+        "other": 3166,
+        "fx": 0,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 80.53691,
+      "lagAskChangeBp": {
+        "p05": -2.39509,
+        "p50": 0,
+        "p95": 2.8726
+      },
+      "maxAdverseLongLBp": 12.4719,
+      "depthCostBp": {
+        "p05": 15.82988,
+        "p50": 19.65102,
+        "p95": 21.59016
+      },
+      "nativeBasisBp": {
+        "p05": 1.20005,
+        "p50": 2.87508,
+        "p95": 5.23675
+      },
+      "peakLongLBp": -5.13708,
+      "peakShortLBp": -8.13397,
+      "best": [
+        {
+          "at": 1797225625100,
+          "qty": 479,
+          "bookSeq": [
+            93875,
+            93630
+          ],
+          "fxSeq": 91281,
+          "left": [
+            0.20835,
+            0.20838
+          ],
+          "right": [
+            0.2084,
+            0.2086
+          ]
+        },
+        {
+          "at": 1797225334900,
+          "qty": 478,
+          "bookSeq": [
+            20550,
+            20446
+          ],
+          "fxSeq": 15185,
+          "left": [
+            0.20883,
+            0.20895
+          ],
+          "right": [
+            0.2087,
+            0.209
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "WLD",
+      "venue": "G",
+      "usd": 250,
+      "coveragePct": 44.7,
+      "invalid": {
+        "anchor": 152,
+        "other": 3166,
+        "fx": 0,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 80.53691,
+      "lagAskChangeBp": {
+        "p05": -2.39622,
+        "p50": 0,
+        "p95": 2.8726
+      },
+      "maxAdverseLongLBp": 12.4719,
+      "depthCostBp": {
+        "p05": 15.83018,
+        "p50": 19.65102,
+        "p95": 21.59016
+      },
+      "nativeBasisBp": {
+        "p05": 1.20005,
+        "p50": 2.87508,
+        "p95": 5.51466
+      },
+      "peakLongLBp": -5.13708,
+      "peakShortLBp": -8.13397,
+      "best": [
+        {
+          "at": 1797225625100,
+          "qty": 1199,
+          "bookSeq": [
+            93875,
+            93630
+          ],
+          "fxSeq": 91281,
+          "left": [
+            0.20835,
+            0.20838
+          ],
+          "right": [
+            0.2084,
+            0.2086
+          ]
+        },
+        {
+          "at": 1797225334900,
+          "qty": 1196,
+          "bookSeq": [
+            20550,
+            20446
+          ],
+          "fxSeq": 15185,
+          "left": [
+            0.20883,
+            0.20895
+          ],
+          "right": [
+            0.2087,
+            0.209
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "WLD",
+      "venue": "A",
+      "usd": 50,
+      "coveragePct": 97.45,
+      "invalid": {
+        "anchor": 152,
+        "other": 1,
+        "fx": 0,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 98.04828,
+      "lagAskChangeBp": {
+        "p05": -2.39395,
+        "p50": 0,
+        "p95": 2.40015
+      },
+      "maxAdverseLongLBp": 14.13932,
+      "depthCostBp": {
+        "p05": 6.72002,
+        "p50": 11.04697,
+        "p95": 15.84598
+      },
+      "nativeBasisBp": {
+        "p05": 2.15615,
+        "p50": 4.07449,
+        "p95": 6.02978
+      },
+      "peakLongLBp": -0.34936,
+      "peakShortLBp": -3.83142,
+      "best": [
+        {
+          "at": 1797225434500,
+          "qty": 239,
+          "bookSeq": [
+            45942,
+            45856
+          ],
+          "fxSeq": 41098,
+          "left": [
+            0.20853,
+            0.20868
+          ],
+          "right": [
+            0.2088,
+            0.2089
+          ]
+        },
+        {
+          "at": 1797225322200,
+          "qty": 239,
+          "bookSeq": [
+            16831,
+            16806
+          ],
+          "fxSeq": 15185,
+          "left": [
+            0.20872,
+            0.20888
+          ],
+          "right": [
+            0.2087,
+            0.2088
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "WLD",
+      "venue": "A",
+      "usd": 100,
+      "coveragePct": 97.45,
+      "invalid": {
+        "anchor": 152,
+        "other": 1,
+        "fx": 0,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 98.04828,
+      "lagAskChangeBp": {
+        "p05": -2.39395,
+        "p50": 0,
+        "p95": 2.40015
+      },
+      "maxAdverseLongLBp": 13.77404,
+      "depthCostBp": {
+        "p05": 6.72002,
+        "p50": 11.04697,
+        "p95": 16.06338
+      },
+      "nativeBasisBp": {
+        "p05": 2.15615,
+        "p50": 4.07449,
+        "p95": 6.00456
+      },
+      "peakLongLBp": -1.07922,
+      "peakShortLBp": -3.83142,
+      "best": [
+        {
+          "at": 1797225434500,
+          "qty": 479,
+          "bookSeq": [
+            45942,
+            45856
+          ],
+          "fxSeq": 41098,
+          "left": [
+            0.20853,
+            0.20868000000000003
+          ],
+          "right": [
+            0.2087847599164927,
+            0.2089
+          ]
+        },
+        {
+          "at": 1797225322200,
+          "qty": 478,
+          "bookSeq": [
+            16831,
+            16806
+          ],
+          "fxSeq": 15185,
+          "left": [
+            0.20872,
+            0.20888
+          ],
+          "right": [
+            0.2087,
+            0.2088
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "WLD",
+      "venue": "A",
+      "usd": 250,
+      "coveragePct": 97.45,
+      "invalid": {
+        "anchor": 152,
+        "other": 1,
+        "fx": 0,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 98.04828,
+      "lagAskChangeBp": {
+        "p05": -2.39395,
+        "p50": 0,
+        "p95": 2.40015
+      },
+      "maxAdverseLongLBp": 12.22972,
+      "depthCostBp": {
+        "p05": 10.55562,
+        "p50": 14.39079,
+        "p95": 16.80632
+      },
+      "nativeBasisBp": {
+        "p05": 1.18746,
+        "p50": 4.13734,
+        "p95": 5.99728
+      },
+      "peakLongLBp": -4.55625,
+      "peakShortLBp": -5.2682,
+      "best": [
+        {
+          "at": 1797225517800,
+          "qty": 1198,
+          "bookSeq": [
+            66996,
+            66997
+          ],
+          "fxSeq": 66286,
+          "left": [
+            0.20851,
+            0.20855
+          ],
+          "right": [
+            0.20858213689482472,
+            0.20875993322203673
+          ]
+        },
+        {
+          "at": 1797225294800,
+          "qty": 1197,
+          "bookSeq": [
+            10023,
+            9997
+          ],
+          "fxSeq": 5536,
+          "left": [
+            0.20869,
+            0.20876
+          ],
+          "right": [
+            0.20867928153717627,
+            0.2088
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "WLD",
+      "venue": "E",
+      "usd": 50,
+      "coveragePct": 79.81667,
+      "invalid": {
+        "anchor": 152,
+        "other": 1058,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 88.14552,
+      "lagAskChangeBp": {
+        "p05": -2.39509,
+        "p50": 0,
+        "p95": 2.4005
+      },
+      "maxAdverseLongLBp": 6.186,
+      "depthCostBp": {
+        "p05": 4.20243,
+        "p50": 7.67817,
+        "p95": 10.06363
+      },
+      "nativeBasisBp": {
+        "p05": -3.95635,
+        "p50": -2.6353,
+        "p95": -1.19982
+      },
+      "peakLongLBp": -2.49949,
+      "peakShortLBp": 2.90292,
+      "best": [
+        {
+          "at": 1797225625700,
+          "qty": 239,
+          "bookSeq": [
+            94041,
+            93893
+          ],
+          "fxSeq": 91281,
+          "left": [
+            0.20832,
+            0.20837
+          ],
+          "right": [
+            0.20832,
+            0.20836
+          ]
+        },
+        {
+          "at": 1797225793600,
+          "qty": 239,
+          "bookSeq": [
+            136394,
+            136345
+          ],
+          "fxSeq": 131748,
+          "left": [
+            0.20823,
+            0.20826
+          ],
+          "right": [
+            0.20812,
+            0.20816748953974898
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "WLD",
+      "venue": "E",
+      "usd": 100,
+      "coveragePct": 79.81667,
+      "invalid": {
+        "anchor": 152,
+        "other": 1058,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 88.14552,
+      "lagAskChangeBp": {
+        "p05": -2.39509,
+        "p50": 0,
+        "p95": 2.4005
+      },
+      "maxAdverseLongLBp": 6.45312,
+      "depthCostBp": {
+        "p05": 4.26286,
+        "p50": 7.67817,
+        "p95": 10.06363
+      },
+      "nativeBasisBp": {
+        "p05": -4.01564,
+        "p50": -2.6353,
+        "p95": -1.19982
+      },
+      "peakLongLBp": -2.49949,
+      "peakShortLBp": 2.84248,
+      "best": [
+        {
+          "at": 1797225625700,
+          "qty": 479,
+          "bookSeq": [
+            94041,
+            93893
+          ],
+          "fxSeq": 91281,
+          "left": [
+            0.20832,
+            0.20837
+          ],
+          "right": [
+            0.20832,
+            0.20836
+          ]
+        },
+        {
+          "at": 1797225793600,
+          "qty": 479,
+          "bookSeq": [
+            136394,
+            136345
+          ],
+          "fxSeq": 131748,
+          "left": [
+            0.20823,
+            0.20826
+          ],
+          "right": [
+            0.20812,
+            0.20816874739039665
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "WLD",
+      "venue": "E",
+      "usd": 250,
+      "coveragePct": 79.81667,
+      "invalid": {
+        "anchor": 152,
+        "other": 1058,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 88.14552,
+      "lagAskChangeBp": {
+        "p05": -2.39509,
+        "p50": 0,
+        "p95": 2.4005
+      },
+      "maxAdverseLongLBp": 6.61285,
+      "depthCostBp": {
+        "p05": 4.32402,
+        "p50": 7.87834,
+        "p95": 10.07863
+      },
+      "nativeBasisBp": {
+        "p05": -4.0703,
+        "p50": -2.65295,
+        "p95": -1.29643
+      },
+      "peakLongLBp": -2.69562,
+      "peakShortLBp": 2.80634,
+      "best": [
+        {
+          "at": 1797225625700,
+          "qty": 1199,
+          "bookSeq": [
+            94041,
+            93893
+          ],
+          "fxSeq": 91281,
+          "left": [
+            0.20832,
+            0.20837
+          ],
+          "right": [
+            0.20831591326105087,
+            0.20836
+          ]
+        },
+        {
+          "at": 1797225793600,
+          "qty": 1199,
+          "bookSeq": [
+            136394,
+            136345
+          ],
+          "fxSeq": 131748,
+          "left": [
+            0.20823,
+            0.20826
+          ],
+          "right": [
+            0.20812,
+            0.2081694995829858
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ZEC",
+      "venue": "G",
+      "usd": 50,
+      "coveragePct": 99.95,
+      "invalid": {
+        "anchor": 2,
+        "other": 0,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 100,
+      "lagAskChangeBp": {
+        "p05": -2.3931,
+        "p50": 0,
+        "p95": 2.10107
+      },
+      "maxAdverseLongLBp": 50.88695,
+      "depthCostBp": {
+        "p05": 1.17325,
+        "p50": 2.03335,
+        "p95": 5.14524
+      },
+      "nativeBasisBp": {
+        "p05": -4.45671,
+        "p50": -2.75143,
+        "p95": -0.84169
+      },
+      "peakLongLBp": 1.10439,
+      "peakShortLBp": 9.75188,
+      "best": [
+        {
+          "at": 1797225648800,
+          "qty": 0.069,
+          "bookSeq": [
+            99796,
+            99705
+          ],
+          "fxSeq": 96331,
+          "left": [
+            714.713,
+            714.775
+          ],
+          "right": [
+            715.29,
+            715.58
+          ]
+        },
+        {
+          "at": 1797225322500,
+          "qty": 0.069,
+          "bookSeq": [
+            16967,
+            16798
+          ],
+          "fxSeq": 15185,
+          "left": [
+            718.51,
+            718.631
+          ],
+          "right": [
+            717.77,
+            717.81
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ZEC",
+      "venue": "G",
+      "usd": 100,
+      "coveragePct": 99.95,
+      "invalid": {
+        "anchor": 2,
+        "other": 0,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 100,
+      "lagAskChangeBp": {
+        "p05": -2.3931,
+        "p50": 0,
+        "p95": 2.10107
+      },
+      "maxAdverseLongLBp": 92.18262,
+      "depthCostBp": {
+        "p05": 1.18317,
+        "p50": 2.04321,
+        "p95": 5.15262
+      },
+      "nativeBasisBp": {
+        "p05": -4.45658,
+        "p50": -2.75084,
+        "p95": -0.84169
+      },
+      "peakLongLBp": 1.10439,
+      "peakShortLBp": 9.75188,
+      "best": [
+        {
+          "at": 1797225648800,
+          "qty": 0.139,
+          "bookSeq": [
+            99796,
+            99705
+          ],
+          "fxSeq": 96331,
+          "left": [
+            714.713,
+            714.775
+          ],
+          "right": [
+            715.29,
+            715.58
+          ]
+        },
+        {
+          "at": 1797225322500,
+          "qty": 0.139,
+          "bookSeq": [
+            16967,
+            16798
+          ],
+          "fxSeq": 15185,
+          "left": [
+            718.51,
+            718.631
+          ],
+          "right": [
+            717.77,
+            717.81
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ZEC",
+      "venue": "G",
+      "usd": 250,
+      "coveragePct": 99.95,
+      "invalid": {
+        "anchor": 2,
+        "other": 0,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 100,
+      "lagAskChangeBp": {
+        "p05": -2.39339,
+        "p50": 0,
+        "p95": 2.10107
+      },
+      "maxAdverseLongLBp": 143.92184,
+      "depthCostBp": {
+        "p05": 1.18731,
+        "p50": 2.06042,
+        "p95": 5.17468
+      },
+      "nativeBasisBp": {
+        "p05": -4.45328,
+        "p50": -2.75084,
+        "p95": -0.84169
+      },
+      "peakLongLBp": 1.10439,
+      "peakShortLBp": 9.75188,
+      "best": [
+        {
+          "at": 1797225648800,
+          "qty": 0.349,
+          "bookSeq": [
+            99796,
+            99705
+          ],
+          "fxSeq": 96331,
+          "left": [
+            714.713,
+            714.775
+          ],
+          "right": [
+            715.29,
+            715.58
+          ]
+        },
+        {
+          "at": 1797225322500,
+          "qty": 0.347,
+          "bookSeq": [
+            16967,
+            16798
+          ],
+          "fxSeq": 15185,
+          "left": [
+            718.51,
+            718.631
+          ],
+          "right": [
+            717.77,
+            717.81
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ZEC",
+      "venue": "A",
+      "usd": 50,
+      "coveragePct": 99.35,
+      "invalid": {
+        "anchor": 2,
+        "other": 36,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 99.68083,
+      "lagAskChangeBp": {
+        "p05": -2.39339,
+        "p50": -0.01391,
+        "p95": 2.11334
+      },
+      "maxAdverseLongLBp": 16.08071,
+      "depthCostBp": {
+        "p05": 1.96112,
+        "p50": 3.11257,
+        "p95": 4.49807
+      },
+      "nativeBasisBp": {
+        "p05": -3.04115,
+        "p50": -2.21817,
+        "p95": -1.31621
+      },
+      "peakLongLBp": 4.18041,
+      "peakShortLBp": 4.56199,
+      "best": [
+        {
+          "at": 1797225648800,
+          "qty": 0.069,
+          "bookSeq": [
+            99796,
+            99760
+          ],
+          "fxSeq": 96331,
+          "left": [
+            714.713,
+            714.775
+          ],
+          "right": [
+            715.51,
+            715.59
+          ]
+        },
+        {
+          "at": 1797225702100,
+          "qty": 0.069,
+          "bookSeq": [
+            113582,
+            113570
+          ],
+          "fxSeq": 111689,
+          "left": [
+            714.926,
+            715.049
+          ],
+          "right": [
+            714.5,
+            714.6
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ZEC",
+      "venue": "A",
+      "usd": 100,
+      "coveragePct": 99.35,
+      "invalid": {
+        "anchor": 2,
+        "other": 36,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 99.68083,
+      "lagAskChangeBp": {
+        "p05": -2.39339,
+        "p50": -0.01391,
+        "p95": 2.10371
+      },
+      "maxAdverseLongLBp": 16.45971,
+      "depthCostBp": {
+        "p05": 1.96379,
+        "p50": 3.12854,
+        "p95": 4.55588
+      },
+      "nativeBasisBp": {
+        "p05": -3.04115,
+        "p50": -2.21986,
+        "p95": -1.31544
+      },
+      "peakLongLBp": 4.18041,
+      "peakShortLBp": 4.56199,
+      "best": [
+        {
+          "at": 1797225648800,
+          "qty": 0.139,
+          "bookSeq": [
+            99796,
+            99760
+          ],
+          "fxSeq": 96331,
+          "left": [
+            714.713,
+            714.775
+          ],
+          "right": [
+            715.51,
+            715.59
+          ]
+        },
+        {
+          "at": 1797225702100,
+          "qty": 0.139,
+          "bookSeq": [
+            113582,
+            113570
+          ],
+          "fxSeq": 111689,
+          "left": [
+            714.926,
+            715.049
+          ],
+          "right": [
+            714.4958273381294,
+            714.6
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ZEC",
+      "venue": "A",
+      "usd": 250,
+      "coveragePct": 99.35,
+      "invalid": {
+        "anchor": 2,
+        "other": 36,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 99.68083,
+      "lagAskChangeBp": {
+        "p05": -2.40753,
+        "p50": -0.01391,
+        "p95": 2.10107
+      },
+      "maxAdverseLongLBp": 16.7036,
+      "depthCostBp": {
+        "p05": 1.97046,
+        "p50": 3.15873,
+        "p95": 4.67656
+      },
+      "nativeBasisBp": {
+        "p05": -3.05466,
+        "p50": -2.23168,
+        "p95": -1.31532
+      },
+      "peakLongLBp": 4.18041,
+      "peakShortLBp": 4.56199,
+      "best": [
+        {
+          "at": 1797225648800,
+          "qty": 0.349,
+          "bookSeq": [
+            99796,
+            99760
+          ],
+          "fxSeq": 96331,
+          "left": [
+            714.713,
+            714.775
+          ],
+          "right": [
+            715.51,
+            715.59
+          ]
+        },
+        {
+          "at": 1797225702100,
+          "qty": 0.349,
+          "bookSeq": [
+            113582,
+            113570
+          ],
+          "fxSeq": 111689,
+          "left": [
+            714.926,
+            715.049
+          ],
+          "right": [
+            714.4863037249283,
+            714.6
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ZEC",
+      "venue": "E",
+      "usd": 50,
+      "coveragePct": 0,
+      "invalid": {
+        "anchor": 2,
+        "other": 6,
+        "fx": 1,
+        "capacity": 5991
+      },
+      "feeBp": 7,
+      "arrival800Pct": null,
+      "lagAskChangeBp": null,
+      "maxAdverseLongLBp": null,
+      "depthCostBp": null,
+      "nativeBasisBp": null,
+      "peakLongLBp": null,
+      "peakShortLBp": null,
+      "best": [
+        null,
+        null
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ZEC",
+      "venue": "E",
+      "usd": 100,
+      "coveragePct": 99.85,
+      "invalid": {
+        "anchor": 2,
+        "other": 6,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 99.89972,
+      "lagAskChangeBp": {
+        "p05": -2.39339,
+        "p50": 0,
+        "p95": 2.10107
+      },
+      "maxAdverseLongLBp": 10.63359,
+      "depthCostBp": {
+        "p05": 2.22972,
+        "p50": 3.18597,
+        "p95": 4.20127
+      },
+      "nativeBasisBp": {
+        "p05": -9.17032,
+        "p50": -8.44352,
+        "p95": -7.49431
+      },
+      "peakLongLBp": -1.56821,
+      "peakShortLBp": 9.46533,
+      "best": [
+        {
+          "at": 1797225648700,
+          "qty": 0.1,
+          "bookSeq": [
+            99770,
+            99752
+          ],
+          "fxSeq": 96331,
+          "left": [
+            714.9949999999999,
+            715.121
+          ],
+          "right": [
+            715.016,
+            715.017
+          ]
+        },
+        {
+          "at": 1797225800900,
+          "qty": 0.1,
+          "bookSeq": [
+            138280,
+            138269
+          ],
+          "fxSeq": 136789,
+          "left": [
+            715.764,
+            715.803
+          ],
+          "right": [
+            714.9879999999999,
+            715.08
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 46,
+        "persisted": 4,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": {
+          "at": 1797225800900,
+          "qty": 0.1,
+          "bookSeq": [
+            138280,
+            138269
+          ],
+          "fxSeq": 136789,
+          "side": 1
+        }
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ZEC",
+      "venue": "E",
+      "usd": 250,
+      "coveragePct": 99.85,
+      "invalid": {
+        "anchor": 2,
+        "other": 6,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 99.89972,
+      "lagAskChangeBp": {
+        "p05": -2.40753,
+        "p50": 0,
+        "p95": 2.10107
+      },
+      "maxAdverseLongLBp": 10.63128,
+      "depthCostBp": {
+        "p05": 2.26792,
+        "p50": 3.20283,
+        "p95": 4.22896
+      },
+      "nativeBasisBp": {
+        "p05": -9.16085,
+        "p50": -8.44527,
+        "p95": -7.49504
+      },
+      "peakLongLBp": -1.56821,
+      "peakShortLBp": 9.46533,
+      "best": [
+        {
+          "at": 1797225648700,
+          "qty": 0.3,
+          "bookSeq": [
+            99770,
+            99752
+          ],
+          "fxSeq": 96331,
+          "left": [
+            714.995,
+            715.121
+          ],
+          "right": [
+            715.016,
+            715.017
+          ]
+        },
+        {
+          "at": 1797225800900,
+          "qty": 0.3,
+          "bookSeq": [
+            138280,
+            138269
+          ],
+          "fxSeq": 136789,
+          "left": [
+            715.764,
+            715.803
+          ],
+          "right": [
+            714.988,
+            715.08
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 39,
+        "persisted": 2,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": {
+          "at": 1797225800900,
+          "qty": 0.3,
+          "bookSeq": [
+            138280,
+            138269
+          ],
+          "fxSeq": 136789,
+          "side": 1
+        }
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ETH",
+      "venue": "G",
+      "usd": 50,
+      "coveragePct": 99.61667,
+      "invalid": {
+        "anchor": 2,
+        "other": 20,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 99.73195,
+      "lagAskChangeBp": {
+        "p05": -1.08464,
+        "p50": 0,
+        "p95": 1.08485
+      },
+      "maxAdverseLongLBp": 5.57676,
+      "depthCostBp": {
+        "p05": 0.27107,
+        "p50": 0.74548,
+        "p95": 1.15221
+      },
+      "nativeBasisBp": {
+        "p05": 4.27219,
+        "p50": 5.01724,
+        "p95": 5.89749
+      },
+      "peakLongLBp": 1.29385,
+      "peakShortLBp": -2.57641,
+      "best": [
+        {
+          "at": 1797225300400,
+          "qty": 0.033,
+          "bookSeq": [
+            11428,
+            11340
+          ],
+          "fxSeq": 10075,
+          "left": [
+            1473.92,
+            1474.04
+          ],
+          "right": [
+            1475.1299999999999,
+            1475.26
+          ]
+        },
+        {
+          "at": 1797225732500,
+          "qty": 0.033,
+          "bookSeq": [
+            121433,
+            121283
+          ],
+          "fxSeq": 117107,
+          "left": [
+            1474.54,
+            1474.67
+          ],
+          "right": [
+            1474.87,
+            1474.92
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ETH",
+      "venue": "G",
+      "usd": 100,
+      "coveragePct": 99.61667,
+      "invalid": {
+        "anchor": 2,
+        "other": 20,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 99.73195,
+      "lagAskChangeBp": {
+        "p05": -1.08465,
+        "p50": 0,
+        "p95": 1.08411
+      },
+      "maxAdverseLongLBp": 5.58834,
+      "depthCostBp": {
+        "p05": 0.2712,
+        "p50": 0.74559,
+        "p95": 1.15247
+      },
+      "nativeBasisBp": {
+        "p05": 4.27219,
+        "p50": 5.01737,
+        "p95": 5.89685
+      },
+      "peakLongLBp": 1.15958,
+      "peakShortLBp": -2.57641,
+      "best": [
+        {
+          "at": 1797225685900,
+          "qty": 0.067,
+          "bookSeq": [
+            109187,
+            109062
+          ],
+          "fxSeq": 106480,
+          "left": [
+            1473.63,
+            1473.77
+          ],
+          "right": [
+            1474.84,
+            1474.86
+          ]
+        },
+        {
+          "at": 1797225732500,
+          "qty": 0.067,
+          "bookSeq": [
+            121433,
+            121283
+          ],
+          "fxSeq": 117107,
+          "left": [
+            1474.54,
+            1474.67
+          ],
+          "right": [
+            1474.87,
+            1474.92
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ETH",
+      "venue": "G",
+      "usd": 250,
+      "coveragePct": 99.61667,
+      "invalid": {
+        "anchor": 2,
+        "other": 20,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 99.73195,
+      "lagAskChangeBp": {
+        "p05": -1.08465,
+        "p50": 0,
+        "p95": 1.06736
+      },
+      "maxAdverseLongLBp": 5.59512,
+      "depthCostBp": {
+        "p05": 0.27138,
+        "p50": 0.74579,
+        "p95": 1.15358
+      },
+      "nativeBasisBp": {
+        "p05": 4.27216,
+        "p50": 5.01737,
+        "p95": 5.89749
+      },
+      "peakLongLBp": 1.15958,
+      "peakShortLBp": -2.57641,
+      "best": [
+        {
+          "at": 1797225685900,
+          "qty": 0.169,
+          "bookSeq": [
+            109187,
+            109062
+          ],
+          "fxSeq": 106480,
+          "left": [
+            1473.63,
+            1473.77
+          ],
+          "right": [
+            1474.84,
+            1474.86
+          ]
+        },
+        {
+          "at": 1797225732500,
+          "qty": 0.169,
+          "bookSeq": [
+            121433,
+            121283
+          ],
+          "fxSeq": 117107,
+          "left": [
+            1474.54,
+            1474.67
+          ],
+          "right": [
+            1474.87,
+            1474.92
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ETH",
+      "venue": "A",
+      "usd": 50,
+      "coveragePct": 99.95,
+      "invalid": {
+        "anchor": 2,
+        "other": 1,
+        "fx": 0,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 100,
+      "lagAskChangeBp": {
+        "p05": -1.08465,
+        "p50": 0,
+        "p95": 1.08478
+      },
+      "maxAdverseLongLBp": 4.10144,
+      "depthCostBp": {
+        "p05": 0.20352,
+        "p50": 0.67827,
+        "p95": 1.25682
+      },
+      "nativeBasisBp": {
+        "p05": -0.9153,
+        "p50": -0.23721,
+        "p95": 0.47443
+      },
+      "peakLongLBp": -4.87575,
+      "peakShortLBp": 2.30585,
+      "best": [
+        {
+          "at": 1797225710900,
+          "qty": 0.033,
+          "bookSeq": [
+            115988,
+            115967
+          ],
+          "fxSeq": 111689,
+          "left": [
+            1473.8096363636364,
+            1473.87
+          ],
+          "right": [
+            1474.05,
+            1474.06
+          ]
+        },
+        {
+          "at": 1797225613300,
+          "qty": 0.033,
+          "bookSeq": [
+            90772,
+            90742
+          ],
+          "fxSeq": 86033,
+          "left": [
+            1474.85,
+            1474.86
+          ],
+          "right": [
+            1474.4384848484847,
+            1474.51
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ETH",
+      "venue": "A",
+      "usd": 100,
+      "coveragePct": 99.95,
+      "invalid": {
+        "anchor": 2,
+        "other": 1,
+        "fx": 0,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 100,
+      "lagAskChangeBp": {
+        "p05": -1.08465,
+        "p50": 0,
+        "p95": 1.08243
+      },
+      "maxAdverseLongLBp": 4.12451,
+      "depthCostBp": {
+        "p05": 0.27133,
+        "p50": 0.74521,
+        "p95": 1.38802
+      },
+      "nativeBasisBp": {
+        "p05": -0.88102,
+        "p50": -0.23721,
+        "p95": 0.44794
+      },
+      "peakLongLBp": -4.87575,
+      "peakShortLBp": 2.30585,
+      "best": [
+        {
+          "at": 1797225710900,
+          "qty": 0.067,
+          "bookSeq": [
+            115988,
+            115967
+          ],
+          "fxSeq": 111689,
+          "left": [
+            1473.7895223880596,
+            1473.87
+          ],
+          "right": [
+            1474.05,
+            1474.06
+          ]
+        },
+        {
+          "at": 1797225613300,
+          "qty": 0.067,
+          "bookSeq": [
+            90772,
+            90742
+          ],
+          "fxSeq": 86033,
+          "left": [
+            1474.85,
+            1474.86
+          ],
+          "right": [
+            1474.4341791044776,
+            1474.51
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ETH",
+      "venue": "A",
+      "usd": 250,
+      "coveragePct": 99.95,
+      "invalid": {
+        "anchor": 2,
+        "other": 1,
+        "fx": 0,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 100,
+      "lagAskChangeBp": {
+        "p05": -1.08465,
+        "p50": 0,
+        "p95": 1.04442
+      },
+      "maxAdverseLongLBp": 4.17304,
+      "depthCostBp": {
+        "p05": 0.3389,
+        "p50": 0.74583,
+        "p95": 1.53781
+      },
+      "nativeBasisBp": {
+        "p05": -0.85385,
+        "p50": -0.23721,
+        "p95": 0.46793
+      },
+      "peakLongLBp": -4.87575,
+      "peakShortLBp": 2.30585,
+      "best": [
+        {
+          "at": 1797225710900,
+          "qty": 0.169,
+          "bookSeq": [
+            115988,
+            115967
+          ],
+          "fxSeq": 111689,
+          "left": [
+            1473.7777396449703,
+            1473.87
+          ],
+          "right": [
+            1474.05,
+            1474.06
+          ]
+        },
+        {
+          "at": 1797225613300,
+          "qty": 0.169,
+          "bookSeq": [
+            90772,
+            90742
+          ],
+          "fxSeq": 86033,
+          "left": [
+            1474.85,
+            1474.86
+          ],
+          "right": [
+            1474.4316568047336,
+            1474.51
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ETH",
+      "venue": "E",
+      "usd": 50,
+      "coveragePct": 99.95,
+      "invalid": {
+        "anchor": 2,
+        "other": 0,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 100,
+      "lagAskChangeBp": {
+        "p05": -1.08465,
+        "p50": 0,
+        "p95": 1.08478
+      },
+      "maxAdverseLongLBp": 4.59045,
+      "depthCostBp": {
+        "p05": 0.81408,
+        "p50": 1.28906,
+        "p95": 1.76447
+      },
+      "nativeBasisBp": {
+        "p05": -5.33128,
+        "p50": -3.96681,
+        "p95": -3.22138
+      },
+      "peakLongLBp": -3.08369,
+      "peakShortLBp": 5.9561,
+      "best": [
+        {
+          "at": 1797225496300,
+          "qty": 0.033,
+          "bookSeq": [
+            61419,
+            61410
+          ],
+          "fxSeq": 61076,
+          "left": [
+            1474.63,
+            1474.64
+          ],
+          "right": [
+            1474.2,
+            1474.3
+          ]
+        },
+        {
+          "at": 1797225336300,
+          "qty": 0.033,
+          "bookSeq": [
+            20978,
+            20967
+          ],
+          "fxSeq": 20656,
+          "left": [
+            1475.49,
+            1475.52
+          ],
+          "right": [
+            1474.4,
+            1474.5969696969696
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ETH",
+      "venue": "E",
+      "usd": 100,
+      "coveragePct": 99.95,
+      "invalid": {
+        "anchor": 2,
+        "other": 0,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 100,
+      "lagAskChangeBp": {
+        "p05": -1.08465,
+        "p50": 0,
+        "p95": 1.08243
+      },
+      "maxAdverseLongLBp": 4.25674,
+      "depthCostBp": {
+        "p05": 0.88147,
+        "p50": 1.35616,
+        "p95": 2.05157
+      },
+      "nativeBasisBp": {
+        "p05": -5.16304,
+        "p50": -3.96628,
+        "p95": -3.22138
+      },
+      "peakLongLBp": -3.08369,
+      "peakShortLBp": 5.42918,
+      "best": [
+        {
+          "at": 1797225496300,
+          "qty": 0.067,
+          "bookSeq": [
+            61419,
+            61410
+          ],
+          "fxSeq": 61076,
+          "left": [
+            1474.63,
+            1474.64
+          ],
+          "right": [
+            1474.2,
+            1474.3
+          ]
+        },
+        {
+          "at": 1797225336300,
+          "qty": 0.067,
+          "bookSeq": [
+            20978,
+            20967
+          ],
+          "fxSeq": 20656,
+          "left": [
+            1475.49,
+            1475.52
+          ],
+          "right": [
+            1474.4,
+            1474.6746268656716
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "ETH",
+      "venue": "E",
+      "usd": 250,
+      "coveragePct": 99.95,
+      "invalid": {
+        "anchor": 2,
+        "other": 0,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 100,
+      "lagAskChangeBp": {
+        "p05": -1.08465,
+        "p50": 0,
+        "p95": 1.04442
+      },
+      "maxAdverseLongLBp": 4.06126,
+      "depthCostBp": {
+        "p05": 0.88178,
+        "p50": 1.35644,
+        "p95": 2.35177
+      },
+      "nativeBasisBp": {
+        "p05": -5.0495,
+        "p50": -3.96547,
+        "p95": -3.2205
+      },
+      "peakLongLBp": -3.22935,
+      "peakShortLBp": 4.9158,
+      "best": [
+        {
+          "at": 1797225322200,
+          "qty": 0.169,
+          "bookSeq": [
+            16841,
+            16846
+          ],
+          "fxSeq": 15185,
+          "left": [
+            1474.23,
+            1474.2613609467458
+          ],
+          "right": [
+            1473.8,
+            1474
+          ]
+        },
+        {
+          "at": 1797225336300,
+          "qty": 0.169,
+          "bookSeq": [
+            20978,
+            20967
+          ],
+          "fxSeq": 20656,
+          "left": [
+            1475.49,
+            1475.52
+          ],
+          "right": [
+            1474.4,
+            1474.750295857988
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "SOL",
+      "venue": "G",
+      "usd": 50,
+      "coveragePct": 93.7,
+      "invalid": {
+        "anchor": 2,
+        "other": 375,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 96.22373,
+      "lagAskChangeBp": {
+        "p05": -1.03684,
+        "p50": 0,
+        "p95": 1.2127
+      },
+      "maxAdverseLongLBp": 8.63531,
+      "depthCostBp": {
+        "p05": 1.89875,
+        "p50": 2.41685,
+        "p95": 2.93725
+      },
+      "nativeBasisBp": {
+        "p05": -1.20915,
+        "p50": 0.69048,
+        "p95": 2.24711
+      },
+      "peakLongLBp": -2.29947,
+      "peakShortLBp": 2.24603,
+      "best": [
+        {
+          "at": 1797225390300,
+          "qty": 0.86,
+          "bookSeq": [
+            34985,
+            34538
+          ],
+          "fxSeq": 30910,
+          "left": [
+            57.904,
+            57.908
+          ],
+          "right": [
+            57.93,
+            57.94
+          ]
+        },
+        {
+          "at": 1797225322900,
+          "qty": 0.86,
+          "bookSeq": [
+            17088,
+            16984
+          ],
+          "fxSeq": 15185,
+          "left": [
+            57.893,
+            57.894
+          ],
+          "right": [
+            57.870000000000005,
+            57.88
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "SOL",
+      "venue": "G",
+      "usd": 100,
+      "coveragePct": 93.7,
+      "invalid": {
+        "anchor": 2,
+        "other": 375,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 96.22373,
+      "lagAskChangeBp": {
+        "p05": -1.03684,
+        "p50": 0,
+        "p95": 1.21188
+      },
+      "maxAdverseLongLBp": 8.63531,
+      "depthCostBp": {
+        "p05": 1.89901,
+        "p50": 2.41694,
+        "p95": 2.93729
+      },
+      "nativeBasisBp": {
+        "p05": -1.20915,
+        "p50": 0.69048,
+        "p95": 2.24711
+      },
+      "peakLongLBp": -2.29947,
+      "peakShortLBp": 2.24603,
+      "best": [
+        {
+          "at": 1797225390300,
+          "qty": 1.72,
+          "bookSeq": [
+            34985,
+            34538
+          ],
+          "fxSeq": 30910,
+          "left": [
+            57.904,
+            57.908
+          ],
+          "right": [
+            57.93,
+            57.94
+          ]
+        },
+        {
+          "at": 1797225322900,
+          "qty": 1.72,
+          "bookSeq": [
+            17088,
+            16984
+          ],
+          "fxSeq": 15185,
+          "left": [
+            57.893,
+            57.894
+          ],
+          "right": [
+            57.870000000000005,
+            57.88
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "SOL",
+      "venue": "G",
+      "usd": 250,
+      "coveragePct": 93.7,
+      "invalid": {
+        "anchor": 2,
+        "other": 375,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 9,
+      "arrival800Pct": 96.22373,
+      "lagAskChangeBp": {
+        "p05": -1.03684,
+        "p50": 0,
+        "p95": 1.21009
+      },
+      "maxAdverseLongLBp": 8.65906,
+      "depthCostBp": {
+        "p05": 1.89903,
+        "p50": 2.41896,
+        "p95": 2.93735
+      },
+      "nativeBasisBp": {
+        "p05": -1.20936,
+        "p50": 0.69024,
+        "p95": 2.24711
+      },
+      "peakLongLBp": -2.29947,
+      "peakShortLBp": 2.24603,
+      "best": [
+        {
+          "at": 1797225390300,
+          "qty": 4.31,
+          "bookSeq": [
+            34985,
+            34538
+          ],
+          "fxSeq": 30910,
+          "left": [
+            57.904,
+            57.908
+          ],
+          "right": [
+            57.93,
+            57.94
+          ]
+        },
+        {
+          "at": 1797225322900,
+          "qty": 4.31,
+          "bookSeq": [
+            17088,
+            16984
+          ],
+          "fxSeq": 15185,
+          "left": [
+            57.893,
+            57.894
+          ],
+          "right": [
+            57.87,
+            57.88
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "SOL",
+      "venue": "A",
+      "usd": 50,
+      "coveragePct": 99.95,
+      "invalid": {
+        "anchor": 2,
+        "other": 0,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 100,
+      "lagAskChangeBp": {
+        "p05": -1.03677,
+        "p50": 0,
+        "p95": 1.20967
+      },
+      "maxAdverseLongLBp": 5.18329,
+      "depthCostBp": {
+        "p05": 1.89871,
+        "p50": 2.41864,
+        "p95": 3.76903
+      },
+      "nativeBasisBp": {
+        "p05": 0.17258,
+        "p50": 1.20683,
+        "p95": 2.15955
+      },
+      "peakLongLBp": -2.81455,
+      "peakShortLBp": 0.3456,
+      "best": [
+        {
+          "at": 1797225322200,
+          "qty": 0.86,
+          "bookSeq": [
+            16829,
+            16845
+          ],
+          "fxSeq": 15185,
+          "left": [
+            57.86,
+            57.861
+          ],
+          "right": [
+            57.88,
+            57.89
+          ]
+        },
+        {
+          "at": 1797225598300,
+          "qty": 0.86,
+          "bookSeq": [
+            86862,
+            86857
+          ],
+          "fxSeq": 86033,
+          "left": [
+            57.872,
+            57.876
+          ],
+          "right": [
+            57.86,
+            57.870000000000005
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "SOL",
+      "venue": "A",
+      "usd": 100,
+      "coveragePct": 99.95,
+      "invalid": {
+        "anchor": 2,
+        "other": 0,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 100,
+      "lagAskChangeBp": {
+        "p05": -1.03677,
+        "p50": 0,
+        "p95": 1.20955
+      },
+      "maxAdverseLongLBp": 5.18329,
+      "depthCostBp": {
+        "p05": 1.89905,
+        "p50": 2.41867,
+        "p95": 3.95842
+      },
+      "nativeBasisBp": {
+        "p05": 0.17257,
+        "p50": 1.2008,
+        "p95": 2.15955
+      },
+      "peakLongLBp": -3.85228,
+      "peakShortLBp": 0.3456,
+      "best": [
+        {
+          "at": 1797225552100,
+          "qty": 1.72,
+          "bookSeq": [
+            75648,
+            75598
+          ],
+          "fxSeq": 71428,
+          "left": [
+            57.894,
+            57.897
+          ],
+          "right": [
+            57.91,
+            57.92
+          ]
+        },
+        {
+          "at": 1797225598300,
+          "qty": 1.72,
+          "bookSeq": [
+            86862,
+            86857
+          ],
+          "fxSeq": 86033,
+          "left": [
+            57.872,
+            57.876
+          ],
+          "right": [
+            57.86,
+            57.870000000000005
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "SOL",
+      "venue": "A",
+      "usd": 250,
+      "coveragePct": 99.95,
+      "invalid": {
+        "anchor": 2,
+        "other": 0,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 10,
+      "arrival800Pct": 100,
+      "lagAskChangeBp": {
+        "p05": -1.03673,
+        "p50": 0,
+        "p95": 1.2094
+      },
+      "maxAdverseLongLBp": 5.18329,
+      "depthCostBp": {
+        "p05": 1.89967,
+        "p50": 2.4199,
+        "p95": 4.10159
+      },
+      "nativeBasisBp": {
+        "p05": 0.13732,
+        "p50": 1.16922,
+        "p95": 2.15955
+      },
+      "peakLongLBp": -3.85228,
+      "peakShortLBp": 0.3456,
+      "best": [
+        {
+          "at": 1797225552100,
+          "qty": 4.31,
+          "bookSeq": [
+            75648,
+            75598
+          ],
+          "fxSeq": 71428,
+          "left": [
+            57.894,
+            57.897
+          ],
+          "right": [
+            57.91,
+            57.92
+          ]
+        },
+        {
+          "at": 1797225598300,
+          "qty": 4.31,
+          "bookSeq": [
+            86862,
+            86857
+          ],
+          "fxSeq": 86033,
+          "left": [
+            57.872,
+            57.876
+          ],
+          "right": [
+            57.86,
+            57.87
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "SOL",
+      "venue": "E",
+      "usd": 50,
+      "coveragePct": 98.75,
+      "invalid": {
+        "anchor": 2,
+        "other": 72,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 99.32398,
+      "lagAskChangeBp": {
+        "p05": -1.03682,
+        "p50": 0,
+        "p95": 1.20984
+      },
+      "maxAdverseLongLBp": 5.48062,
+      "depthCostBp": {
+        "p05": 0.34542,
+        "p50": 0.86394,
+        "p95": 1.86287
+      },
+      "nativeBasisBp": {
+        "p05": -4.69936,
+        "p50": -3.62929,
+        "p95": -2.67902
+      },
+      "peakLongLBp": -0.44559,
+      "peakShortLBp": 5.69886,
+      "best": [
+        {
+          "at": 1797225322200,
+          "qty": 0.86,
+          "bookSeq": [
+            16829,
+            16839
+          ],
+          "fxSeq": 15185,
+          "left": [
+            57.86,
+            57.861
+          ],
+          "right": [
+            57.859,
+            57.863
+          ]
+        },
+        {
+          "at": 1797225379700,
+          "qty": 0.86,
+          "bookSeq": [
+            31996,
+            32000
+          ],
+          "fxSeq": 30910,
+          "left": [
+            57.944,
+            57.94500000000001
+          ],
+          "right": [
+            57.90899999999999,
+            57.91041860465116
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "SOL",
+      "venue": "E",
+      "usd": 100,
+      "coveragePct": 98.75,
+      "invalid": {
+        "anchor": 2,
+        "other": 72,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 99.32398,
+      "lagAskChangeBp": {
+        "p05": -1.03682,
+        "p50": 0,
+        "p95": 1.20973
+      },
+      "maxAdverseLongLBp": 4.62992,
+      "depthCostBp": {
+        "p05": 0.34553,
+        "p50": 0.86417,
+        "p95": 2.21207
+      },
+      "nativeBasisBp": {
+        "p05": -4.65963,
+        "p50": -3.62954,
+        "p95": -2.7171
+      },
+      "peakLongLBp": -1.55323,
+      "peakShortLBp": 4.91358,
+      "best": [
+        {
+          "at": 1797225322200,
+          "qty": 1.72,
+          "bookSeq": [
+            16829,
+            16839
+          ],
+          "fxSeq": 15185,
+          "left": [
+            57.86,
+            57.867409883720924
+          ],
+          "right": [
+            57.859,
+            57.86375
+          ]
+        },
+        {
+          "at": 1797225598300,
+          "qty": 1.72,
+          "bookSeq": [
+            86862,
+            86828
+          ],
+          "fxSeq": 86033,
+          "left": [
+            57.872,
+            57.876
+          ],
+          "right": [
+            57.842,
+            57.843
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    },
+    {
+      "base": "SOL",
+      "venue": "E",
+      "usd": 250,
+      "coveragePct": 98.75,
+      "invalid": {
+        "anchor": 2,
+        "other": 72,
+        "fx": 1,
+        "capacity": 0
+      },
+      "feeBp": 7,
+      "arrival800Pct": 99.32398,
+      "lagAskChangeBp": {
+        "p05": -1.03684,
+        "p50": 0,
+        "p95": 1.20952
+      },
+      "maxAdverseLongLBp": 4.05155,
+      "depthCostBp": {
+        "p05": 0.34563,
+        "p50": 1.03656,
+        "p95": 2.49667
+      },
+      "nativeBasisBp": {
+        "p05": -4.51082,
+        "p50": -3.62485,
+        "p95": -2.76265
+      },
+      "peakLongLBp": -2.517,
+      "peakShortLBp": 4.91358,
+      "best": [
+        {
+          "at": 1797225493500,
+          "qty": 4.31,
+          "bookSeq": [
+            60653,
+            60638
+          ],
+          "fxSeq": 55965,
+          "left": [
+            57.915,
+            57.921
+          ],
+          "right": [
+            57.907,
+            57.908
+          ]
+        },
+        {
+          "at": 1797225598300,
+          "qty": 4.31,
+          "bookSeq": [
+            86862,
+            86828
+          ],
+          "fxSeq": 86033,
+          "left": [
+            57.872,
+            57.876
+          ],
+          "right": [
+            57.842,
+            57.843
+          ]
+        }
+      ],
+      "baseline": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      },
+      "stress": {
+        "episodes": 0,
+        "persisted": 0,
+        "missingAtArrival": 0,
+        "inFlight": 0,
+        "bestStart": null
+      }
+    }
+  ]
+}
