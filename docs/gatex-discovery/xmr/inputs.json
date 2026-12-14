@@ -1,0 +1,165 @@
+{
+  "L": {
+    "symbol": "XMR",
+    "market_id": 77,
+    "market_type": "perp",
+    "status": "active",
+    "multiplier": "1.000000000000000000",
+    "min_base_amount": "0.010",
+    "min_quote_amount": "10.000000",
+    "supported_size_decimals": 3,
+    "supported_price_decimals": 3,
+    "taker_fee": "0.0000",
+    "maker_fee": "0.0000"
+  },
+  "E": {
+    "type": "PERPETUAL",
+    "name": "XMR-USD",
+    "assetName": "XMR",
+    "assetPrecision": 2,
+    "collateralAssetName": "USD",
+    "status": "ACTIVE",
+    "description": "Monero",
+    "isRfq": false,
+    "minOrderSize": "0.01",
+    "minOrderSizeChange": "0.01",
+    "minPriceChange": "0.01",
+    "maxLeverage": "25.00",
+    "hourlyFundingRateCap": "0.75"
+  },
+  "settlements": [
+    {
+      "hour": 1797228000000,
+      "L": {
+        "timestamp": 1797228000,
+        "value": "0.08208528",
+        "rate": "0.0236",
+        "direction": "short"
+      },
+      "E": {
+        "m": "XMR-USD",
+        "f": "-0.000633",
+        "T": 1797228000673
+      },
+      "E_mark_minute": {
+        "o": "344.788804087499",
+        "l": "344.788804087499",
+        "h": "345.398351162499",
+        "c": "345.398351162499",
+        "T": 1797228000000
+      }
+    },
+    {
+      "hour": 1797231600000,
+      "L": {
+        "timestamp": 1797231600,
+        "value": "0.09631387",
+        "rate": "0.0279",
+        "direction": "short"
+      },
+      "E": {
+        "m": "XMR-USD",
+        "f": "-0.000535",
+        "T": 1797231600673
+      },
+      "E_mark_minute": {
+        "o": "342.940076099999",
+        "l": "342.85513305",
+        "h": "343.395630312499",
+        "c": "343.034306549999",
+        "T": 1797231600000
+      }
+    },
+    {
+      "hour": 1797235200000,
+      "L": {
+        "timestamp": 1797235200,
+        "value": "0.13429724",
+        "rate": "0.0392",
+        "direction": "short"
+      },
+      "E": {
+        "m": "XMR-USD",
+        "f": "-0.000501",
+        "T": 1797235201183
+      },
+      "E_mark_minute": {
+        "o": "340.451630775",
+        "l": "340.421651324999",
+        "h": "340.756421849999",
+        "c": "340.581541724999",
+        "T": 1797235200000
+      }
+    },
+    {
+      "hour": 1797238800000,
+      "L": {
+        "timestamp": 1797238800,
+        "value": "0.09537727",
+        "rate": "0.0279",
+        "direction": "short"
+      },
+      "E": {
+        "m": "XMR-USD",
+        "f": "-0.000321",
+        "T": 1797238800673
+      },
+      "E_mark_minute": {
+        "o": "340.015334625",
+        "l": "340.015334625",
+        "h": "340.475024125",
+        "c": "340.475024125",
+        "T": 1797238800000
+      }
+    },
+    {
+      "hour": 1797242400000,
+      "L": {
+        "timestamp": 1797242400,
+        "value": "0.15502765",
+        "rate": "0.0447",
+        "direction": "short"
+      },
+      "E": {
+        "m": "XMR-USD",
+        "f": "-0.000587",
+        "T": 1797242400945
+      },
+      "E_mark_minute": {
+        "o": "344.819464599999",
+        "l": "343.865185624999",
+        "h": "344.964355124999",
+        "c": "344.939373999999",
+        "T": 1797242400000
+      }
+    },
+    {
+      "hour": 1797246000000,
+      "L": {
+        "timestamp": 1797246000,
+        "value": "0.13498089",
+        "rate": "0.0392",
+        "direction": "short"
+      },
+      "E": {
+        "m": "XMR-USD",
+        "f": "-0.000289",
+        "T": 1797246000673
+      },
+      "E_mark_minute": {
+        "o": "340.868171825",
+        "l": "340.758244975",
+        "h": "341.247919125",
+        "c": "341.043055449999",
+        "T": 1797246000000
+      }
+    }
+  ],
+  "sourceHashes": {
+    "li.json": "235e0e6cfc4afb25cc26dea2ce742214a501e11d3b6b5635304eea3af91af7fb",
+    "ex.json": "e16d44cb840427151fcf424e55838a84e6ecb60706bf84e83d5eb8c3d5279817",
+    "roll-1797249600000/L-XMR.json": "b6335e41b2b387e315e4e56ece7e7bd0a7f7b079bb761eb7a30e62742bc31343",
+    "L2/ext-settlement.json": "63ae500af4dc28b9ae1864ae3e45e011ad1e9fbdd16ea6bcfd315ca0c6b2561f",
+    "L2/ext-marks.json": "c90ea309f947f2a68a52277248c1e7c10472d19ad927330315daba57a9c2d540"
+  }
+}
