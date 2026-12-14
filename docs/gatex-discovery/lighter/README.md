@@ -40,3 +40,7 @@ bash scripts/lighter-window.sh prefix "$out/first-ten" "$raw"
 # 待两个窗口都收窗后运行
 bash scripts/lighter-window.sh closed "$out/six-hours" "$raw"
 ```
+
+## 收窗和发布
+
+[收窗脚本](../../../scripts/lighter-publish.sh) 从固定代码归档运行。两个回执齐备且时间、序号和 SHA-256 复核通过后，分别生成汇总和分钟健康日志。滚动费差更新到 UTC 11:00 整点，其中最后 6 个结算小时与两个窗口内跨过的整点一致。使用独立 Git 工作树向 main 提交本次报告，避免带入开发目录内的其他改动。若原件不完整或命令失败则保留日志，不能认定已交付。
