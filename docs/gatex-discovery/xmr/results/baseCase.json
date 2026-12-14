@@ -1,0 +1,88 @@
+{
+  "name": "baseCase",
+  "triggers": 378,
+  "statuses": {
+    "repaired_entry": 25,
+    "closed": 9,
+    "busy": 341,
+    "no_fill": 2,
+    "holding": 1
+  },
+  "orders": {
+    "filled": 92,
+    "cancelled": 44,
+    "partial": 4
+  },
+  "repairs": 48,
+  "repairedQty": "10.143",
+  "closed": 9,
+  "closeHours": 5,
+  "gross": "-0.646991",
+  "fees": "1.9278341250",
+  "extra": "0.000000",
+  "borrow": 0,
+  "transfers": 0,
+  "exchange": 0,
+  "points": 0,
+  "funding": "0.024316895578204579770",
+  "fundingLow": "0.024122622047077329770",
+  "fundingHigh": "0.024350773261573829770",
+  "realizedCash": "-2.550508229421795420230",
+  "closedNet": "-0.217130929421795420230",
+  "failedEntryNet": "-2.298492765000000000000",
+  "finishedNet": "-2.515623694421795420230",
+  "finishedExBest": "-2.561945539421795420230",
+  "finishedExHour": "-2.369783946041142170230",
+  "endMark": "-2.703292119421795420230",
+  "net": null,
+  "netLow": null,
+  "netHigh": null,
+  "accountNet": null,
+  "byHour": {
+    "2026-12-14T05:00Z": "-0.460893160",
+    "2026-12-14T07:00Z": "-0.352024260",
+    "2026-12-14T08:00Z": "-0.412693605",
+    "2026-12-14T09:00Z": "-0.3251380250",
+    "2026-12-14T10:00Z": "-0.819034896041142170230",
+    "2026-12-14T11:00Z": "-0.145839748380653250"
+  },
+  "bestBatch": 54,
+  "bestNet": "0.046321845",
+  "exBest": null,
+  "bestHour": "2026-12-14T11:00Z",
+  "exHour": null,
+  "cashDrawdown": "2.550508229421795420230",
+  "markedDrawdown": "3.258397794421795420230",
+  "missingMarks": 9331,
+  "maxNaked": "100.16310",
+  "maxNakedMs": 285800,
+  "nakedCount": 52,
+  "unpricedExit": 0,
+  "peakReserve": {
+    "E": "109.90",
+    "L": "109.90"
+  },
+  "initialRequired": {
+    "E": "110.970315927541142170230",
+    "L": "111.02578801850"
+  },
+  "venueCash": {
+    "E": "-1.276103669021795420230",
+    "L": "-1.27440456040"
+  },
+  "position": {
+    "E": "-0.290",
+    "L": "0.290"
+  },
+  "locked": null,
+  "pending": [],
+  "heldReserve": {
+    "L": "109.52",
+    "E": "109.71"
+  },
+  "source": "99d000be2bef80d429112350e798506196d11c0d9986abaa786d7380d9d5c14a",
+  "start": 1797225465000,
+  "end": 1797247065000,
+  "ledgerHash": "2d2bcb686cd6095bfba2adc2e89faa3f77e339759a5aa81d64571a276d674a0e",
+  "exposureHash": "4f70643ab000fa3a41f85221a6a0d97caff89d4ba8c9b8cfa576e94ddba5ebfb"
+}

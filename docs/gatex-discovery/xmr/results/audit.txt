@@ -1,0 +1,5 @@
+baseCase 378 triggers 140 orders 52 exposure segments, ledger OK
+stress 312 triggers 108 orders 32 exposure segments, ledger OK
+baseCase decision and arrival books, fills, 216000 valuations OK
+stress decision and arrival books, fills, 216000 valuations OK
+raw SHA-256 OK
