@@ -10,7 +10,10 @@ const start = Date.parse(utc), duration = Number(seconds)*1000, end = start + du
 if (!dir || !Number.isSafeInteger(start) || start < Date.now() - 1000 || !Number.isSafeInteger(duration)
     || duration < 5000 || duration > 21600000) throw new Error('Usage: DIR FUTURE_ISO SECONDS (5..21600)');
 mkdirSync(dir);
-const assets = ['HYPE','SUI','PUMP','ENA','WLD','ZEC','ETH','SOL'];
+const assets = (process.argv[5] ?? 'HYPE,SUI,PUMP,ENA,WLD,ZEC,ETH,SOL').split(',');
+if (new Set(assets).size!==assets.length || assets.length>12 || assets.some(a=>!/^[A-Z0-9]{1,18}$/.test(a))) {
+  throw new Error('Invalid asset list');
+}
 const get = async (url, data) => {
   const r = await fetch(url, { signal: AbortSignal.timeout(10000), headers: { 'User-Agent':'Gatex/1.0',
     'Content-Type':'application/json' }, ...(data ? { method:'POST', body: JSON.stringify(data) } : {}) });
@@ -31,14 +34,14 @@ for (const a of assets) {
   const e = ex.data.find(r => r.name===a+'-USD' && r.active && r.isRfq===false && r.type==='PERPETUAL');
   const c = cx.find(r => r.symbol==='ASTER_FUTURE_'+a+'_USDT' && r.state==='live');
   const b = bn.symbols.find(r => r.symbol===a+'USDT' && r.status==='TRADING' && r.contractType==='PERPETUAL');
-  if (!l || !g || !e || !c || !b || Number(l.multiplier)!==1 || +l.taker_fee!==0) throw new Error('catalog '+a);
-  const lot = b.filters.find(f=>f.filterType==='LOT_SIZE');
+  if (!l || (!g && !e && !c) || Number(l.multiplier)!==1 || +l.taker_fee!==0) throw new Error('catalog '+a);
+  const lot = b?.filters.find(f=>f.filterType==='LOT_SIZE');
   rules[a] = {
     L: { id:l.market_id, step:10**(-l.supported_size_decimals), min:+l.min_base_amount, usd:+l.min_quote_amount },
-    G: { step:+g.min_size, min:+g.min_size, usd:+g.min_notional, fundingHours:g.funding_interval_hours },
-    E: { step:+e.tradingConfig.minOrderSizeChange, min:+e.tradingConfig.minOrderSize, usd:0 },
-    A: { step:+c.lot_size, min:+c.min_size, usd:+c.min_notional },
-    B: { step:+lot.stepSize, min:+lot.minQty, usd:+b.filters.find(f=>f.filterType==='MIN_NOTIONAL').notional },
+    G: g && { step:+g.min_size, min:+g.min_size, usd:+g.min_notional, fundingHours:g.funding_interval_hours },
+    E: e && { step:+e.tradingConfig.minOrderSizeChange, min:+e.tradingConfig.minOrderSize, usd:0 },
+    A: c && { step:+c.lot_size, min:+c.min_size, usd:+c.min_notional },
+    B: b && { step:+lot.stepSize, min:+lot.minQty, usd:+b.filters.find(f=>f.filterType==='MIN_NOTIONAL').notional },
   };
 }
 const digest=createHash('sha256');
@@ -91,6 +94,7 @@ function delta() {
   };
 }
 function channel(v,names,url,setup) {
+  if (!names.length) return;
   const key=v+(names.length===1?names[0]:'');
   let wait=1000;
   function connect() {
@@ -150,6 +154,7 @@ async function finish(status) {
   writeFileSync(dir+'/receipt.json',JSON.stringify({...meta,sha256:digest.digest('hex')},null,2)+'\n');
   if(status!=='closed')process.exitCode=2;
 }
+const listed=v=>assets.filter(a=>rules[a][v]);
 function begin() {
   if(done)return;
   channel('L',assets,'wss://mainnet.zklighter.elliot.ai/stream?readonly=true',send=>{
@@ -166,24 +171,24 @@ function begin() {
         x.begin_nonce,x.nonce,x.bids,x.asks));
     };
   });
-  channel('G',assets,'wss://market-data.grvt.io/ws/full',send=>{
-    send({jsonrpc:'2.0',method:'subscribe',params:{stream:'v1.book.s',selectors:assets.map(a=>a+'_USDT_Perp@500-10')},id:1});
+  channel('G',listed('G'),'wss://market-data.grvt.io/ws/full',send=>{
+    send({jsonrpc:'2.0',method:'subscribe',params:{stream:'v1.book.s',selectors:listed('G').map(a=>a+'_USDT_Perp@500-10')},id:1});
     const side=rows=>rows.map(x=>[x.price,x.size]);
     return m=>{const f=m.feed;if(f)book('G',f.instrument.split('_')[0],Number(BigInt(f.event_time)/1000000n),side(f.bids),side(f.asks));};
   });
-  for(const a of assets)channel('E',[a],'wss://api.starknet.extended.exchange/stream.extended.exchange/v1/orderbooks/'+a+'-USD',()=>{
+  for(const a of listed('E'))channel('E',[a],'wss://api.starknet.extended.exchange/stream.extended.exchange/v1/orderbooks/'+a+'-USD',()=>{
     const update=delta();
     return m=>{
       if(m.data?.m!==a+'-USD')throw new Error('wrong instrument');
       book('E',a,m.ts,...update(m.type==='SNAPSHOT',m.seq-1,m.seq,m.data.b,m.data.a));
     };
   });
-  channel('A',assets,'wss://api.gateio.ws/ws/crossex/public',send=>{
+  channel('A',listed('A'),'wss://api.gateio.ws/ws/crossex/public',send=>{
     send({time:Math.floor(Date.now()/1000),event:'subscribe',channel:'order_book_20',
-      payload:assets.map(a=>'ASTER_FUTURE_'+a+'_USDT')});
+      payload:listed('A').map(a=>'ASTER_FUTURE_'+a+'_USDT')});
     return m=>{if(m.event==='update'){const x=m.result;book('A',x.s.split('_')[2],x.ts,x.b,x.a);}};
   });
-  channel('B',assets,'wss://fstream.binance.com/public/stream?streams='+assets.map(a=>a.toLowerCase()+'usdt@depth10@100ms').join('/'),
+  channel('B',listed('B'),'wss://fstream.binance.com/public/stream?streams='+listed('B').map(a=>a.toLowerCase()+'usdt@depth10@100ms').join('/'),
     ()=>m=>{const x=m.data;book('B',x.s.slice(0,-4),x.T,x.b,x.a);});
   fx();
   timers.push(setInterval(fx,20000),setInterval(()=>{
