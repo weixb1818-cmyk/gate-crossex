@@ -1,0 +1,66 @@
+test_cutoff_keeps_position_and_no_synthetic_close (__main__.Faults.test_cutoff_keeps_position_and_no_synthetic_close) ... ok
+test_disconnect_invalidates_inflight_even_after_reconnect (__main__.Faults.test_disconnect_invalidates_inflight_even_after_reconnect) ... ok
+test_dust_blocks_entry_until_price_recovers (__main__.Faults.test_dust_blocks_entry_until_price_recovers) ... ok
+test_exit_and_cost (__main__.Faults.test_exit_and_cost) ... ok
+test_funding_sign_and_bounds (__main__.Faults.test_funding_sign_and_bounds) ... ok
+test_no_cross_venue_margin (__main__.Faults.test_no_cross_venue_margin) ... ok
+test_one_leg_and_failed_repair_block_until_flat (__main__.Faults.test_one_leg_and_failed_repair_block_until_flat) ... ok
+test_partial_entry_repairs_both_without_reversing (__main__.Faults.test_partial_entry_repairs_both_without_reversing) ... ok
+test_small_residual_cannot_trade_below_minimum (__main__.Faults.test_small_residual_cannot_trade_below_minimum) ... ok
+test_timeout_query_and_duplicate (__main__.Faults.test_timeout_query_and_duplicate) ... ok
+test_unknown_answer_locks (__main__.Faults.test_unknown_answer_locks) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.002s
+
+OK
+TAP version 13
+# Subtest: lot intersection and incomplete book
+ok 1 - lot intersection and incomplete book
+  ---
+  duration_ms: 1.164132
+  ...
+# Subtest: arrival boundaries exclude same-timestamp, stale or future quotes
+ok 2 - arrival boundaries exclude same-timestamp, stale or future quotes
+  ---
+  duration_ms: 0.197755
+  ...
+# Subtest: FX repricing cannot create a stand-alone signal
+ok 3 - FX repricing cannot create a stand-alone signal
+  ---
+  duration_ms: 0.216925
+  ...
+# Subtest: a persistent differential is one episode and not a round trip
+ok 4 - a persistent differential is one episode and not a round trip
+  ---
+  duration_ms: 3.173734
+  ...
+# Subtest: opposite-direction spread cannot sustain an earlier trigger
+ok 5 - opposite-direction spread cannot sustain an earlier trigger
+  ---
+  duration_ms: 1.040965
+  ...
+# Subtest: a generation reset invalidates an in-flight signal even with a fresh replacement
+ok 6 - a generation reset invalidates an in-flight signal even with a fresh replacement
+  ---
+  duration_ms: 0.618585
+  ...
+# Subtest: a thin reverse book or invalid FX disqualifies the pair
+ok 7 - a thin reverse book or invalid FX disqualifies the pair
+  ---
+  duration_ms: 0.369862
+  ...
+# Subtest: open at the last grid point remains in flight
+ok 8 - open at the last grid point remains in flight
+  ---
+  duration_ms: 0.223594
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 86.485776
