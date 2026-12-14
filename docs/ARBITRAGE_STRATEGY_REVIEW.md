@@ -1071,3 +1071,7 @@ python3 scripts/check-eth-shadow-entry-quotes.py \
 [Binance × Aster](eth-framework/candidates.md) 300 秒双向足量覆盖 68.458%，低于登记的 80%。一档数量不足累计 93.376 秒。未启动备选双窗和前向验证。只有新的容量或经济性证据才支持重新登记。
 
 [影子执行手册](eth-framework/README.md) 提供示例、历史文件和公开行情三种运行方式。[故障验证](eth-framework/faults.md) 覆盖部分成交、重启和未决锁定。交付仅接入模拟网关，保留原有桌面终端的执行路径。账户净额待核。
+
+### 31.4 新锐场所第二轮收尾（2026-12-14）
+
+**淘汰本轮 Lighter × Extended 原生 XMR 永续价差策略。** [执行清单](gatex-discovery/README.md#收尾计划) 7 / 7 完成。压力档 31 次入场尝试中，17 次单腿成交后清理，7 次双腿零成交，6 次配对闭环，1 次配对持有至收窗。已结束批次合计 -1.985504 USDC。期末 Lighter 多 0.290 XMR，Extended 空 0.290 XMR，未满足清仓要求。全部为模拟，未启动新窗或实盘。见[判定和证据](gatex-discovery/xmr/README.md)及[逐笔核对](gatex-discovery/xmr/results/README.md)。

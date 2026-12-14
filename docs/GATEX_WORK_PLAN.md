@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-**第二轮进入收尾**　[唯一执行清单](gatex-discovery/README.md#收尾计划) 只验证 Lighter × Extended 的 XMR 价差。北京时间 2026 年 12 月 16 日 18:00 前交付结论，本轮不再开窗。
+**第二轮已收尾，7 / 7。** [执行清单](gatex-discovery/README.md#收尾计划) 全部核验完毕。[Lighter × Extended 的 XMR 价差策略](gatex-discovery/xmr/README.md) 在压力档有 6 个闭环，已结束批次总计 -1.985504 USDC，期末未平仓，按预登记条件淘汰。暂无合格标的，未启动后续影子窗口，生产额度 0 USDT。
 
 ## 第一轮进度
 
