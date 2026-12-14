@@ -4,11 +4,19 @@
 
 | 北京时间更新 | 主线完成 | 当前节点 | 下一份交付 | 实盘额度 |
 | --- | ---: | --- | --- | ---: |
-| 2026-12-14 13:05 | 1 / 7 | P0 已核对目录 | P1 场所及奖励资格表 | 0 USDT |
+| 2026-12-14 13:11 | 1 / 7 | P1 公开规则、P2 行情与 P3 扫描并行 | Lighter 短测 | 0 USDT |
 
 本轮负责人为 Gatex。日期为北京时间目标日，录盘起止统一登记 UTC。P0–P6 为主线，V1–V3 仅在入围后执行。每项开工、完成、阻塞或重开时同步更新上表、勾选和下方记录。完成一项即连同证据提交到 main。阻塞时写明受影响的场所、替代路径和复核日期，其他场所继续推进。
 
-## 首批组合
+## 12 月 14 日修订　Lighter 原生为对冲锚
+
+优先测 Lighter Core Standard 与 GRVT、Extended、CrossEx Aster。Binance 只作同步行情对照。首轮仍查原八个币种，双向、每腿 50、100、250 USDT。合计 24 个待查组合及 8 个对照。原 P1 至 P3 并行，先做公开数据测试，不等待账户；资格和费率待核的路径不得进入实盘。CoinEx 目录接口初试返回 HTTP 503，独立复查，不阻塞其他场所。生产额度始终为零。
+
+- [Lighter Core 原生标准户](https://docs.lighter.xyz/trading/trading-fees) 常规永续挂单、吃单均 0，吃单延迟 300 ms，撤改 300 ms。排除 RFQ、高级单和 TWAP。基线网络 100 ms、压力 500 ms，锚腿按 400、800 ms 验价。该假设不用于 CrossEx 的 Lighter 合约。
+- [GRVT 一级](https://help.grvt.io/en/articles/9614699-how-does-grvt-s-fee-model-work) 永续吃单 4.5 bp。[Extended 一级](https://docs.extended.exchange/trading/trading-fees-and-rebates) 加密永续吃单 3.5 bp，其[积分发放已结束](https://docs.extended.exchange/programs/points-program)，仅查现金价差。[CrossEx Aster](https://www.gate.com/zh/help/crossex/functional/49701) 采用 VIP 0 吃单 5 bp。所有奖励估值为零。
+- 先检验锚腿的同量退出容量与延迟后的可成交性。目录、盘口、可兑现收益分别标注。所有新窗口以单独登记为准。
+
+## 原首批组合（保留对照）
 
 | 优先级 | 对冲腿 | 研究腿 | 检验重点 |
 | --- | --- | --- | --- |
@@ -51,3 +59,4 @@
 | 北京时间 | 工作项 | 结果与证据 | 下一项 |
 | --- | --- | --- | --- |
 | 2026-12-14 13:05 | P0 完成 | [公开目录脚本](../../scripts/gatex-discovery-catalog.py) 查询四个来源，8 行共 48 个合约代码均有匹配。仅证明目录存在。 | P1 资格与费用核验 |
+| 2026-12-14 13:11 | 方向调整 | 按用户要求，改以 Lighter 原生对冲。首轮优先三条研究路径，一条价格对照。 | P1、P2、P3 并行 |
